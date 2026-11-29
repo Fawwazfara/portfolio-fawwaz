@@ -426,38 +426,38 @@
             </div>
 
             <div class="bento-stack-grid">
-                <!-- Interactive Server Rack Visual Card (Hairline Cabinet) -->
-                <article class="surface-card stack-card stack-card-wide rack-visual-card">
+                <!-- Interactive Infra Topology Card (Custom Isometric SVG) -->
+                <article class="surface-card stack-card stack-card-wide iso-topo-card">
                     <div class="stack-card-head">
                         <span class="stack-icon-box accent-green" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="8" rx="2"></rect>
-                                <rect x="2" y="14" width="20" height="8" rx="2"></rect>
-                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="18" cy="6" r="3"></circle>
+                                <circle cx="12" cy="18" r="3"></circle>
+                                <path d="M8.5 7.5 10.5 15.5"></path>
+                                <path d="M15.5 7.5 13.5 15.5"></path>
+                                <path d="M9 6h6"></path>
                             </svg>
                         </span>
                         <div class="stack-head-meta">
-                            <span class="level-badge level-proven mono">12U · INTERACTIVE</span>
-                            <span class="mono stack-code">srv_rack_cluster</span>
+                            <span class="level-badge level-proven mono" data-i18n="topo.badge">PIPELINE · INTERACTIVE</span>
+                            <span class="mono stack-code">infra_topology</span>
                         </div>
                     </div>
-                    <div class="rack-visual-inner">
-                        <div class="rack-visual-copy">
-                            <h3 class="stack-title" data-i18n="rack.title">Klaster Infrastruktur &amp; Layanan</h3>
-                            <p class="stack-desc" data-i18n="rack.desc">
-                                Visualisasi interaktif rak server 12-blade yang merepresentasikan fondasi operasional cloud, container, otomasi CI/CD, dan monitoring yang saya pelajari serta kembangkan.
+                    <div class="iso-topo-head">
+                        <div class="iso-topo-copy">
+                            <h3 class="stack-title" data-i18n="topo.title">Topologi Alur Infrastruktur</h3>
+                            <p class="stack-desc" data-i18n="topo.desc">
+                                Alur pengiriman perangkat lunak dari kode hingga observability. Arahkan kursor atau fokus untuk menelusuri jalur, lalu klik node untuk memfilter proyek terkait.
                             </p>
-                            <p class="rack-hint mono" data-i18n="rack.hint">Gerakkan kursor pada rak untuk memeriksa tiap blade server</p>
                         </div>
-                        <div class="rack-stage-column">
-                            <div class="hairline-stage" id="hairline-cabinet"></div>
-                            <div class="rack-readout mono" aria-live="polite">
-                                <span class="status-dot" aria-hidden="true"></span>
-                                <span id="hairline-cabinet-caption">rack standby · 12 blades</span>
-                            </div>
+                        <div class="iso-readout mono" aria-live="polite">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span id="iso-topo-caption" data-i18n="topo.idle">pipeline standby · 6 nodes</span>
                         </div>
                     </div>
+                    <div class="iso-stage iso-topo-stage" id="iso-topology" role="group" data-i18n-aria="topo.groupAria" aria-label="Diagram topologi infrastruktur interaktif"></div>
+                    <p class="iso-hint mono" data-i18n="topo.hint">Klik atau tekan Enter pada node untuk memfilter proyek di bawah</p>
                 </article>
 
                 <!-- Card 1: Cloud & Infrastructure -->
@@ -737,7 +737,7 @@
 
         <!-- SECTION 04: PROJECTS (FILTERABLE GRID + ARCHITECTURE MODAL) -->
         <section id="projects" class="section">
-            <div class="projects-header-row">
+            <div class="projects-header-grid">
                 <div class="section-header">
                     <div class="section-eyebrow mono">
                         <span class="eyebrow-index">04</span>
@@ -748,8 +748,13 @@
                         Pilih kategori atau klik kartu proyek untuk melihat diagram arsitektur, masalah yang diselesaikan, dan solusi teknis.
                     </p>
                 </div>
-                <div class="projects-drawer-wrap">
-                    <div class="hairline-stage projects-drawer-stage" id="hairline-drawer"></div>
+                <div class="surface-card iso-archive-card">
+                    <div class="iso-archive-top">
+                        <span class="mono iso-archive-label" data-i18n="archive.label">ARSIP PROYEK INTERAKTIF</span>
+                        <span class="mono iso-archive-count" id="iso-archive-count"></span>
+                    </div>
+                    <div class="iso-stage iso-archive-stage" id="iso-archive" role="group" data-i18n-aria="archive.groupAria" aria-label="Arsip folder proyek interaktif"></div>
+                    <div class="iso-archive-preview" id="iso-archive-preview" aria-live="polite"></div>
                 </div>
             </div>
 
@@ -1005,9 +1010,6 @@
     <footer class="footer">
         <div class="footer-container mono">
             <span>&copy; 2026 Fawwaz Fadel Rahman</span>
-            <a href="https://github.com/lucasmarkes/hairline" target="_blank" rel="noopener noreferrer" class="footer-credit" data-i18n="footer.hairlineCredit">
-                Animasi oleh Hairline &copy; Lucas Marques, MIT
-            </a>
             <span class="footer-status">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span data-i18n="footer.status">EOF · All systems operational</span>
@@ -1016,6 +1018,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <script type="module" src="hairline-init.js"></script>
+    <script src="iso-figures.js"></script>
 </body>
 </html>

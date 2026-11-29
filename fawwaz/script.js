@@ -321,9 +321,26 @@ document.addEventListener("DOMContentLoaded", () => {
             "stack.eyebrow": "SYSTEM CAPABILITIES",
             "stack.title": "Kompetensi DevOps & Web Development",
             "stack.subtitle": "Kombinasi engineering infrastruktur cloud, otomasi pipeline, serta pemahaman fundamental pengembangan web modern — dilengkapi level pengalaman yang jujur.",
-            "rack.title": "Klaster Infrastruktur & Layanan",
-            "rack.desc": "Visualisasi interaktif rak server 12-blade yang merepresentasikan fondasi operasional cloud, container, otomasi CI/CD, dan monitoring yang saya pelajari serta kembangkan.",
-            "rack.hint": "Gerakkan kursor pada rak untuk memeriksa tiap blade server",
+            "topo.badge": "PIPELINE · INTERACTIVE",
+            "topo.title": "Topologi Alur Infrastruktur",
+            "topo.desc": "Alur pengiriman perangkat lunak dari kode hingga observability. Arahkan kursor atau fokus untuk menelusuri jalur, lalu klik node untuk memfilter proyek terkait.",
+            "topo.idle": "pipeline standby · 6 nodes",
+            "topo.hint": "Klik atau tekan Enter pada node untuk memfilter proyek di bawah",
+            "topo.groupAria": "Diagram topologi infrastruktur interaktif",
+            "topo.filterPrefix": "Filter proyek",
+            "topo.cap.developer": "developer · html5, css3, javascript",
+            "topo.cap.git": "git · version control, branching, pr",
+            "topo.cap.cicd": "ci/cd · github actions, jenkins",
+            "topo.cap.container": "container · docker, kubernetes",
+            "topo.cap.cloud": "cloud · aws ec2, s3, iam, vpc",
+            "topo.cap.monitoring": "monitoring · prometheus, grafana",
+            "archive.label": "ARSIP PROYEK INTERAKTIF",
+            "archive.groupAria": "Arsip folder proyek interaktif",
+            "archive.idle": "Hover, fokus, atau tap folder untuk pratinjau proyek · klik untuk membuka detail",
+            "archive.openPrefix": "Buka proyek",
+            "archive.openBtn": "Buka",
+            "archive.countSuffix": "proyek aktif",
+            "archive.moreSuffix": "lainnya",
             "level.proven": "Dipakai di proyek",
             "level.learning": "Sedang dipelajari",
             "level.basic": "Dasar",
@@ -388,7 +405,6 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.demo": "Live Demo",
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
-            "footer.hairlineCredit": "Animasi oleh Hairline © Lucas Marques, MIT",
             "footer.status": "EOF · All systems operational"
         },
         en: {
@@ -436,9 +452,26 @@ document.addEventListener("DOMContentLoaded", () => {
             "stack.eyebrow": "SYSTEM CAPABILITIES",
             "stack.title": "DevOps & Web Engineering Stack",
             "stack.subtitle": "Combining cloud infrastructure engineering, pipeline automation, and practical web development fundamentals — with honest experience levels.",
-            "rack.title": "Infrastructure & Service Rack",
-            "rack.desc": "Interactive 12-blade server rack representing the cloud operations, containers, CI/CD automation, and monitoring stack I build and learn with.",
-            "rack.hint": "Move pointer across the rack to inspect each server blade",
+            "topo.badge": "PIPELINE · INTERACTIVE",
+            "topo.title": "Infrastructure Delivery Topology",
+            "topo.desc": "End-to-end delivery flow from code to observability. Hover or focus any node to trace the path, then click to filter matching projects below.",
+            "topo.idle": "pipeline standby · 6 nodes",
+            "topo.hint": "Click or press Enter on any node to filter projects below",
+            "topo.groupAria": "Interactive infrastructure topology diagram",
+            "topo.filterPrefix": "Filter projects",
+            "topo.cap.developer": "developer · html5, css3, javascript",
+            "topo.cap.git": "git · version control, branching, pr",
+            "topo.cap.cicd": "ci/cd · github actions, jenkins",
+            "topo.cap.container": "container · docker, kubernetes",
+            "topo.cap.cloud": "cloud · aws ec2, s3, iam, vpc",
+            "topo.cap.monitoring": "monitoring · prometheus, grafana",
+            "archive.label": "INTERACTIVE PROJECT ARCHIVE",
+            "archive.groupAria": "Interactive project folder archive",
+            "archive.idle": "Hover, focus, or tap a folder to preview · click to open project details",
+            "archive.openPrefix": "Open project",
+            "archive.openBtn": "Open",
+            "archive.countSuffix": "active projects",
+            "archive.moreSuffix": "more",
             "level.proven": "Used in project",
             "level.learning": "Currently learning",
             "level.basic": "Foundational",
@@ -503,7 +536,6 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.demo": "Live Demo",
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
-            "footer.hairlineCredit": "Animations by Hairline © Lucas Marques, MIT",
             "footer.status": "EOF · All systems operational"
         }
     };
@@ -587,6 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
             populateProjectModal(openProjectId);
         }
         renderCliCommand(currentCmd);
+        window.dispatchEvent(new CustomEvent("portfolio:langchange", { detail: { lang: currentLang } }));
     }
 
     langButtons.forEach((btn) => {
@@ -653,6 +686,8 @@ document.addEventListener("DOMContentLoaded", () => {
             chip.classList.toggle("active", active);
             chip.setAttribute("aria-pressed", String(active));
         });
+
+        window.dispatchEvent(new CustomEvent("portfolio:filterchange", { detail: { filter } }));
 
         const visibleProjects = getVisibleProjects();
         const filtered = filter === "all"
@@ -1767,6 +1802,23 @@ document.addEventListener("DOMContentLoaded", () => {
         updateNavbarPipeline();
         updateExperienceTimeline();
     });
+
+    // Expose clean API for interactive isometric figures (iso-figures.js)
+    window.__PORTFOLIO_API__ = {
+        getVisibleProjects,
+        getCurrentLang: () => currentLang,
+        getCurrentFilter: () => currentFilter,
+        t: (key) => (I18N[currentLang] && I18N[currentLang][key]) || key,
+        getStatusBadgeClass,
+        openProjectModal,
+        filterAndScrollToProjects: (filterTag) => {
+            renderProjects(filterTag, true);
+            const projectsSection = document.getElementById("projects");
+            if (projectsSection) {
+                smoothScrollToTarget(projectsSection);
+            }
+        }
+    };
 
     // Initialize default language, projects, CLI, pipeline progress & timeline
     applyLanguage("id");

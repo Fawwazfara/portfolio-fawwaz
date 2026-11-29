@@ -62,13 +62,6 @@
 
     --nav-bg: rgba(9, 13, 22, 0.84);
     --focus-ring: #4ADE80;
-
-    --hairline-plate: var(--bg-surface);
-    --hairline-hi: #22C55E;
-    --hairline-edge: #94A3B8;
-    --hairline-mid: #475569;
-    --hairline-lo: #1E293B;
-    --hairline-stroke: 0.9;
 }
 
 [data-theme="light"] {
@@ -110,13 +103,6 @@
 
     --nav-bg: rgba(248, 250, 252, 0.88);
     --focus-ring: #16A34A;
-
-    --hairline-plate: #FFFFFF;
-    --hairline-hi: #16A34A;
-    --hairline-edge: #475569;
-    --hairline-mid: #94A3B8;
-    --hairline-lo: #CBD5E1;
-    --hairline-stroke: 0.9;
 }
 
 :root {
@@ -1446,83 +1432,295 @@ button {
 }
 
 /* ==========================================================================
-   HAIRLINE INTERACTIVE VECTOR FIGURES (Server Rack Cabinet & Archive Drawer)
+   CUSTOM INTERACTIVE ISOMETRIC VECTOR FIGURES (Infra Topology & Project Archive)
    ========================================================================== */
-.rack-visual-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-    gap: 24px;
-    align-items: center;
+.iso-topo-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
 }
 
-.rack-visual-copy {
+.iso-topo-copy {
+    flex: 1 1 360px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
-.rack-hint {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 4px;
-}
-
-.rack-stage-column {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
-.hairline-stage {
-    width: 100%;
-    max-width: 340px;
-    aspect-ratio: 5 / 4;
-    position: relative;
-    display: block;
-    touch-action: pan-y;
-}
-
-.rack-readout {
+.iso-readout {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 12px;
+    padding: 6px 12px;
     border-radius: 999px;
     background-color: var(--bg-subtle);
     border: 1px solid var(--border-structural);
     font-size: 0.76rem;
     color: var(--text-primary);
-    min-height: 28px;
+    min-height: 30px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.projects-header-row {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 28px;
+.iso-stage {
+    position: relative;
+    width: 100%;
+    display: block;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-.projects-header-row .section-header {
-    margin-bottom: 0;
+.iso-topo-stage {
+    aspect-ratio: 16 / 5;
+    min-height: 180px;
 }
 
-.projects-drawer-wrap {
-    flex-shrink: 0;
-    width: 148px;
-    --hairline-plate: var(--bg-canvas);
-}
-
-.projects-drawer-stage {
-    max-width: 148px;
-}
-
-.footer-credit {
+.iso-hint {
+    font-size: 0.76rem;
     color: var(--text-muted);
-    transition-property: color;
-    transition-duration: 150ms;
-    transition-timing-function: ease-out;
+    margin-top: 2px;
+}
+
+.iso-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.iso-plate {
+    fill: var(--bg-surface);
+}
+
+.iso-silhouette {
+    stroke: var(--text-secondary);
+    stroke-width: 0.95;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.iso-detail {
+    stroke: var(--border-structural);
+    stroke-width: 0.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.iso-wire-base {
+    stroke: var(--border-structural);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 4;
+    stroke-linecap: round;
+    fill: none;
+}
+
+.iso-wire-active {
+    stroke: var(--accent-green);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    fill: none;
+}
+
+.iso-hit {
+    fill: transparent;
+    stroke: none;
+}
+
+.iso-node,
+.iso-folder {
+    cursor: pointer;
+    outline: none;
+}
+
+.iso-node-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-secondary);
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.iso-node.is-lit .iso-silhouette,
+.iso-node.is-active .iso-silhouette {
+    stroke: var(--accent-green);
+}
+
+.iso-node.is-lit .iso-detail,
+.iso-node.is-active .iso-detail {
+    stroke: var(--accent-green);
+}
+
+.iso-node.is-active .iso-node-label,
+.iso-node.is-lit .iso-node-label {
+    fill: var(--accent-green-text);
+}
+
+.iso-node-focus,
+.iso-folder-focus {
+    fill: none;
+    stroke: var(--focus-ring);
+    stroke-width: 1.6;
+    stroke-dasharray: 4 3;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.iso-node:focus-visible .iso-node-focus,
+.iso-folder:focus-visible .iso-folder-focus {
+    opacity: 1;
+}
+
+/* Section 04: Project Archive Header Grid & Interactive Folders */
+.projects-header-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+.projects-header-grid .section-header {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.iso-archive-card {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.iso-archive-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.iso-archive-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.iso-archive-count {
+    font-size: 0.74rem;
+    color: var(--accent-green-text);
+}
+
+.iso-archive-stage {
+    aspect-ratio: 16 / 7;
+    min-height: 168px;
+}
+
+.iso-folder.is-active .iso-silhouette {
+    stroke: var(--accent-green);
+}
+
+.iso-folder.is-active .iso-detail {
+    stroke: var(--accent-green);
+}
+
+.iso-folder.is-dimmed {
+    opacity: 0.34;
+}
+
+.iso-folder-tab-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: var(--text-muted);
+    pointer-events: none;
+}
+
+.iso-folder.is-active .iso-folder-tab-text {
+    fill: var(--accent-green-text);
+}
+
+.iso-archive-preview {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+}
+
+.iso-preview-idle {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: var(--bg-subtle);
+    border: 1px dashed var(--border-structural);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.iso-mini-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-structural);
+}
+
+.iso-mini-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.iso-mini-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.iso-mini-title {
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.iso-mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    list-style: none;
+}
+
+.iso-mini-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    padding: 2px 7px;
+    border-radius: 6px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-structural);
+}
+
+.iso-mini-open {
+    flex-shrink: 0;
+}
+
+.iso-overflow-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--accent-green-text);
+    text-anchor: middle;
 }
 
 /* ==========================================================================
@@ -2421,10 +2619,6 @@ button {
         color: #F8FAFC;
         background-color: rgba(255, 255, 255, 0.06);
     }
-
-    .footer-credit:hover {
-        color: var(--accent-green-text);
-    }
 }
 
 /* ==========================================================================
@@ -2626,14 +2820,14 @@ button {
 
     .bento-stack-grid,
     .stack-wide-inner,
-    .rack-visual-inner,
+    .projects-header-grid,
     .projects-grid,
     .modal-two-col {
         grid-template-columns: 1fr;
     }
 
-    .projects-drawer-wrap {
-        display: none;
+    .iso-topo-stage {
+        aspect-ratio: 16 / 7;
     }
 
     /* Simple thin progress bar on mobile without dot labels */
@@ -2695,6 +2889,25 @@ button {
 }
 
 @media (max-width: 640px) {
+    .iso-topo-stage {
+        aspect-ratio: 4 / 3;
+        min-height: 235px;
+    }
+
+    .iso-archive-stage {
+        aspect-ratio: 16 / 9;
+        min-height: 155px;
+    }
+
+    .iso-mini-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .iso-mini-open {
+        width: 100%;
+    }
+
     /* GitHub & LinkedIn as compact side-by-side icon buttons on mobile */
     .hero-actions {
         gap: 8px;
