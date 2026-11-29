@@ -396,7 +396,7 @@
                     <div class="surface-card about-stat-card">
                         <span class="about-stat-value mono" id="about-project-count">2</span>
                         <span class="about-stat-label" data-i18n="about.statProjectsLabel">Proyek Selesai &amp; Live</span>
-                        <span class="about-stat-note mono" data-i18n="about.statProjectsNote">+ 2 template DevOps (TODO)</span>
+                        <span class="about-stat-note mono" data-i18n="about.statProjectsNote">Live &amp; Selesai</span>
                     </div>
                     <div class="surface-card about-stat-card">
                         <span class="about-stat-value mono">1</span>
@@ -426,6 +426,40 @@
             </div>
 
             <div class="bento-stack-grid">
+                <!-- Interactive Server Rack Visual Card (Hairline Cabinet) -->
+                <article class="surface-card stack-card stack-card-wide rack-visual-card">
+                    <div class="stack-card-head">
+                        <span class="stack-icon-box accent-green" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </span>
+                        <div class="stack-head-meta">
+                            <span class="level-badge level-proven mono">12U · INTERACTIVE</span>
+                            <span class="mono stack-code">srv_rack_cluster</span>
+                        </div>
+                    </div>
+                    <div class="rack-visual-inner">
+                        <div class="rack-visual-copy">
+                            <h3 class="stack-title" data-i18n="rack.title">Klaster Infrastruktur &amp; Layanan</h3>
+                            <p class="stack-desc" data-i18n="rack.desc">
+                                Visualisasi interaktif rak server 12-blade yang merepresentasikan fondasi operasional cloud, container, otomasi CI/CD, dan monitoring yang saya pelajari serta kembangkan.
+                            </p>
+                            <p class="rack-hint mono" data-i18n="rack.hint">Gerakkan kursor pada rak untuk memeriksa tiap blade server</p>
+                        </div>
+                        <div class="rack-stage-column">
+                            <div class="hairline-stage" id="hairline-cabinet"></div>
+                            <div class="rack-readout mono" aria-live="polite">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span id="hairline-cabinet-caption">rack standby · 12 blades</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
                 <!-- Card 1: Cloud & Infrastructure -->
                 <article class="surface-card stack-card">
                     <div class="stack-card-head">
@@ -703,15 +737,20 @@
 
         <!-- SECTION 04: PROJECTS (FILTERABLE GRID + ARCHITECTURE MODAL) -->
         <section id="projects" class="section">
-            <div class="section-header">
-                <div class="section-eyebrow mono">
-                    <span class="eyebrow-index">04</span>
-                    <span data-i18n="proj.eyebrow">DEPLOYMENTS &amp; LABS</span>
+            <div class="projects-header-row">
+                <div class="section-header">
+                    <div class="section-eyebrow mono">
+                        <span class="eyebrow-index">04</span>
+                        <span data-i18n="proj.eyebrow">DEPLOYMENTS &amp; LABS</span>
+                    </div>
+                    <h2 class="section-title" data-i18n="proj.title">Proyek &amp; Arsitektur</h2>
+                    <p class="section-subtitle" data-i18n="proj.subtitle">
+                        Pilih kategori atau klik kartu proyek untuk melihat diagram arsitektur, masalah yang diselesaikan, dan solusi teknis.
+                    </p>
                 </div>
-                <h2 class="section-title" data-i18n="proj.title">Proyek &amp; Arsitektur</h2>
-                <p class="section-subtitle" data-i18n="proj.subtitle">
-                    Pilih kategori atau klik kartu proyek untuk melihat diagram arsitektur, masalah yang diselesaikan, dan solusi teknis.
-                </p>
+                <div class="projects-drawer-wrap">
+                    <div class="hairline-stage projects-drawer-stage" id="hairline-drawer"></div>
+                </div>
             </div>
 
             <div class="project-filters" id="project-filters" role="toolbar" aria-label="Filter proyek berdasarkan kategori">
@@ -966,6 +1005,9 @@
     <footer class="footer">
         <div class="footer-container mono">
             <span>&copy; 2026 Fawwaz Fadel Rahman</span>
+            <a href="https://github.com/lucasmarkes/hairline" target="_blank" rel="noopener noreferrer" class="footer-credit" data-i18n="footer.hairlineCredit">
+                Animasi oleh Hairline &copy; Lucas Marques, MIT
+            </a>
             <span class="footer-status">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span data-i18n="footer.status">EOF · All systems operational</span>
@@ -974,5 +1016,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script type="module" src="hairline-init.js"></script>
 </body>
 </html>

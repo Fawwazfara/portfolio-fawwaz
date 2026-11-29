@@ -138,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
             id: "cicd-github-actions-docker",
             status: "in-progress",
             isPlaceholder: true,
+            hidden: true,
             tags: ["DevOps", "CI/CD", "Cloud"],
             techStack: ["GitHub Actions", "Docker", "Reverse Proxy", "Linux"],
             // TODO: Ganti judul, ringkasan, arsitektur, repoUrl, dan demoUrl dengan proyek CI/CD asli Anda
@@ -204,6 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
             id: "monitoring-prometheus-grafana",
             status: "in-progress",
             isPlaceholder: true,
+            hidden: true,
             tags: ["DevOps", "Monitoring", "Cloud", "IaC"],
             techStack: ["Prometheus", "Grafana", "Redis", "Docker", "Terraform"],
             // TODO: Ganti judul, ringkasan, arsitektur, repoUrl, dan demoUrl dengan proyek Monitoring asli Anda
@@ -268,6 +270,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     ];
 
+    const getVisibleProjects = () => PROJECTS.filter((p) => !p.hidden);
+
     // =========================================================================
     // KAMUS i18n (ID & EN)
     // =========================================================================
@@ -310,13 +314,16 @@ document.addEventListener("DOMContentLoaded", () => {
             "about.p1": "Perjalanan teknis saya berawal dari magang sebagai teknisi komputer dan printer pada 2025, menangani troubleshooting perangkat keras dan jaringan secara langsung.",
             "about.p2": "Ketertarikan pada sistem yang lebih terstruktur membawa saya mendalami cloud computing lewat program intensif AWS re/Start hingga meraih sertifikasi AWS Certified Cloud Practitioner pada 2026. Saat ini saya menargetkan karir sebagai Cloud & DevOps Engineer yang juga memahami pengembangan web, sehingga mampu menjembatani penulisan kode hingga otomasi operasional di produksi.",
             "about.statProjectsLabel": "Proyek Selesai & Live",
-            "about.statProjectsNote": "+ 2 template DevOps (TODO)",
+            "about.statProjectsNote": "Live & Selesai",
             "about.statCertLabel": "Sertifikasi Resmi",
             "about.statYearsLabel": "Tahun Belajar & Praktik",
             "about.statYearsNote": "Hardware → Cloud & DevOps",
             "stack.eyebrow": "SYSTEM CAPABILITIES",
             "stack.title": "Kompetensi DevOps & Web Development",
             "stack.subtitle": "Kombinasi engineering infrastruktur cloud, otomasi pipeline, serta pemahaman fundamental pengembangan web modern — dilengkapi level pengalaman yang jujur.",
+            "rack.title": "Klaster Infrastruktur & Layanan",
+            "rack.desc": "Visualisasi interaktif rak server 12-blade yang merepresentasikan fondasi operasional cloud, container, otomasi CI/CD, dan monitoring yang saya pelajari serta kembangkan.",
+            "rack.hint": "Gerakkan kursor pada rak untuk memeriksa tiap blade server",
             "level.proven": "Dipakai di proyek",
             "level.learning": "Sedang dipelajari",
             "level.basic": "Dasar",
@@ -381,6 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.demo": "Live Demo",
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
+            "footer.hairlineCredit": "Animasi oleh Hairline © Lucas Marques, MIT",
             "footer.status": "EOF · All systems operational"
         },
         en: {
@@ -421,13 +429,16 @@ document.addEventListener("DOMContentLoaded", () => {
             "about.p1": "My technical journey started in 2025 as a Computer & Printer Technician intern, handling hands-on hardware maintenance and foundational network troubleshooting.",
             "about.p2": "An interest in structured, automated systems led me into cloud computing through the AWS re/Start program and earning the AWS Certified Cloud Practitioner credential in 2026. Today I'm targeting a Cloud & DevOps Engineer role while bringing solid web development skills to bridge code and production operations.",
             "about.statProjectsLabel": "Completed & Live Projects",
-            "about.statProjectsNote": "+ 2 DevOps templates (TODO)",
+            "about.statProjectsNote": "Live & Completed",
             "about.statCertLabel": "Official Certification",
             "about.statYearsLabel": "Years Learning & Practice",
             "about.statYearsNote": "Hardware → Cloud & DevOps",
             "stack.eyebrow": "SYSTEM CAPABILITIES",
             "stack.title": "DevOps & Web Engineering Stack",
             "stack.subtitle": "Combining cloud infrastructure engineering, pipeline automation, and practical web development fundamentals — with honest experience levels.",
+            "rack.title": "Infrastructure & Service Rack",
+            "rack.desc": "Interactive 12-blade server rack representing the cloud operations, containers, CI/CD automation, and monitoring stack I build and learn with.",
+            "rack.hint": "Move pointer across the rack to inspect each server blade",
             "level.proven": "Used in project",
             "level.learning": "Currently learning",
             "level.basic": "Foundational",
@@ -492,6 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.demo": "Live Demo",
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
+            "footer.hairlineCredit": "Animations by Hairline © Lucas Marques, MIT",
             "footer.status": "EOF · All systems operational"
         }
     };
@@ -526,11 +538,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================================================
-    // 2. ABOUT PROJECT COUNT (Honest non-placeholder count)
+    // 2. ABOUT PROJECT COUNT (Honest visible non-placeholder count)
     // =========================================================================
     const aboutProjectCountEl = document.getElementById("about-project-count");
     if (aboutProjectCountEl) {
-        aboutProjectCountEl.textContent = String(PROJECTS.filter((p) => !p.isPlaceholder).length);
+        aboutProjectCountEl.textContent = String(getVisibleProjects().filter((p) => !p.isPlaceholder).length);
     }
 
     // =========================================================================
@@ -642,9 +654,10 @@ document.addEventListener("DOMContentLoaded", () => {
             chip.setAttribute("aria-pressed", String(active));
         });
 
+        const visibleProjects = getVisibleProjects();
         const filtered = filter === "all"
-            ? PROJECTS
-            : PROJECTS.filter((p) => p.tags.includes(filter));
+            ? visibleProjects
+            : visibleProjects.filter((p) => p.tags.includes(filter));
 
         projectsGrid.replaceChildren();
 
@@ -912,7 +925,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function populateProjectModal(projectId) {
-        const project = PROJECTS.find((p) => p.id === projectId);
+        const project = getVisibleProjects().find((p) => p.id === projectId);
         if (!project) return;
         const dict = I18N[currentLang];
 
@@ -1146,7 +1159,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (cmdName === "projects") {
             const rows = [{ type: "cmd", text: "$ ls -la ./projects" }];
-            PROJECTS.forEach((p) => {
+            getVisibleProjects().forEach((p) => {
                 rows.push({
                     type: "kv",
                     key: `${p.id} :`,
@@ -1273,7 +1286,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (!val) return;
                 if (val.startsWith("open ")) {
                     const partial = val.slice(5).trim();
-                    const matchProj = PROJECTS.find((p) => p.id.startsWith(partial));
+                    const matchProj = getVisibleProjects().find((p) => p.id.startsWith(partial));
                     if (matchProj) cliInput.value = `open ${matchProj.id}`;
                     return;
                 }
@@ -1293,7 +1306,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (raw.startsWith("open ")) {
                 const target = raw.slice(5).trim();
-                const match = PROJECTS.find(
+                const match = getVisibleProjects().find(
                     (p) => p.id === target || p.id.includes(target) || p.title[currentLang].toLowerCase().includes(target)
                 );
                 if (match) {

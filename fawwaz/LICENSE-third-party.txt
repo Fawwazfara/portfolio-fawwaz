@@ -1,0 +1,10 @@
+Third-Party Licenses
+====================
+
+1. @lucasmarkes/hairline (v0.5.1)
+   Repository: https://github.com/lucasmarkes/hairline
+   License: MIT
+   Copyright (c) 2026 Lucas Marques
+
+   Full license text is included in vendor/hairline/LICENSE.
+
