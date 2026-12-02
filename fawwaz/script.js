@@ -87,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
             repoUrl: "https://github.com/Fawwazfara/reverse-proxy-simulation",
             demoUrl: "",
+            caseStudyUrl: "vps-lab.html",
             title: {
                 id: "VPS Multi-App Reverse Proxy, Hardening & Observability",
                 en: "VPS Multi-App Reverse Proxy, Hardening & Observability"
@@ -149,88 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         en: "Prometheus, Grafana, cAdvisor & 2GB VPS Tuning"
                     },
                     url: "https://lnkd.in/p/gwu56-pT"
-                }
-            ],
-            evidence: [
-                {
-                    src: "images/vps-lab/01-nginx-https-up.jpeg",
-                    tag: "EDGE · HTTP/2 200",
-                    caption: {
-                        id: "Seluruh app (Go, Laravel, Node) & Nginx berjalan stabil melayani HTTPS HTTP/2 setelah server hardening.",
-                        en: "All apps (Go, Laravel, Node) and Nginx serving HTTP/2 HTTPS cleanly after server hardening."
-                    }
-                },
-                {
-                    src: "images/vps-lab/02-certbot-renewal.jpeg",
-                    tag: "TLS · CERTBOT DRY-RUN",
-                    caption: {
-                        id: "Simulasi pembaruan otomatis sertifikat Let's Encrypt (wac-apps) via Docker profile tools berhasil.",
-                        en: "Automated Let's Encrypt renewal dry-run for multi-domain wac-apps succeeded via Docker certbot container."
-                    }
-                },
-                {
-                    src: "images/vps-lab/03-ufw-firewall.jpeg",
-                    tag: "SECURITY · UFW",
-                    caption: {
-                        id: "Kebijakan default deny incoming diaktifkan — hanya port 22, 80, dan 443/tcp yang dibuka ke publik.",
-                        en: "Default deny incoming policy enabled — only ports 22, 80, and 443/tcp are exposed externally."
-                    }
-                },
-                {
-                    src: "images/vps-lab/04-fail2ban-jail.jpeg",
-                    tag: "SECURITY · FAIL2BAN",
-                    caption: {
-                        id: "Fail2ban jail sshd aktif memantau journal systemd dan otomatis mem-ban IP brute-force SSH.",
-                        en: "Fail2ban sshd jail actively monitors systemd journal and automatically bans brute-force SSH IPs."
-                    }
-                },
-                {
-                    src: "images/vps-lab/05-network-isolation.jpeg",
-                    tag: "NETWORK · INTERNAL",
-                    caption: {
-                        id: "Bukti isolasi internal: true — nginx-proxy tidak bisa me-resolve host postgres, hanya app-go yang terhubung.",
-                        en: "Strict internal: true isolation proof — nginx-proxy cannot resolve postgres; only app-go reaches 172.22.0.2."
-                    }
-                },
-                {
-                    src: "images/vps-lab/06-redis-cache.jpeg",
-                    tag: "CACHE · REDIS LRU",
-                    caption: {
-                        id: "Pengujian endpoint Node API lewat HTTPS menunjukkan transisi cache MISS -> cache HIT di Redis (64MB LRU).",
-                        en: "Live HTTPS API check proving cache MISS -> cache HIT transitions backed by auth-protected Redis LRU."
-                    }
-                },
-                {
-                    src: "images/vps-lab/07-backup-restore.jpeg",
-                    tag: "DRILL · BACKUP & RESTORE",
-                    caption: {
-                        id: "Simulasi bencana: DROP TABLE pada MySQL diikuti restore dari arsip gzip (berdampingan dengan backup Postgres, Mongo & Redis).",
-                        en: "Disaster recovery drill: dropping a MySQL table and restoring from gzipped mysqldump alongside Postgres, Mongo & Redis backups."
-                    }
-                },
-                {
-                    src: "images/vps-lab/08-docker-stats-12c.jpeg",
-                    tag: "TUNING · DOCKER STATS",
-                    caption: {
-                        id: "12 container hidup bersamaan dengan batas mem_limit ketat agar total RAM tetap aman di VPS 2 GiB.",
-                        en: "All 12 containers running concurrently under explicit mem_limit caps within the 2 GiB RAM envelope."
-                    }
-                },
-                {
-                    src: "images/vps-lab/09-grafana-node-exporter.jpeg",
-                    tag: "GRAFANA · NODE EXPORTER",
-                    caption: {
-                        id: "Dashboard Node Exporter di grafana.wac.web.id (HTTPS): 2 CPU Cores, RAM 2 GiB terpakai 42.0%, CPU 6.3%, uptime 3.4 minggu.",
-                        en: "HTTPS Grafana Node Exporter dashboard showing 2 CPU cores, 42.0% of 2 GiB RAM used, 6.3% CPU, and 3.4 weeks uptime."
-                    }
-                },
-                {
-                    src: "images/vps-lab/10-grafana-cadvisor.jpeg",
-                    tag: "GRAFANA · CADVISOR",
-                    caption: {
-                        id: "Telemetri per-container cAdvisor berjalan normal setelah menyesuaikan flag socket containerd namespace moby.",
-                        en: "Per-container cAdvisor metrics streaming in Grafana after fixing containerd socket & moby namespace flags."
-                    }
                 }
             ],
             architecture: {
@@ -736,6 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "filter.all": "Semua",
             "proj.viewDetail": "Lihat Selengkapnya",
             "proj.liveDemo": "Live Demo",
+            "proj.caseStudy": "Baca Studi Kasus Lengkap",
             "proj.empty": "Belum ada proyek di kategori ini.",
             "status.live": "Live",
             "status.completed": "Selesai",
@@ -767,12 +687,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
             "modal.articles": "Seri Artikel Dokumentasi (LinkedIn)",
-            "modal.evidence": "Bukti Eksekusi & Pengujian",
-            "modal.evidenceHint": "Klik gambar untuk memperbesar",
-            "modal.closeZoom": "Tutup pratinjau gambar",
-            "modal.prevImg": "Gambar sebelumnya",
-            "modal.nextImg": "Gambar berikutnya",
-            "modal.zoomPrefix": "Perbesar bukti",
+            "modal.caseStudyBtn": "Buka Studi Kasus & 10 Bukti Terminal (Tab Baru)",
             "footer.status": "EOF · All systems operational"
         },
         en: {
@@ -874,6 +789,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "filter.all": "All",
             "proj.viewDetail": "View Details",
             "proj.liveDemo": "Live Demo",
+            "proj.caseStudy": "Read Full Case Study",
             "proj.empty": "No projects match this category yet.",
             "status.live": "Live",
             "status.completed": "Completed",
@@ -905,12 +821,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
             "modal.articles": "Technical Write-up Series (LinkedIn)",
-            "modal.evidence": "Execution & Verification Proof",
-            "modal.evidenceHint": "Click any image to enlarge",
-            "modal.closeZoom": "Close image preview",
-            "modal.prevImg": "Previous image",
-            "modal.nextImg": "Next image",
-            "modal.zoomPrefix": "Enlarge proof",
+            "modal.caseStudyBtn": "Open Full Case Study & 10 Terminal Proofs (New Tab)",
             "footer.status": "EOF · All systems operational"
         }
     };
@@ -960,6 +871,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function applyLanguage(lang) {
         currentLang = I18N[lang] ? lang : "id";
         document.documentElement.lang = currentLang;
+        try {
+            localStorage.setItem("fawwaz-lang", currentLang);
+        } catch (e) {}
 
         const dict = I18N[currentLang];
         document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -1162,15 +1076,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
             footer.append(detailBtn);
 
-            if (project.demoUrl && !project.demoUrl.startsWith("#TODO")) {
+            const cardActionUrl = project.caseStudyUrl
+                ? project.caseStudyUrl
+                : (project.demoUrl && !project.demoUrl.startsWith("#TODO") ? project.demoUrl : "");
+
+            if (cardActionUrl) {
+                const isCaseStudy = Boolean(project.caseStudyUrl);
+                const actionLabelText = isCaseStudy ? dict["proj.caseStudy"] : dict["proj.liveDemo"];
                 const demoLink = document.createElement("a");
-                demoLink.href = project.demoUrl;
+                demoLink.href = cardActionUrl;
                 demoLink.target = "_blank";
                 demoLink.rel = "noopener noreferrer";
-                demoLink.className = "btn btn-sm btn-secondary btn-trailing-icon project-demo-link";
-                demoLink.setAttribute("aria-label", `${dict["proj.liveDemo"]}: ${project.title[currentLang]}`);
+                demoLink.className = isCaseStudy
+                    ? "btn btn-sm btn-primary btn-trailing-icon project-demo-link"
+                    : "btn btn-sm btn-secondary btn-trailing-icon project-demo-link";
+                demoLink.setAttribute("aria-label", `${actionLabelText}: ${project.title[currentLang]}`);
                 const demoText = document.createElement("span");
-                demoText.textContent = dict["proj.liveDemo"];
+                demoText.textContent = actionLabelText;
 
                 const extSvg = document.createElementNS(svgNS, "svg");
                 extSvg.setAttribute("width", "14");
@@ -1397,84 +1319,6 @@ document.addEventListener("DOMContentLoaded", () => {
         updateTooltip(0);
     }
 
-    const lightboxEl = document.getElementById("evidence-lightbox");
-    const lightboxBackdrop = document.getElementById("lightbox-backdrop");
-    const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
-    const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
-    const lightboxNextBtn = document.getElementById("lightbox-next-btn");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxBadge = document.getElementById("lightbox-badge");
-    const lightboxCaption = document.getElementById("lightbox-caption");
-    const lightboxCounter = document.getElementById("lightbox-counter");
-    let lightboxItems = [];
-    let lightboxIndex = 0;
-    let lightboxReturnFocus = null;
-
-    function renderLightboxSlide() {
-        if (!lightboxItems.length || !lightboxImg) return;
-        const item = lightboxItems[lightboxIndex];
-        const caption = item.caption[currentLang] || item.caption.id;
-        lightboxImg.src = item.src;
-        lightboxImg.alt = caption;
-        if (lightboxBadge) lightboxBadge.textContent = item.tag;
-        if (lightboxCaption) lightboxCaption.textContent = caption;
-        if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
-        if (lightboxPrevBtn) lightboxPrevBtn.disabled = lightboxItems.length <= 1;
-        if (lightboxNextBtn) lightboxNextBtn.disabled = lightboxItems.length <= 1;
-    }
-
-    function openEvidenceLightbox(items, startIndex, triggerEl = null) {
-        if (!lightboxEl || !items || !items.length) return;
-        lightboxItems = items;
-        lightboxIndex = startIndex;
-        lightboxReturnFocus = triggerEl || document.activeElement;
-        renderLightboxSlide();
-        lightboxEl.hidden = false;
-        if (lightboxCloseBtn) lightboxCloseBtn.focus();
-    }
-
-    function closeEvidenceLightbox() {
-        if (!lightboxEl || lightboxEl.hidden) return;
-        lightboxEl.hidden = true;
-        if (lightboxImg) lightboxImg.removeAttribute("src");
-        if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === "function") {
-            lightboxReturnFocus.focus({ preventScroll: true });
-        }
-    }
-
-    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeEvidenceLightbox);
-    if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeEvidenceLightbox);
-    if (lightboxPrevBtn) {
-        lightboxPrevBtn.addEventListener("click", () => {
-            if (!lightboxItems.length) return;
-            lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-            renderLightboxSlide();
-        });
-    }
-    if (lightboxNextBtn) {
-        lightboxNextBtn.addEventListener("click", () => {
-            if (!lightboxItems.length) return;
-            lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
-            renderLightboxSlide();
-        });
-    }
-    if (lightboxEl) {
-        lightboxEl.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                event.stopPropagation();
-                closeEvidenceLightbox();
-            } else if (event.key === "ArrowLeft" && lightboxItems.length > 1) {
-                event.preventDefault();
-                lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-                renderLightboxSlide();
-            } else if (event.key === "ArrowRight" && lightboxItems.length > 1) {
-                event.preventDefault();
-                lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
-                renderLightboxSlide();
-            }
-        });
-    }
-
     function populateProjectModal(projectId) {
         const project = getVisibleProjects().find((p) => p.id === projectId);
         if (!project) return;
@@ -1491,8 +1335,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const stackEl = document.getElementById("modal-tech-stack");
         const articlesSection = document.getElementById("modal-articles-section");
         const articlesList = document.getElementById("modal-articles-list");
-        const evidenceSection = document.getElementById("modal-evidence-section");
-        const evidenceGrid = document.getElementById("modal-evidence-grid");
         const repoBtn = document.getElementById("modal-repo-btn");
         const demoBtn = document.getElementById("modal-demo-btn");
         const repoLabel = document.getElementById("modal-repo-label");
@@ -1565,48 +1407,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        if (evidenceSection && evidenceGrid) {
-            evidenceGrid.replaceChildren();
-            const hasEvidence = Array.isArray(project.evidence) && project.evidence.length > 0;
-            evidenceSection.hidden = !hasEvidence;
-            if (hasEvidence) {
-                project.evidence.forEach((ev, idx) => {
-                    const captionText = ev.caption[currentLang] || ev.caption.id;
-                    const cardBtn = document.createElement("button");
-                    cardBtn.type = "button";
-                    cardBtn.className = "evidence-card";
-                    cardBtn.setAttribute("aria-label", `${dict["modal.zoomPrefix"]}: ${captionText}`);
-
-                    const thumbWrap = document.createElement("div");
-                    thumbWrap.className = "evidence-thumb-wrap";
-                    const img = document.createElement("img");
-                    img.src = ev.src;
-                    img.alt = captionText;
-                    img.loading = "lazy";
-                    thumbWrap.append(img);
-
-                    const meta = document.createElement("div");
-                    meta.className = "evidence-meta";
-                    const tagEl = document.createElement("span");
-                    tagEl.className = "evidence-tag mono";
-                    tagEl.textContent = ev.tag;
-                    const capEl = document.createElement("span");
-                    capEl.className = "evidence-caption";
-                    capEl.textContent = captionText;
-                    meta.append(tagEl, capEl);
-
-                    cardBtn.append(thumbWrap, meta);
-                    cardBtn.addEventListener("click", () => {
-                        openEvidenceLightbox(project.evidence, idx, cardBtn);
-                    });
-                    evidenceGrid.append(cardBtn);
-                });
-            }
-        }
-
         const repoIsTodo = !project.repoUrl || project.repoUrl.startsWith("#TODO");
-        const demoMissing = !project.demoUrl;
-        const demoIsTodo = typeof project.demoUrl === "string" && project.demoUrl.startsWith("#TODO");
+        const primaryUrl = project.caseStudyUrl || project.demoUrl;
+        const primaryMissing = !primaryUrl;
+        const primaryIsTodo = typeof primaryUrl === "string" && primaryUrl.startsWith("#TODO");
 
         if (repoBtn && repoLabel) {
             repoBtn.href = repoIsTodo ? "#projects" : project.repoUrl;
@@ -1622,17 +1426,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (demoBtn && demoLabel) {
-            demoBtn.hidden = demoMissing;
-            if (!demoMissing) {
-                demoBtn.href = demoIsTodo ? "#projects" : project.demoUrl;
-                demoBtn.classList.toggle("btn-disabled-todo", demoIsTodo);
-                demoBtn.setAttribute("aria-disabled", String(demoIsTodo));
-                if (demoIsTodo) {
+            demoBtn.hidden = primaryMissing;
+            if (!primaryMissing) {
+                demoBtn.href = primaryIsTodo ? "#projects" : primaryUrl;
+                demoBtn.classList.toggle("btn-disabled-todo", primaryIsTodo);
+                demoBtn.setAttribute("aria-disabled", String(primaryIsTodo));
+                if (primaryIsTodo) {
                     demoBtn.removeAttribute("target");
                     demoLabel.textContent = dict["modal.todoDemo"];
                 } else {
                     demoBtn.target = "_blank";
-                    demoLabel.textContent = dict["modal.demo"];
+                    demoLabel.textContent = project.caseStudyUrl ? dict["modal.caseStudyBtn"] : dict["modal.demo"];
                 }
             }
         }
@@ -1664,7 +1468,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function closeProjectModal() {
-        closeEvidenceLightbox();
         if (!projectModal || !modalBackdrop || projectModal.hidden) return;
         projectModal.classList.remove("is-open");
         projectModal.setAttribute("aria-hidden", "true");
@@ -2433,7 +2236,12 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // Initialize default language, projects, CLI, pipeline progress & timeline
-    applyLanguage("id");
+    let initialLang = "id";
+    try {
+        const storedLang = localStorage.getItem("fawwaz-lang");
+        if (storedLang === "en" || storedLang === "id") initialLang = storedLang;
+    } catch (e) {}
+    applyLanguage(initialLang);
     measureTimelineTrack();
     updateNavbarPipeline();
     updateExperienceTimeline();

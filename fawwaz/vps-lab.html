@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studi Kasus VPS 12 Container — Fawwaz Fadel Rahman</title>
+    <meta name="description" content="Studi kasus lengkap arsitektur 12 container (Nginx Reverse Proxy, Certbot TLS, UFW, Fail2ban, PostgreSQL, MySQL, MongoDB, Redis, Prometheus, Grafana, cAdvisor) di VPS 2 vCPU / 2 GB RAM.">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("fawwaz-theme");
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    document.documentElement.setAttribute("data-theme", savedTheme);
+                }
+                var savedLang = localStorage.getItem("fawwaz-lang");
+                if (savedLang === "en" || savedLang === "id") {
+                    document.documentElement.lang = savedLang;
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="case-study-page">
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+    <a class="skip-link" href="#case-main" data-cs-i18n="skip">Lewati ke konten utama</a>
+
+    <header class="cs-topbar">
+        <div class="cs-topbar-inner">
+            <div class="cs-topbar-left">
+                <a href="index.html#projects" class="btn btn-sm btn-secondary cs-back-btn">
+                    <span aria-hidden="true">&larr;</span>
+                    <span data-cs-i18n="nav.back">Kembali ke Portofolio</span>
+                </a>
+                <span class="cs-breadcrumb mono">/projects/reverse-proxy-simulation</span>
+            </div>
+            <div class="cs-topbar-right">
+                <div class="lang-switch" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-cs-lang="id" aria-pressed="true">ID</button>
+                    <button type="button" class="lang-btn" data-cs-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <button type="button" class="icon-btn" id="cs-theme-toggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+                    <span class="icon-swap-grid" aria-hidden="true">
+                        <svg class="icon-swap-layer icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
+                        <svg class="icon-swap-layer icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </span>
+                </button>
+                <a href="https://github.com/Fawwazfara/reverse-proxy-simulation" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary cs-repo-top">
+                    <span>GitHub Repo</span>
+                    <span aria-hidden="true">&#8599;</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="case-main" class="cs-main">
+        <!-- HERO & PROFICIENCY NARRATIVE -->
+        <section class="cs-hero">
+            <div class="cs-eyebrow mono">
+                <span class="badge-pill badge-green">CASE STUDY · INFRASTRUCTURE &amp; DEVOPS</span>
+                <span class="cs-spec-tag">2 vCPU · 2 GiB RAM VPS · 12 CONTAINERS</span>
+            </div>
+
+            <h1 class="cs-title" data-cs-i18n="hero.title">
+                Merancang, Mengamankan, dan Mengoptimalkan Infrastruktur 12 Container di VPS 2 Core / 2 GB RAM
+            </h1>
+
+            <p class="cs-lead" data-cs-i18n="hero.lead">
+                Di proyek ini saya membangun seluruh alur infrastruktur produksi dari nol di atas satu VPS Linux dengan sumber daya terbatas (2 vCPU, 2 GiB RAM): mulai dari Nginx Reverse Proxy dengan TLS Let's Encrypt otomatis, hardening firewall UFW &amp; Fail2ban, isolasi jaringan 3 aplikasi multi-runtime (Laravel, Node.js, Go) beserta 3 database + Redis LRU, simulasi bencana backup-restore, hingga stack observability penuh (Prometheus, Grafana, cAdvisor, Node Exporter).
+            </p>
+
+            <div class="surface-card cs-mastery-box">
+                <div class="cs-mastery-label mono" data-cs-i18n="hero.masteryLabel">MENGAPA PROYEK INI MENUNJUKKAN KEMAMPUAN NYATA</div>
+                <p class="cs-mastery-text" data-cs-i18n="hero.masteryText">
+                    Menjalankan 12 container (termasuk MySQL 8, MongoDB 7, PostgreSQL 16, Redis, Prometheus, dan Grafana) di server ber-RAM besar itu mudah. Tantangan sebenarnya muncul ketika total kapasitas RAM hanya 2 GiB: setiap megabyte buffer database, interval scrape metrics, socket containerd pada cAdvisor, hingga isolasi DNS internal harus dihitung dan diuji langsung agar sistem tetap stabil tanpa OOM killer — dan hasilnya seluruh stack berjalan nyaman dengan pemakaian RAM hanya ~806 MiB (42%).
+                </p>
+            </div>
+
+            <div class="cs-kpi-grid">
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">12 Containers</span>
+                    <span class="cs-kpi-label mono" data-cs-i18n="kpi.containers">Berjalan bersamaan stabil</span>
+                </div>
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">806 MiB / 1.9 GiB</span>
+                    <span class="cs-kpi-label mono" data-cs-i18n="kpi.ram">RAM terpakai (42%, 1.1 GiB bebas)</span>
+                </div>
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">5 Networks</span>
+                    <span class="cs-kpi-label mono" data-cs-i18n="kpi.networks">Isolasi internal: true ketat</span>
+                </div>
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">0 Data Loss</span>
+                    <span class="cs-kpi-label mono" data-cs-i18n="kpi.dr">Backup &amp; Restore 3 DB + Redis teruji</span>
+                </div>
+            </div>
+
+            <!-- CHAPTER JUMP NAV -->
+            <nav class="cs-chapter-nav mono" aria-label="Navigasi bab studi kasus">
+                <a href="#ch-arch" data-cs-i18n="nav.ch0">00 / Arsitektur</a>
+                <a href="#ch-edge" data-cs-i18n="nav.ch1">01 / Edge &amp; TLS</a>
+                <a href="#ch-security" data-cs-i18n="nav.ch2">02 / Hardening Host</a>
+                <a href="#ch-data" data-cs-i18n="nav.ch3">03 / Isolasi DB &amp; Redis</a>
+                <a href="#ch-dr" data-cs-i18n="nav.ch4">04 / Backup &amp; Restore</a>
+                <a href="#ch-obs" data-cs-i18n="nav.ch5">05 / Observability &amp; Tuning</a>
+            </nav>
+        </section>
+
+        <!-- CHAPTER 00: ARCHITECTURE DIAGRAM -->
+        <section id="ch-arch" class="cs-chapter">
+            <div class="cs-chapter-head">
+                <span class="cs-chapter-num mono">00 / ARCHITECTURE TOPOLOGY</span>
+                <h2 class="cs-chapter-title" data-cs-i18n="ch0.title">Peta Arsitektur &amp; Batas Isolasi Jaringan</h2>
+                <p class="cs-chapter-desc" data-cs-i18n="ch0.desc">
+                    Hanya Nginx yang mengekspos port 80 &amp; 443 ke internet. Setiap aplikasi hanya bisa berbicara dengan database miliknya masing-masing melalui Docker network internal: true yang tidak memiliki rute keluar maupun akses lintas container.
+                </p>
+            </div>
+            <div class="surface-card cs-arch-card">
+                <div class="arch-svg-scroll" id="cs-arch-svg"></div>
+                <div class="arch-tooltip mono" id="cs-arch-tooltip" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 01: NGINX REVERSE PROXY & CERTBOT TLS -->
+        <section id="ch-edge" class="cs-chapter">
+            <div class="cs-chapter-head">
+                <span class="cs-chapter-num mono">01 / EDGE GATEWAY &amp; AUTOMATED TLS</span>
+                <h2 class="cs-chapter-title" data-cs-i18n="ch1.title">Nginx Reverse Proxy Default-Deny &amp; Otomasi SSL Let's Encrypt</h2>
+                <p class="cs-chapter-desc" data-cs-i18n="ch1.desc">
+                    Saya mengonfigurasi Nginx 1.27 Alpine sebagai satu-satunya pintu masuk HTTP/2 &amp; TLSv1.2/1.3 untuk 4 subdomain (laravel, node, go, grafana). Koneksi langsung ke IP VPS atau domain tak dikenal langsung diputus dengan kode 444 dan ssl_reject_handshake on agar bot pemindai tidak mendapatkan respons.
+                </p>
+            </div>
+
+            <ul class="cs-bullets">
+                <li data-cs-i18n="ch1.b1">HTTP pada port 80 hanya mengizinkan path /.well-known/acme-challenge/ untuk verifikasi Certbot; seluruh request lain langsung di-redirect 301 ke HTTPS.</li>
+                <li data-cs-i18n="ch1.b2">Meneruskan header identitas asli (Host, X-Real-IP, X-Forwarded-For, X-Forwarded-Proto) serta WebSocket upgrade header khusus untuk Grafana Live.</li>
+                <li data-cs-i18n="ch1.b3">Container certbot ditempatkan di profiles: ["tools"] sehingga tidak memakan RAM harian, hanya dipanggil saat penerbitan dan simulasi perpanjangan otomatis (--dry-run).</li>
+            </ul>
+
+            <div class="cs-proof-stack">
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="0">
+                        <img src="images/vps-lab/01-nginx-https-up.jpeg" alt="Container app-go, app-laravel, app-node, dan nginx-proxy berjalan stabil dengan respons HTTP/2 200">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 01 · EDGE HTTP/2 200</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.1">Seluruh container aplikasi dan Nginx Proxy tetap aktif melayani respons HTTP/2 200 melalui HTTPS setelah proses hardening diterapkan.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="1">
+                        <img src="images/vps-lab/02-certbot-renewal.jpeg" alt="Output docker compose run --rm certbot renew --dry-run berhasil untuk sertifikat wac-apps">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 02 · CERTBOT AUTO-RENEWAL DRY-RUN</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.2">Simulasi perpanjangan otomatis sertifikat TLS multi-domain wac-apps (fullchain.pem) berjalan sukses tanpa downtime layanan.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- CHAPTER 02: LINUX HOST HARDENING -->
+        <section id="ch-security" class="cs-chapter">
+            <div class="cs-chapter-head">
+                <span class="cs-chapter-num mono">02 / LINUX &amp; SSH HARDENING</span>
+                <h2 class="cs-chapter-title" data-cs-i18n="ch2.title">Firewall UFW Ketat &amp; Proteksi Brute-Force Fail2ban</h2>
+                <p class="cs-chapter-desc" data-cs-i18n="ch2.desc">
+                    Server publik langsung menjadi target pemindaian bot begitu online. Saya menerapkan kebijakan UFW default deny incoming yang hanya membuka port 22, 80, dan 443, memvalidasi sshd (-t) dengan otentikasi public-key, serta mengaktifkan Fail2ban yang terhubung ke systemd journal.
+                </p>
+            </div>
+
+            <div class="cs-proof-stack">
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="2">
+                        <img src="images/vps-lab/03-ufw-firewall.jpeg" alt="Status UFW verbose menunjukkan default deny incoming dan hanya port 22, 80, 443 yang dibuka">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 03 · UFW STATUS VERBOSE</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.3">Semua port internal database (5432, 3306, 27017, 6379) dan exporter tertutup rapat dari luar; hanya port 22, 80, dan 443/tcp (IPv4/IPv6) yang diizinkan.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="3">
+                        <img src="images/vps-lab/04-fail2ban-jail.jpeg" alt="Status Fail2ban jail sshd aktif memantau journal systemd dan mem-ban IP brute-force">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 04 · FAIL2BAN SSHD JAIL</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.4">Fail2ban membaca log sshd secara real-time dan terbukti langsung memblokir IP penyerang nyata (Banned IP list: 195.178.110.217).</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- CHAPTER 03: INTERNAL NETWORK ISOLATION & REDIS CACHE -->
+        <section id="ch-data" class="cs-chapter">
+            <div class="cs-chapter-head">
+                <span class="cs-chapter-num mono">03 / DATA TIER ISOLATION &amp; CACHING</span>
+                <h2 class="cs-chapter-title" data-cs-i18n="ch3.title">Isolasi 5 Network Internal &amp; Redis LRU Berpassword</h2>
+                <p class="cs-chapter-desc" data-cs-i18n="ch3.desc">
+                    Masing-masing dari tiga stack backend — Go + PostgreSQL 16, Laravel + MySQL 8, dan Node.js + MongoDB 7 + Redis 7 — diikat pada bridge internal: true terpisah (go-db, laravel-db, node-db, node-cache) plus monitoring internal. Artinya apabila proxy atau app lain disusupi, attacker tetap tidak bisa menjangkau engine database lain.
+                </p>
+            </div>
+
+            <div class="cs-proof-stack">
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="4">
+                        <img src="images/vps-lab/05-network-isolation.jpeg" alt="Pengujian DNS docker exec nginx-proxy getent hosts postgres gagal sementara app-go berhasil">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 05 · DOCKER INTERNAL:TRUE VERIFICATION</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.5">Perintah getent hosts postgres dari container nginx-proxy tidak menghasilkan apa-apa, sedangkan dari app-go me-resolve tepat ke IP internal 172.22.0.2.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="5">
+                        <img src="images/vps-lab/06-redis-cache.jpeg" alt="Curl ke endpoint https://node.wac.web.id/api/items menunjukkan cache miss lalu cache hit">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 06 · REDIS CACHE MISS → HIT + FALLBACK</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.6">Pengujian endpoint /api/items lewat HTTPS memperlihatkan permintaan pertama status "cache":"miss" lalu permintaan kedua seketika berubah menjadi "cache":"hit", lengkap dengan proteksi requirepass &amp; graceful fallback saat cache/DB dimatikan.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- CHAPTER 04: DISASTER RECOVERY DRILLS -->
+        <section id="ch-dr" class="cs-chapter">
+            <div class="cs-chapter-head">
+                <span class="cs-chapter-num mono">04 / BACKUP &amp; DISASTER RECOVERY DRILLS</span>
+                <h2 class="cs-chapter-title" data-cs-i18n="ch4.title">Simulasi Bencana Nyata: Drop Database/Table &amp; Restore Gzip</h2>
+                <p class="cs-chapter-desc" data-cs-i18n="ch4.desc">
+                    Backup yang tidak pernah diuji restore sama saja dengan tidak punya backup. Saya mengeksekusi backup terkompresi untuk PostgreSQL (pg_dump), MySQL (mysqldump --single-transaction), MongoDB (mongodump --archive --gzip), dan Redis (.rdb AOF), lalu sengaja melakukan DROP TABLE dan db.dropDatabase() untuk memverifikasi proses pemulihan kembali utuh.
+                </p>
+            </div>
+
+            <div class="cs-proof-stack">
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="6">
+                        <img src="images/vps-lab/07-backup-restore.jpeg" alt="Simulasi DROP TABLE di MySQL dan pemulihan via gunzip mysqldump serta arsip backup godb, nodedb, dan redis">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 07 · DROP TABLE &amp; RESTORE VERIFICATION</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.7">Terlihat arsip backup harian (godb-*.sql.gz, laraveldb-*.sql.gz, nodedb-*.archive.gz, redis-*.rdb) di ~/backups serta proses DROP TABLE catatan hingga data kembali terbaca utuh setelah restore.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- CHAPTER 05: RESOURCE TUNING & OBSERVABILITY -->
+        <section id="ch-obs" class="cs-chapter">
+            <div class="cs-chapter-head">
+                <span class="cs-chapter-num mono">05 / 2GB VPS RESOURCE TUNING &amp; OBSERVABILITY</span>
+                <h2 class="cs-chapter-title" data-cs-i18n="ch5.title">Menaklukkan Budget 2 GiB RAM, Error cAdvisor &amp; Telemetry Grafana</h2>
+                <p class="cs-chapter-desc" data-cs-i18n="ch5.desc">
+                    Bagian paling menantang: membuat 12 container termasuk 3 database berat dan monitoring stack berjalan harmonis pada VPS 2 vCPU / 2 GiB RAM. Saya menerapkan batas keras mem_limit di Docker Compose, memangkas buffer engine database, memperlonggar interval Prometheus menjadi 30s (retensi 7 hari), serta memperbaiki error cAdvisor dengan mengarahkannya ke socket containerd namespace moby.
+                </p>
+            </div>
+
+            <div class="surface-card cs-table-card">
+                <div class="cs-table-wrap">
+                    <table class="cs-table">
+                        <thead>
+                            <tr>
+                                <th data-cs-i18n="tbl.service">Service</th>
+                                <th data-cs-i18n="tbl.cap">Batas mem_limit</th>
+                                <th data-cs-i18n="tbl.actual">Aktual (docker stats)</th>
+                                <th data-cs-i18n="tbl.tuning">Konfigurasi Optimasi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="mono">
+                            <tr><td>nginx-proxy</td><td>64 MiB</td><td>9.60 MiB</td><td class="sans" data-cs-i18n="t.nginx">HTTP/2, drop 444 host asing</td></tr>
+                            <tr><td>app-go</td><td>64 MiB</td><td>4.97 MiB</td><td class="sans" data-cs-i18n="t.go">Compiled binary net/http super ringan</td></tr>
+                            <tr><td>app-node</td><td>192 MiB</td><td>20.50 MiB</td><td class="sans" data-cs-i18n="t.node">init: true, Redis cache + graceful fallback</td></tr>
+                            <tr><td>app-laravel</td><td>256 MiB</td><td>21.49 MiB</td><td class="sans" data-cs-i18n="t.laravel">APP_DEBUG=false, MySQL internal bridge</td></tr>
+                            <tr><td>redis</td><td>96 MiB</td><td>1.25 MiB</td><td class="sans" data-cs-i18n="t.redis">maxmemory 64mb, allkeys-lru, AOF + auth</td></tr>
+                            <tr><td>postgres</td><td>256 MiB</td><td>16.15 MiB</td><td class="sans" data-cs-i18n="t.pg">Alpine image, pg_isready healthcheck</td></tr>
+                            <tr><td>mysql</td><td>512 MiB</td><td>14.95 MiB</td><td class="sans" data-cs-i18n="t.mysql">innodb-buffer-pool 128M, perf_schema OFF, max_conn 30</td></tr>
+                            <tr><td>mongodb</td><td>512 MiB</td><td>157.30 MiB</td><td class="sans" data-cs-i18n="t.mongo">wiredTigerCacheSizeGB 0.25 cap</td></tr>
+                            <tr><td>prometheus</td><td>192 MiB</td><td>56.65 MiB</td><td class="sans" data-cs-i18n="t.prom">scrape_interval 30s, retensi TSDB 7 hari</td></tr>
+                            <tr><td>grafana</td><td>192 MiB</td><td>135.40 MiB</td><td class="sans" data-cs-i18n="t.grafana">Signup OFF, HTTPS + WebSocket via Nginx</td></tr>
+                            <tr><td>cadvisor</td><td>128 MiB</td><td>41.72 MiB</td><td class="sans" data-cs-i18n="t.cadvisor">housekeeping 30s, containerd namespace moby</td></tr>
+                            <tr><td>node-exporter</td><td>32 MiB</td><td>16.32 MiB</td><td class="sans" data-cs-i18n="t.nodeexp">Read-only rootfs host metrics</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cs-proof-stack">
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="7">
+                        <img src="images/vps-lab/08-docker-stats-12c.jpeg" alt="Output docker stats seluruh 12 container aktif dengan pemakaian RAM rendah">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 08 · DOCKER STATS (12 CONTAINERS CONCURRENT)</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.8">Ke-12 container berjalan bersamaan di bawah batas mem_limit ketat; total pemakaian host (free -h) hanya 806 MiB dari 1.9 GiB dengan 1.1 GiB RAM tersedia.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="8">
+                        <img src="images/vps-lab/09-grafana-node-exporter.jpeg" alt="Dashboard Grafana Node Exporter Full lewat HTTPS menunjukkan 2 CPU Core, 2 GiB RAM terpakai 42%, uptime 3.4 minggu">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 09 · GRAFANA NODE EXPORTER FULL</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.9">Terlihat jelas metrik real-time VPS: 2 CPU Cores, RAM Total 2 GiB (42.0% used), CPU Busy 6.3%, System Load 8.5%, dan Uptime 3.4 minggu melalui URL HTTPS berautentikasi.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="surface-card cs-proof-figure">
+                    <button type="button" class="cs-figure-btn" data-lb-index="9">
+                        <img src="images/vps-lab/10-grafana-cadvisor.jpeg" alt="Dashboard Grafana cAdvisor menampilkan grafik CPU dan Memory usage tiap container Docker">
+                    </button>
+                    <figcaption class="cs-figcaption">
+                        <span class="cs-fig-tag mono">PROOF 10 · GRAFANA CADVISOR CONTAINER TELEMETRY</span>
+                        <span class="cs-fig-text" data-cs-i18n="fig.10">Metrik CPU dan memori per-container berhasil terbaca mulus di Grafana setelah menyelesaikan error kompatibilitas overlayfs/containerd pada cAdvisor.</span>
+                        <span class="cs-zoom-hint mono" data-cs-i18n="fig.zoom">Klik gambar untuk layar penuh</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- LINKEDIN ARTICLES & REPO CTA -->
+        <section class="cs-chapter">
+            <div class="surface-card cs-cta-banner">
+                <div class="cs-cta-head">
+                    <h2 class="cs-chapter-title" data-cs-i18n="cta.title">Artikel Teknis Lengkap &amp; Kode Konfigurasi</h2>
+                    <p class="cs-chapter-desc" data-cs-i18n="cta.desc">
+                        Seluruh perjalanan lab dan catatan pemecahan masalahnya juga saya dokumentasikan dalam 3 seri artikel LinkedIn dan file docker-compose.yml / nginx.conf yang terbuka di GitHub.
+                    </p>
+                </div>
+                <div class="modal-articles-list">
+                    <a href="https://lnkd.in/p/eHPPtraw" target="_blank" rel="noopener noreferrer" class="modal-article-link">
+                        <span class="modal-article-part mono">Part 1 · LinkedIn &#8599;</span>
+                        <span class="modal-article-title" data-cs-i18n="art.1">Nginx Reverse Proxy, Certbot TLS &amp; Host Hardening</span>
+                    </a>
+                    <a href="https://lnkd.in/p/eRaKpfvY" target="_blank" rel="noopener noreferrer" class="modal-article-link">
+                        <span class="modal-article-part mono">Part 2 · LinkedIn &#8599;</span>
+                        <span class="modal-article-title" data-cs-i18n="art.2">Isolasi DB, Redis Caching &amp; Uji Backup-Restore</span>
+                    </a>
+                    <a href="https://lnkd.in/p/gwu56-pT" target="_blank" rel="noopener noreferrer" class="modal-article-link">
+                        <span class="modal-article-part mono">Part 3 · LinkedIn &#8599;</span>
+                        <span class="modal-article-title" data-cs-i18n="art.3">Prometheus, Grafana, cAdvisor &amp; Optimasi VPS 2GB</span>
+                    </a>
+                </div>
+                <div class="cs-cta-actions">
+                    <a href="https://github.com/Fawwazfara/reverse-proxy-simulation" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <span data-cs-i18n="cta.repo">Lihat Repository GitHub</span>
+                        <span aria-hidden="true">&#8599;</span>
+                    </a>
+                    <a href="index.html#projects" class="btn btn-secondary" data-cs-i18n="nav.back">Kembali ke Portofolio</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FULLSCREEN LIGHTBOX -->
+    <div class="evidence-lightbox" id="cs-lightbox" role="dialog" aria-modal="true" aria-labelledby="cs-lb-caption" hidden>
+        <div class="lightbox-backdrop" id="cs-lb-backdrop"></div>
+        <div class="lightbox-frame surface-card">
+            <div class="lightbox-top">
+                <span class="badge-pill badge-green mono" id="cs-lb-badge"></span>
+                <button type="button" class="icon-btn" id="cs-lb-close" aria-label="Tutup pratinjau">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="lightbox-media">
+                <img id="cs-lb-img" src="" alt="">
+            </div>
+            <div class="lightbox-bottom">
+                <p class="lightbox-caption" id="cs-lb-caption"></p>
+                <div class="lightbox-nav">
+                    <button type="button" class="btn btn-sm btn-secondary" id="cs-lb-prev" aria-label="Gambar sebelumnya">&larr;</button>
+                    <span class="mono lightbox-counter" id="cs-lb-counter"></span>
+                    <button type="button" class="btn btn-sm btn-secondary" id="cs-lb-next" aria-label="Gambar berikutnya">&rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container mono">
+            <span>&copy; 2026 Fawwaz Fadel Rahman</span>
+            <span class="footer-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>EOF · reverse-proxy-simulation case study</span>
+            </span>
+        </div>
+    </footer>
+
+    <script src="vps-lab.js"></script>
+</body>
+</html>
+

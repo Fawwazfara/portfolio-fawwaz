@@ -37,6 +37,10 @@
                 var saved = localStorage.getItem('fawwaz-theme');
                 var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
                 document.documentElement.setAttribute('data-theme', theme);
+                var savedLang = localStorage.getItem('fawwaz-lang');
+                if (savedLang === 'en' || savedLang === 'id') {
+                    document.documentElement.lang = savedLang;
+                }
             } catch (e) {}
         })();
     </script>
@@ -993,14 +997,6 @@
                     <h3 class="modal-box-label mono" data-i18n="modal.articles">Seri Artikel Dokumentasi (LinkedIn)</h3>
                     <div class="modal-articles-list" id="modal-articles-list"></div>
                 </div>
-
-                <div class="modal-evidence-section" id="modal-evidence-section" hidden>
-                    <div class="modal-arch-head">
-                        <h3 class="modal-box-label mono" data-i18n="modal.evidence">Bukti Eksekusi &amp; Pengujian</h3>
-                        <span class="arch-hint mono" data-i18n="modal.evidenceHint">Klik gambar untuk memperbesar</span>
-                    </div>
-                    <div class="evidence-grid" id="modal-evidence-grid"></div>
-                </div>
             </div>
 
             <div class="modal-footer">
@@ -1019,33 +1015,6 @@
                         <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
                 </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- EVIDENCE IMAGE LIGHTBOX (inside modal workflow) -->
-    <div class="evidence-lightbox" id="evidence-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
-        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-        <div class="lightbox-frame surface-card">
-            <div class="lightbox-top">
-                <span class="badge-pill badge-green mono" id="lightbox-badge"></span>
-                <button type="button" class="icon-btn" id="lightbox-close-btn" data-i18n-aria="modal.closeZoom" aria-label="Tutup pratinjau gambar">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="lightbox-media">
-                <img id="lightbox-img" src="" alt="">
-            </div>
-            <div class="lightbox-bottom">
-                <p class="lightbox-caption" id="lightbox-caption"></p>
-                <div class="lightbox-nav">
-                    <button type="button" class="btn btn-sm btn-secondary" id="lightbox-prev-btn" data-i18n-aria="modal.prevImg" aria-label="Gambar sebelumnya">&larr;</button>
-                    <span class="mono lightbox-counter" id="lightbox-counter"></span>
-                    <button type="button" class="btn btn-sm btn-secondary" id="lightbox-next-btn" data-i18n-aria="modal.nextImg" aria-label="Gambar berikutnya">&rarr;</button>
-                </div>
             </div>
         </div>
     </div>
