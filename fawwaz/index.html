@@ -481,7 +481,7 @@
                         <li class="tech-tag">AWS</li>
                         <li class="tech-tag">Linux</li>
                         <li class="tech-tag">Networking</li>
-                        <li class="tech-tag">Cloud Security</li>
+                        <li class="tech-tag">UFW &amp; Fail2ban</li>
                     </ul>
                 </article>
 
@@ -496,7 +496,7 @@
                             </svg>
                         </span>
                         <div class="stack-head-meta">
-                            <span class="level-badge level-learning mono" data-i18n="level.learning">Sedang dipelajari</span>
+                            <span class="level-badge level-proven mono" data-i18n="level.proven">Dipakai di proyek</span>
                             <span class="mono stack-code">srv_containers</span>
                         </div>
                     </div>
@@ -505,9 +505,10 @@
                         Mengemas aplikasi agar konsisten di tiap environment dan mengelola deployment berbasis container.
                     </p>
                     <ul class="tag-list">
-                        <li class="tech-tag tech-tag-learning">Docker <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
+                        <li class="tech-tag">Docker</li>
+                        <li class="tech-tag">Docker Compose</li>
+                        <li class="tech-tag">Internal Networks</li>
                         <li class="tech-tag tech-tag-learning">Kubernetes <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Containerization <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
                     </ul>
                 </article>
 
@@ -547,7 +548,7 @@
                             </svg>
                         </span>
                         <div class="stack-head-meta">
-                            <span class="level-badge level-learning mono" data-i18n="level.learning">Sedang dipelajari</span>
+                            <span class="level-badge level-proven mono" data-i18n="level.proven">Dipakai di proyek</span>
                             <span class="mono stack-code">srv_observability</span>
                         </div>
                     </div>
@@ -556,10 +557,10 @@
                         Pengumpulan metrik sistem dan aplikasi secara real-time serta visualisasi dashboard untuk memantau performa dan kesehatan layanan.
                     </p>
                     <ul class="tag-list">
-                        <li class="tech-tag tech-tag-learning">Prometheus <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Grafana <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Metrics Monitoring <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Dashboards <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
+                        <li class="tech-tag">Prometheus</li>
+                        <li class="tech-tag">Grafana</li>
+                        <li class="tech-tag">cAdvisor</li>
+                        <li class="tech-tag">Node Exporter</li>
                     </ul>
                 </article>
 
@@ -575,7 +576,7 @@
                             </svg>
                         </span>
                         <div class="stack-head-meta">
-                            <span class="level-badge level-learning mono" data-i18n="level.learning">Sedang dipelajari</span>
+                            <span class="level-badge level-proven mono" data-i18n="level.proven">Dipakai di proyek</span>
                             <span class="mono stack-code">srv_proxy_cache</span>
                         </div>
                     </div>
@@ -584,10 +585,10 @@
                         Pengaturan routing lalu lintas layanan di depan aplikasi serta pemanfaatan in-memory caching untuk mempercepat respons sistem.
                     </p>
                     <ul class="tag-list">
-                        <li class="tech-tag tech-tag-learning">Reverse Proxy <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Redis <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Traffic Routing <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">In-Memory Cache <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
+                        <li class="tech-tag">Nginx Reverse Proxy</li>
+                        <li class="tech-tag">Certbot TLS</li>
+                        <li class="tech-tag">Redis LRU</li>
+                        <li class="tech-tag">HTTP/2 &amp; Routing</li>
                     </ul>
                 </article>
 
@@ -953,6 +954,8 @@
                 <h2 class="modal-title" id="modal-project-title"></h2>
                 <p class="modal-summary" id="modal-project-summary"></p>
 
+                <div class="modal-metrics-strip" id="modal-metrics-strip" hidden></div>
+
                 <div class="modal-two-col">
                     <div class="modal-box">
                         <h3 class="modal-box-label mono" data-i18n="modal.problem">Masalah yang Diselesaikan</h3>
@@ -985,6 +988,19 @@
                         <p class="modal-box-text" id="modal-impact"></p>
                     </div>
                 </div>
+
+                <div class="modal-articles-section" id="modal-articles-section" hidden>
+                    <h3 class="modal-box-label mono" data-i18n="modal.articles">Seri Artikel Dokumentasi (LinkedIn)</h3>
+                    <div class="modal-articles-list" id="modal-articles-list"></div>
+                </div>
+
+                <div class="modal-evidence-section" id="modal-evidence-section" hidden>
+                    <div class="modal-arch-head">
+                        <h3 class="modal-box-label mono" data-i18n="modal.evidence">Bukti Eksekusi &amp; Pengujian</h3>
+                        <span class="arch-hint mono" data-i18n="modal.evidenceHint">Klik gambar untuk memperbesar</span>
+                    </div>
+                    <div class="evidence-grid" id="modal-evidence-grid"></div>
+                </div>
             </div>
 
             <div class="modal-footer">
@@ -1003,6 +1019,33 @@
                         <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
                 </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- EVIDENCE IMAGE LIGHTBOX (inside modal workflow) -->
+    <div class="evidence-lightbox" id="evidence-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-frame surface-card">
+            <div class="lightbox-top">
+                <span class="badge-pill badge-green mono" id="lightbox-badge"></span>
+                <button type="button" class="icon-btn" id="lightbox-close-btn" data-i18n-aria="modal.closeZoom" aria-label="Tutup pratinjau gambar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="lightbox-media">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+            <div class="lightbox-bottom">
+                <p class="lightbox-caption" id="lightbox-caption"></p>
+                <div class="lightbox-nav">
+                    <button type="button" class="btn btn-sm btn-secondary" id="lightbox-prev-btn" data-i18n-aria="modal.prevImg" aria-label="Gambar sebelumnya">&larr;</button>
+                    <span class="mono lightbox-counter" id="lightbox-counter"></span>
+                    <button type="button" class="btn btn-sm btn-secondary" id="lightbox-next-btn" data-i18n-aria="modal.nextImg" aria-label="Gambar berikutnya">&rarr;</button>
+                </div>
             </div>
         </div>
     </div>

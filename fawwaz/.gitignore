@@ -1,0 +1,4 @@
+# Keep raw working screenshot dump & backup archive local only
+images/screenshoot/
+porto.zip
+

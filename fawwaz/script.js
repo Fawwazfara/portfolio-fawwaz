@@ -69,6 +69,367 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         },
         {
+            id: "reverse-proxy-simulation",
+            status: "completed",
+            isPlaceholder: false,
+            tags: ["Cloud", "DevOps", "Monitoring", "Web"],
+            techStack: [
+                "Nginx",
+                "Docker Compose",
+                "Certbot TLS",
+                "UFW & Fail2ban",
+                "PostgreSQL",
+                "MySQL",
+                "MongoDB",
+                "Redis",
+                "Prometheus",
+                "Grafana"
+            ],
+            repoUrl: "https://github.com/Fawwazfara/reverse-proxy-simulation",
+            demoUrl: "",
+            title: {
+                id: "VPS Multi-App Reverse Proxy, Hardening & Observability",
+                en: "VPS Multi-App Reverse Proxy, Hardening & Observability"
+            },
+            summary: {
+                id: "Arsitektur 12 container (Laravel, Node.js, Go, 3 DB + Redis, Prometheus, Grafana, cAdvisor) berjalan stabil di VPS 2 vCPU / 2 GB RAM dengan isolasi network dan TLS otomatis.",
+                en: "12-container orchestration (Laravel, Node.js, Go, 3 DBs + Redis, Prometheus, Grafana, cAdvisor) running stably on a 2 vCPU / 2 GB RAM VPS with network isolation and automated TLS."
+            },
+            metrics: [
+                {
+                    value: "12 Containers",
+                    label: { id: "2 vCPU · 2 GiB VPS", en: "2 vCPU · 2 GiB VPS" }
+                },
+                {
+                    value: "806 MiB (42%)",
+                    label: { id: "RAM Terpakai (free -h)", en: "RAM Used (free -h)" }
+                },
+                {
+                    value: "5 Networks",
+                    label: { id: "Isolasi internal: true", en: "internal: true Isolation" }
+                },
+                {
+                    value: "3 DB + Redis",
+                    label: { id: "Backup & Restore Teruji", en: "Backup & Restore Proven" }
+                }
+            ],
+            problem: {
+                id: "Menyatukan 3 runtime web (Laravel, Node.js, Go), 3 engine database (MySQL, MongoDB, PostgreSQL), Redis cache, dan full monitoring stack di satu VPS terbatas 2 vCPU / 2 GB RAM sangat rentan kehabisan memori (OOM), kebocoran akses database ke jaringan publik, serangan brute-force SSH, serta kendala cAdvisor tidak terbaca di runtime containerd.",
+                en: "Running 3 distinct app runtimes (Laravel, Node.js, Go), 3 database engines (MySQL, MongoDB, PostgreSQL), Redis cache, and a full monitoring stack on a tight 2 vCPU / 2 GB RAM VPS risks OOM crashes, exposed database ports, SSH brute-force attacks, and cAdvisor failing to read metrics under modern containerd."
+            },
+            solution: {
+                id: "Membangun gerbang Nginx Reverse Proxy default-deny (HTTP 301 redirect ke HTTPS TLSv1.2/1.3 Certbot, tolak IP/host asing kode 444 & ssl_reject_handshake) dengan firewall UFW (port 22, 80, 443) + Fail2ban + SSH key auth. Seluruh database dan exporter diisolasi ke 5 Docker network internal: true, dibatasi mem_limit + tuning engine (InnoDB 128M, WiredTiger 0.25GB, Redis LRU 64MB, scrape 30s), diuji drill backup/restore tiap DB, dan cAdvisor diarahkan ke socket containerd namespace moby.",
+                en: "Architected a default-deny Nginx Reverse Proxy edge (HTTP 301 redirect to Certbot TLSv1.2/1.3, rejecting unknown IP/hosts via 444 & ssl_reject_handshake) behind UFW (22, 80, 443), Fail2ban, and SSH key-only auth. Isolated databases and exporters into 5 internal: true Docker networks, enforced mem_limit + engine caps (InnoDB 128M, WiredTiger 0.25GB, Redis LRU 64MB, 30s scrape), verified drop-and-restore drills on every DB, and pointed cAdvisor to the containerd moby namespace socket."
+            },
+            impact: {
+                id: "Seluruh 12 container berjalan bersamaan dengan penggunaan RAM hanya 806 MiB / 1.9 GiB (~42%, tersisa 1.1 GiB), CPU idle ~6.3%, uptime 3.4 minggu, IP penyerang SSH otomatis terbanned Fail2ban, isolasi network terbukti memblokir akses lintas service, cache hit/miss Redis terukur, dan seluruh backup DB berhasil dipulihkan tanpa kehilangan data.",
+                en: "All 12 containers run simultaneously using only 806 MiB / 1.9 GiB RAM (~42%, 1.1 GiB available), ~6.3% CPU busy across 3.4 weeks uptime; SSH attackers are auto-banned by Fail2ban, cross-network DB resolution is strictly blocked, Redis hit/miss caching works with graceful fallback, and all DB restore drills passed cleanly."
+            },
+            articles: [
+                {
+                    part: "Part 1",
+                    title: {
+                        id: "Nginx Reverse Proxy, Certbot TLS & Host Hardening",
+                        en: "Nginx Reverse Proxy, Certbot TLS & Host Hardening"
+                    },
+                    url: "https://lnkd.in/p/eHPPtraw"
+                },
+                {
+                    part: "Part 2",
+                    title: {
+                        id: "Isolasi DB, Redis Caching & Uji Backup-Restore",
+                        en: "DB Isolation, Redis Caching & Backup-Restore Drills"
+                    },
+                    url: "https://lnkd.in/p/eRaKpfvY"
+                },
+                {
+                    part: "Part 3",
+                    title: {
+                        id: "Prometheus, Grafana, cAdvisor & Optimasi VPS 2GB",
+                        en: "Prometheus, Grafana, cAdvisor & 2GB VPS Tuning"
+                    },
+                    url: "https://lnkd.in/p/gwu56-pT"
+                }
+            ],
+            evidence: [
+                {
+                    src: "images/vps-lab/01-nginx-https-up.jpeg",
+                    tag: "EDGE · HTTP/2 200",
+                    caption: {
+                        id: "Seluruh app (Go, Laravel, Node) & Nginx berjalan stabil melayani HTTPS HTTP/2 setelah server hardening.",
+                        en: "All apps (Go, Laravel, Node) and Nginx serving HTTP/2 HTTPS cleanly after server hardening."
+                    }
+                },
+                {
+                    src: "images/vps-lab/02-certbot-renewal.jpeg",
+                    tag: "TLS · CERTBOT DRY-RUN",
+                    caption: {
+                        id: "Simulasi pembaruan otomatis sertifikat Let's Encrypt (wac-apps) via Docker profile tools berhasil.",
+                        en: "Automated Let's Encrypt renewal dry-run for multi-domain wac-apps succeeded via Docker certbot container."
+                    }
+                },
+                {
+                    src: "images/vps-lab/03-ufw-firewall.jpeg",
+                    tag: "SECURITY · UFW",
+                    caption: {
+                        id: "Kebijakan default deny incoming diaktifkan — hanya port 22, 80, dan 443/tcp yang dibuka ke publik.",
+                        en: "Default deny incoming policy enabled — only ports 22, 80, and 443/tcp are exposed externally."
+                    }
+                },
+                {
+                    src: "images/vps-lab/04-fail2ban-jail.jpeg",
+                    tag: "SECURITY · FAIL2BAN",
+                    caption: {
+                        id: "Fail2ban jail sshd aktif memantau journal systemd dan otomatis mem-ban IP brute-force SSH.",
+                        en: "Fail2ban sshd jail actively monitors systemd journal and automatically bans brute-force SSH IPs."
+                    }
+                },
+                {
+                    src: "images/vps-lab/05-network-isolation.jpeg",
+                    tag: "NETWORK · INTERNAL",
+                    caption: {
+                        id: "Bukti isolasi internal: true — nginx-proxy tidak bisa me-resolve host postgres, hanya app-go yang terhubung.",
+                        en: "Strict internal: true isolation proof — nginx-proxy cannot resolve postgres; only app-go reaches 172.22.0.2."
+                    }
+                },
+                {
+                    src: "images/vps-lab/06-redis-cache.jpeg",
+                    tag: "CACHE · REDIS LRU",
+                    caption: {
+                        id: "Pengujian endpoint Node API lewat HTTPS menunjukkan transisi cache MISS -> cache HIT di Redis (64MB LRU).",
+                        en: "Live HTTPS API check proving cache MISS -> cache HIT transitions backed by auth-protected Redis LRU."
+                    }
+                },
+                {
+                    src: "images/vps-lab/07-backup-restore.jpeg",
+                    tag: "DRILL · BACKUP & RESTORE",
+                    caption: {
+                        id: "Simulasi bencana: DROP TABLE pada MySQL diikuti restore dari arsip gzip (berdampingan dengan backup Postgres, Mongo & Redis).",
+                        en: "Disaster recovery drill: dropping a MySQL table and restoring from gzipped mysqldump alongside Postgres, Mongo & Redis backups."
+                    }
+                },
+                {
+                    src: "images/vps-lab/08-docker-stats-12c.jpeg",
+                    tag: "TUNING · DOCKER STATS",
+                    caption: {
+                        id: "12 container hidup bersamaan dengan batas mem_limit ketat agar total RAM tetap aman di VPS 2 GiB.",
+                        en: "All 12 containers running concurrently under explicit mem_limit caps within the 2 GiB RAM envelope."
+                    }
+                },
+                {
+                    src: "images/vps-lab/09-grafana-node-exporter.jpeg",
+                    tag: "GRAFANA · NODE EXPORTER",
+                    caption: {
+                        id: "Dashboard Node Exporter di grafana.wac.web.id (HTTPS): 2 CPU Cores, RAM 2 GiB terpakai 42.0%, CPU 6.3%, uptime 3.4 minggu.",
+                        en: "HTTPS Grafana Node Exporter dashboard showing 2 CPU cores, 42.0% of 2 GiB RAM used, 6.3% CPU, and 3.4 weeks uptime."
+                    }
+                },
+                {
+                    src: "images/vps-lab/10-grafana-cadvisor.jpeg",
+                    tag: "GRAFANA · CADVISOR",
+                    caption: {
+                        id: "Telemetri per-container cAdvisor berjalan normal setelah menyesuaikan flag socket containerd namespace moby.",
+                        en: "Per-container cAdvisor metrics streaming in Grafana after fixing containerd socket & moby namespace flags."
+                    }
+                }
+            ],
+            architecture: {
+                layout: "topology",
+                width: 780,
+                height: 368,
+                zones: [
+                    {
+                        x: 14,
+                        y: 12,
+                        w: 752,
+                        h: 96,
+                        label: {
+                            id: "EDGE & HOST HARDENING (PUBLIC PORTS: 22, 80, 443 ONLY)",
+                            en: "EDGE & HOST HARDENING (PUBLIC PORTS: 22, 80, 443 ONLY)"
+                        }
+                    },
+                    {
+                        x: 14,
+                        y: 124,
+                        w: 752,
+                        h: 100,
+                        label: {
+                            id: "APPLICATION & VISUALIZATION LAYER (*-proxy BRIDGES)",
+                            en: "APPLICATION & VISUALIZATION LAYER (*-proxy BRIDGES)"
+                        }
+                    },
+                    {
+                        x: 14,
+                        y: 240,
+                        w: 752,
+                        h: 116,
+                        isolated: true,
+                        label: {
+                            id: "ISOLATED BACKEND & OBSERVABILITY TIER (internal: true — NO PUBLIC ACCESS)",
+                            en: "ISOLATED BACKEND & OBSERVABILITY TIER (internal: true — NO PUBLIC ACCESS)"
+                        }
+                    }
+                ],
+                edges: [
+                    { from: "edge-fw", to: "nginx" },
+                    { from: "certbot", to: "nginx" },
+                    { from: "nginx", to: "app-laravel" },
+                    { from: "nginx", to: "app-node" },
+                    { from: "nginx", to: "app-go" },
+                    { from: "nginx", to: "grafana" },
+                    { from: "app-laravel", to: "mysql" },
+                    { from: "app-node", to: "mongo-redis" },
+                    { from: "app-go", to: "postgres" },
+                    { from: "prom-stack", to: "grafana" }
+                ],
+                nodes: [
+                    {
+                        id: "edge-fw",
+                        x: 34,
+                        y: 38,
+                        w: 196,
+                        h: 56,
+                        label: "UFW + Fail2ban",
+                        sub: "22 / 80 / 443 · SSH Key",
+                        tooltip: {
+                            id: "Firewall host memblokir seluruh port selain 22/80/443; Fail2ban mem-ban IP brute-force SSH lewat systemd journal.",
+                            en: "Host firewall denies all incoming ports except 22/80/443 while Fail2ban bans SSH brute-force IPs via systemd journal."
+                        }
+                    },
+                    {
+                        id: "nginx",
+                        x: 282,
+                        y: 38,
+                        w: 220,
+                        h: 56,
+                        label: "Nginx Reverse Proxy",
+                        sub: "TLS 1.3 · 301 · 444 Drop (64m)",
+                        tooltip: {
+                            id: "Gerbang tunggal HTTP/2 & TLSv1.3: redirect HTTP 301, tolak IP langsung (444 / ssl_reject_handshake), proxy ke 4 subdomain.",
+                            en: "Single HTTP/2 & TLSv1.3 gateway: 301 HTTP redirect, drops unknown hosts (444 / ssl_reject_handshake), routes 4 subdomains."
+                        }
+                    },
+                    {
+                        id: "certbot",
+                        x: 554,
+                        y: 38,
+                        w: 192,
+                        h: 56,
+                        label: "Certbot Let's Encrypt",
+                        sub: "Webroot Renew · tools profile",
+                        tooltip: {
+                            id: "Container Certbot ephemeral menerbitkan & memperpanjang sertifikat multi-domain wac-apps via volume bersama /var/www/certbot.",
+                            en: "Ephemeral Certbot container issues and renews multi-domain wac-apps TLS certificates via shared webroot volume."
+                        }
+                    },
+                    {
+                        id: "app-laravel",
+                        x: 34,
+                        y: 152,
+                        w: 162,
+                        h: 56,
+                        label: "app-laravel",
+                        sub: "PHP 8 · :8001 (256m)",
+                        tooltip: {
+                            id: "Layanan Laravel production di jaringan laravel-proxy & laravel-db dengan graceful database fallback dan batas memori 256m.",
+                            en: "Laravel service on laravel-proxy & laravel-db networks with graceful DB fallback and 256m memory cap."
+                        }
+                    },
+                    {
+                        id: "app-node",
+                        x: 214,
+                        y: 152,
+                        w: 162,
+                        h: 56,
+                        label: "app-node",
+                        sub: "Express · :8002 (192m)",
+                        tooltip: {
+                            id: "Layanan Node.js dengan init: true untuk SIGTERM rapi, terhubung ke MongoDB (node-db) & Redis LRU (node-cache).",
+                            en: "Node.js service with init: true for clean SIGTERM handling, bridged to MongoDB (node-db) and Redis LRU (node-cache)."
+                        }
+                    },
+                    {
+                        id: "app-go",
+                        x: 394,
+                        y: 152,
+                        w: 162,
+                        h: 56,
+                        label: "app-go",
+                        sub: "net/http · :8003 (64m)",
+                        tooltip: {
+                            id: "Binary Go ultra-ringan (4.9 MiB aktual, limit 64m) melayani /api/health & /api/items dengan backing PostgreSQL 16.",
+                            en: "Ultra-light Go binary (4.9 MiB live, 64m limit) serving /api/health & /api/items backed by PostgreSQL 16."
+                        }
+                    },
+                    {
+                        id: "grafana",
+                        x: 574,
+                        y: 152,
+                        w: 172,
+                        h: 56,
+                        label: "Grafana OSS",
+                        sub: "Auth HTTPS · WS (192m)",
+                        tooltip: {
+                            id: "Dashboard monitoring HTTPS di grafana.wac.web.id dengan signup dimatikan & dukungan WebSocket Grafana Live lewat Nginx.",
+                            en: "HTTPS Grafana dashboard at grafana.wac.web.id with signup disabled and Nginx WebSocket upgrade support."
+                        }
+                    },
+                    {
+                        id: "mysql",
+                        x: 34,
+                        y: 268,
+                        w: 162,
+                        h: 64,
+                        label: "MySQL 8.0",
+                        sub: "InnoDB 128M (512m) [laravel-db]",
+                        tooltip: {
+                            id: "Di jaringan internal laravel-db: performance-schema=OFF, max-connections=30, diuji backup mysqldump & drop-table restore.",
+                            en: "On internal laravel-db: performance-schema=OFF, max-connections=30, verified with mysqldump & drop-table restore drills."
+                        }
+                    },
+                    {
+                        id: "mongo-redis",
+                        x: 214,
+                        y: 268,
+                        w: 162,
+                        h: 64,
+                        label: "MongoDB 7 + Redis 7",
+                        sub: "WT 0.25G · LRU 64m [internal]",
+                        tooltip: {
+                            id: "MongoDB (wiredTigerCacheSizeGB 0.25, mongorestore tested) + Redis 7 requirepass & AOF persistence di node-cache internal.",
+                            en: "MongoDB (0.25 GB WiredTiger cap, mongorestore verified) paired with auth-enabled Redis 7 LRU (64MB) on internal node-cache."
+                        }
+                    },
+                    {
+                        id: "postgres",
+                        x: 394,
+                        y: 268,
+                        w: 162,
+                        h: 64,
+                        label: "PostgreSQL 16",
+                        sub: "Alpine · pg_isready (256m)",
+                        tooltip: {
+                            id: "Terkunci di network internal go-db: hanya app-go yang dapat me-resolve & mengakses port 5432, teruji backup/restore SQL gzip.",
+                            en: "Locked inside internal go-db network: only app-go resolves port 5432, verified via gzipped SQL dump and restore."
+                        }
+                    },
+                    {
+                        id: "prom-stack",
+                        x: 574,
+                        y: 268,
+                        w: 172,
+                        h: 64,
+                        label: "Prometheus + Exporters",
+                        sub: "Node Exp + cAdvisor (30s)",
+                        tooltip: {
+                            id: "Prometheus (scrape 30s, retensi 7d) mengumpulkan metrik host (Node Exporter 32m) dan container (cAdvisor via socket containerd moby).",
+                            en: "Prometheus (30s scrape, 7d retention) collecting host metrics (Node Exporter 32m) and container metrics (cAdvisor via containerd moby)."
+                        }
+                    }
+                ]
+            }
+        },
+        {
             id: "infak-management-system",
             status: "completed",
             isPlaceholder: false,
@@ -405,6 +766,13 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.demo": "Live Demo",
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
+            "modal.articles": "Seri Artikel Dokumentasi (LinkedIn)",
+            "modal.evidence": "Bukti Eksekusi & Pengujian",
+            "modal.evidenceHint": "Klik gambar untuk memperbesar",
+            "modal.closeZoom": "Tutup pratinjau gambar",
+            "modal.prevImg": "Gambar sebelumnya",
+            "modal.nextImg": "Gambar berikutnya",
+            "modal.zoomPrefix": "Perbesar bukti",
             "footer.status": "EOF · All systems operational"
         },
         en: {
@@ -536,6 +904,13 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.demo": "Live Demo",
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
+            "modal.articles": "Technical Write-up Series (LinkedIn)",
+            "modal.evidence": "Execution & Verification Proof",
+            "modal.evidenceHint": "Click any image to enlarge",
+            "modal.closeZoom": "Close image preview",
+            "modal.prevImg": "Previous image",
+            "modal.nextImg": "Next image",
+            "modal.zoomPrefix": "Enlarge proof",
             "footer.status": "EOF · All systems operational"
         }
     };
@@ -860,14 +1235,17 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!container || !tooltipEl) return;
 
         container.replaceChildren();
-        const nodes = project.architecture.nodes;
+        const arch = project.architecture;
+        const nodes = arch.nodes;
+        const isTopology = arch.layout === "topology" && Array.isArray(arch.zones);
+
         const boxW = 132;
         const boxH = 58;
         const gap = 42;
         const padX = 16;
         const padY = 20;
-        const totalW = padX * 2 + nodes.length * boxW + (nodes.length - 1) * gap;
-        const totalH = boxH + padY * 2;
+        const totalW = isTopology ? arch.width : (padX * 2 + nodes.length * boxW + (nodes.length - 1) * gap);
+        const totalH = isTopology ? arch.height : (boxH + padY * 2);
 
         const svgNS = "http://www.w3.org/2000/svg";
         const svg = document.createElementNS(svgNS, "svg");
@@ -901,14 +1279,74 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         };
 
-        nodes.forEach((node, idx) => {
-            const x = padX + idx * (boxW + gap);
-            const y = padY;
+        if (isTopology) {
+            arch.zones.forEach((zone) => {
+                const zRect = document.createElementNS(svgNS, "rect");
+                zRect.setAttribute("x", String(zone.x));
+                zRect.setAttribute("y", String(zone.y));
+                zRect.setAttribute("width", String(zone.w));
+                zRect.setAttribute("height", String(zone.h));
+                zRect.setAttribute("rx", "12");
+                zRect.setAttribute("class", zone.isolated ? "arch-zone-rect is-isolated" : "arch-zone-rect");
 
-            if (idx < nodes.length - 1) {
-                const x1 = x + boxW + 2;
-                const x2 = x + boxW + gap - 4;
-                const cy = y + boxH / 2;
+                const zLabel = document.createElementNS(svgNS, "text");
+                zLabel.setAttribute("x", String(zone.x + 12));
+                zLabel.setAttribute("y", String(zone.y + 16));
+                zLabel.setAttribute("class", zone.isolated ? "arch-zone-label is-isolated" : "arch-zone-label");
+                zLabel.textContent = zone.label[currentLang];
+
+                svg.append(zRect, zLabel);
+            });
+
+            const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+            (arch.edges || []).forEach((edge) => {
+                const a = nodeMap.get(edge.from);
+                const b = nodeMap.get(edge.to);
+                if (!a || !b) return;
+
+                const ax = a.x + a.w / 2;
+                const ay = a.y + a.h / 2;
+                const bx = b.x + b.w / 2;
+                const by = b.y + b.h / 2;
+
+                let x1 = ax;
+                let y1 = ay;
+                let x2 = bx;
+                let y2 = by;
+
+                if (Math.abs(a.y - b.y) < 16) {
+                    const dir = bx >= ax ? 1 : -1;
+                    x1 = dir > 0 ? a.x + a.w + 2 : a.x - 2;
+                    x2 = dir > 0 ? b.x - 4 : b.x + b.w + 4;
+                } else if (by > ay) {
+                    y1 = a.y + a.h + 2;
+                    y2 = b.y - 4;
+                } else {
+                    y1 = a.y - 2;
+                    y2 = b.y + b.h + 4;
+                }
+
+                const line = document.createElementNS(svgNS, "line");
+                line.setAttribute("x1", String(x1));
+                line.setAttribute("y1", String(y1));
+                line.setAttribute("x2", String(x2));
+                line.setAttribute("y2", String(y2));
+                line.setAttribute("class", "arch-flow-line");
+                line.setAttribute("marker-end", "url(#arch-arrow)");
+                svg.append(line);
+            });
+        }
+
+        nodes.forEach((node, idx) => {
+            const w = isTopology ? node.w : boxW;
+            const h = isTopology ? node.h : boxH;
+            const x = isTopology ? node.x : (padX + idx * (boxW + gap));
+            const y = isTopology ? node.y : padY;
+
+            if (!isTopology && idx < nodes.length - 1) {
+                const x1 = x + w + 2;
+                const x2 = x + w + gap - 4;
+                const cy = y + h / 2;
 
                 const line = document.createElementNS(svgNS, "line");
                 line.setAttribute("x1", String(x1));
@@ -929,21 +1367,21 @@ document.addEventListener("DOMContentLoaded", () => {
             const rect = document.createElementNS(svgNS, "rect");
             rect.setAttribute("x", String(x));
             rect.setAttribute("y", String(y));
-            rect.setAttribute("width", String(boxW));
-            rect.setAttribute("height", String(boxH));
+            rect.setAttribute("width", String(w));
+            rect.setAttribute("height", String(h));
             rect.setAttribute("rx", "10");
             rect.setAttribute("class", "arch-node-box");
 
             const title = document.createElementNS(svgNS, "text");
-            title.setAttribute("x", String(x + boxW / 2));
-            title.setAttribute("y", String(y + 25));
+            title.setAttribute("x", String(x + w / 2));
+            title.setAttribute("y", String(y + (h > 60 ? 26 : 24)));
             title.setAttribute("text-anchor", "middle");
             title.setAttribute("class", "arch-node-title");
             title.textContent = node.label;
 
             const sub = document.createElementNS(svgNS, "text");
-            sub.setAttribute("x", String(x + boxW / 2));
-            sub.setAttribute("y", String(y + 42));
+            sub.setAttribute("x", String(x + w / 2));
+            sub.setAttribute("y", String(y + (h > 60 ? 44 : 41)));
             sub.setAttribute("text-anchor", "middle");
             sub.setAttribute("class", "arch-node-sub");
             sub.textContent = node.sub;
@@ -959,6 +1397,84 @@ document.addEventListener("DOMContentLoaded", () => {
         updateTooltip(0);
     }
 
+    const lightboxEl = document.getElementById("evidence-lightbox");
+    const lightboxBackdrop = document.getElementById("lightbox-backdrop");
+    const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+    const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
+    const lightboxNextBtn = document.getElementById("lightbox-next-btn");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxBadge = document.getElementById("lightbox-badge");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxCounter = document.getElementById("lightbox-counter");
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+    let lightboxReturnFocus = null;
+
+    function renderLightboxSlide() {
+        if (!lightboxItems.length || !lightboxImg) return;
+        const item = lightboxItems[lightboxIndex];
+        const caption = item.caption[currentLang] || item.caption.id;
+        lightboxImg.src = item.src;
+        lightboxImg.alt = caption;
+        if (lightboxBadge) lightboxBadge.textContent = item.tag;
+        if (lightboxCaption) lightboxCaption.textContent = caption;
+        if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+        if (lightboxPrevBtn) lightboxPrevBtn.disabled = lightboxItems.length <= 1;
+        if (lightboxNextBtn) lightboxNextBtn.disabled = lightboxItems.length <= 1;
+    }
+
+    function openEvidenceLightbox(items, startIndex, triggerEl = null) {
+        if (!lightboxEl || !items || !items.length) return;
+        lightboxItems = items;
+        lightboxIndex = startIndex;
+        lightboxReturnFocus = triggerEl || document.activeElement;
+        renderLightboxSlide();
+        lightboxEl.hidden = false;
+        if (lightboxCloseBtn) lightboxCloseBtn.focus();
+    }
+
+    function closeEvidenceLightbox() {
+        if (!lightboxEl || lightboxEl.hidden) return;
+        lightboxEl.hidden = true;
+        if (lightboxImg) lightboxImg.removeAttribute("src");
+        if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === "function") {
+            lightboxReturnFocus.focus({ preventScroll: true });
+        }
+    }
+
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeEvidenceLightbox);
+    if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeEvidenceLightbox);
+    if (lightboxPrevBtn) {
+        lightboxPrevBtn.addEventListener("click", () => {
+            if (!lightboxItems.length) return;
+            lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+            renderLightboxSlide();
+        });
+    }
+    if (lightboxNextBtn) {
+        lightboxNextBtn.addEventListener("click", () => {
+            if (!lightboxItems.length) return;
+            lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+            renderLightboxSlide();
+        });
+    }
+    if (lightboxEl) {
+        lightboxEl.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.stopPropagation();
+                closeEvidenceLightbox();
+            } else if (event.key === "ArrowLeft" && lightboxItems.length > 1) {
+                event.preventDefault();
+                lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+                renderLightboxSlide();
+            } else if (event.key === "ArrowRight" && lightboxItems.length > 1) {
+                event.preventDefault();
+                lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+                renderLightboxSlide();
+            }
+        });
+    }
+
     function populateProjectModal(projectId) {
         const project = getVisibleProjects().find((p) => p.id === projectId);
         if (!project) return;
@@ -968,10 +1484,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const todoBadge = document.getElementById("modal-todo-badge");
         const titleEl = document.getElementById("modal-project-title");
         const summaryEl = document.getElementById("modal-project-summary");
+        const metricsStrip = document.getElementById("modal-metrics-strip");
         const problemEl = document.getElementById("modal-problem");
         const solutionEl = document.getElementById("modal-solution");
         const impactEl = document.getElementById("modal-impact");
         const stackEl = document.getElementById("modal-tech-stack");
+        const articlesSection = document.getElementById("modal-articles-section");
+        const articlesList = document.getElementById("modal-articles-list");
+        const evidenceSection = document.getElementById("modal-evidence-section");
+        const evidenceGrid = document.getElementById("modal-evidence-grid");
         const repoBtn = document.getElementById("modal-repo-btn");
         const demoBtn = document.getElementById("modal-demo-btn");
         const repoLabel = document.getElementById("modal-repo-label");
@@ -986,6 +1507,27 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (titleEl) titleEl.textContent = project.title[currentLang];
         if (summaryEl) summaryEl.textContent = project.summary[currentLang];
+
+        if (metricsStrip) {
+            metricsStrip.replaceChildren();
+            const hasMetrics = Array.isArray(project.metrics) && project.metrics.length > 0;
+            metricsStrip.hidden = !hasMetrics;
+            if (hasMetrics) {
+                project.metrics.forEach((m) => {
+                    const pill = document.createElement("div");
+                    pill.className = "modal-metric-pill";
+                    const val = document.createElement("span");
+                    val.className = "modal-metric-val";
+                    val.textContent = m.value;
+                    const lbl = document.createElement("span");
+                    lbl.className = "modal-metric-lbl";
+                    lbl.textContent = m.label[currentLang];
+                    pill.append(val, lbl);
+                    metricsStrip.append(pill);
+                });
+            }
+        }
+
         if (problemEl) problemEl.textContent = project.problem[currentLang];
         if (solutionEl) solutionEl.textContent = project.solution[currentLang];
         if (impactEl) impactEl.textContent = project.impact[currentLang];
@@ -1000,8 +1542,71 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
+        if (articlesSection && articlesList) {
+            articlesList.replaceChildren();
+            const hasArticles = Array.isArray(project.articles) && project.articles.length > 0;
+            articlesSection.hidden = !hasArticles;
+            if (hasArticles) {
+                project.articles.forEach((art) => {
+                    const a = document.createElement("a");
+                    a.href = art.url;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                    a.className = "modal-article-link";
+                    const partSpan = document.createElement("span");
+                    partSpan.className = "modal-article-part mono";
+                    partSpan.textContent = `${art.part} · LinkedIn ↗`;
+                    const titleSpan = document.createElement("span");
+                    titleSpan.className = "modal-article-title";
+                    titleSpan.textContent = art.title[currentLang];
+                    a.append(partSpan, titleSpan);
+                    articlesList.append(a);
+                });
+            }
+        }
+
+        if (evidenceSection && evidenceGrid) {
+            evidenceGrid.replaceChildren();
+            const hasEvidence = Array.isArray(project.evidence) && project.evidence.length > 0;
+            evidenceSection.hidden = !hasEvidence;
+            if (hasEvidence) {
+                project.evidence.forEach((ev, idx) => {
+                    const captionText = ev.caption[currentLang] || ev.caption.id;
+                    const cardBtn = document.createElement("button");
+                    cardBtn.type = "button";
+                    cardBtn.className = "evidence-card";
+                    cardBtn.setAttribute("aria-label", `${dict["modal.zoomPrefix"]}: ${captionText}`);
+
+                    const thumbWrap = document.createElement("div");
+                    thumbWrap.className = "evidence-thumb-wrap";
+                    const img = document.createElement("img");
+                    img.src = ev.src;
+                    img.alt = captionText;
+                    img.loading = "lazy";
+                    thumbWrap.append(img);
+
+                    const meta = document.createElement("div");
+                    meta.className = "evidence-meta";
+                    const tagEl = document.createElement("span");
+                    tagEl.className = "evidence-tag mono";
+                    tagEl.textContent = ev.tag;
+                    const capEl = document.createElement("span");
+                    capEl.className = "evidence-caption";
+                    capEl.textContent = captionText;
+                    meta.append(tagEl, capEl);
+
+                    cardBtn.append(thumbWrap, meta);
+                    cardBtn.addEventListener("click", () => {
+                        openEvidenceLightbox(project.evidence, idx, cardBtn);
+                    });
+                    evidenceGrid.append(cardBtn);
+                });
+            }
+        }
+
         const repoIsTodo = !project.repoUrl || project.repoUrl.startsWith("#TODO");
-        const demoIsTodo = !project.demoUrl || project.demoUrl.startsWith("#TODO");
+        const demoMissing = !project.demoUrl;
+        const demoIsTodo = typeof project.demoUrl === "string" && project.demoUrl.startsWith("#TODO");
 
         if (repoBtn && repoLabel) {
             repoBtn.href = repoIsTodo ? "#projects" : project.repoUrl;
@@ -1017,15 +1622,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (demoBtn && demoLabel) {
-            demoBtn.href = demoIsTodo ? "#projects" : project.demoUrl;
-            demoBtn.classList.toggle("btn-disabled-todo", demoIsTodo);
-            demoBtn.setAttribute("aria-disabled", String(demoIsTodo));
-            if (demoIsTodo) {
-                demoBtn.removeAttribute("target");
-                demoLabel.textContent = dict["modal.todoDemo"];
-            } else {
-                demoBtn.target = "_blank";
-                demoLabel.textContent = dict["modal.demo"];
+            demoBtn.hidden = demoMissing;
+            if (!demoMissing) {
+                demoBtn.href = demoIsTodo ? "#projects" : project.demoUrl;
+                demoBtn.classList.toggle("btn-disabled-todo", demoIsTodo);
+                demoBtn.setAttribute("aria-disabled", String(demoIsTodo));
+                if (demoIsTodo) {
+                    demoBtn.removeAttribute("target");
+                    demoLabel.textContent = dict["modal.todoDemo"];
+                } else {
+                    demoBtn.target = "_blank";
+                    demoLabel.textContent = dict["modal.demo"];
+                }
             }
         }
 
@@ -1047,12 +1655,16 @@ document.addEventListener("DOMContentLoaded", () => {
         projectModal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
 
+        const modalBody = document.getElementById("modal-body");
+        if (modalBody) modalBody.scrollTop = 0;
+
         if (modalCloseBtn) {
             modalCloseBtn.focus();
         }
     }
 
     function closeProjectModal() {
+        closeEvidenceLightbox();
         if (!projectModal || !modalBackdrop || projectModal.hidden) return;
         projectModal.classList.remove("is-open");
         projectModal.setAttribute("aria-hidden", "true");
@@ -1178,10 +1790,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (cmdName === "stack") {
             return [
                 { type: "cmd", text: "$ stack --all" },
-                { type: "kv", key: "cloud   :", val: "AWS (CCP Certified), Linux, Networking, Security" },
-                { type: "kv", key: "ops     :", val: "Docker, Kubernetes, Terraform, Ansible, Jenkins, GitHub Actions" },
-                { type: "kv", key: "monitor :", val: "Prometheus, Grafana, Reverse Proxy, Redis" },
-                { type: "kv", key: "code    :", val: "Bash, Python, Git, HTML5, CSS3, JavaScript" }
+                { type: "kv", key: "cloud   :", val: "AWS (CCP Certified), Linux, UFW, Fail2ban, Certbot TLS" },
+                { type: "kv", key: "ops     :", val: "Docker Compose (Internal Networks), Nginx Reverse Proxy, Jenkins, GitHub Actions" },
+                { type: "kv", key: "monitor :", val: "Prometheus, Grafana, cAdvisor, Node Exporter, Redis LRU" },
+                { type: "kv", key: "data/js :", val: "PostgreSQL, MySQL, MongoDB, Bash, Python, HTML5/CSS3/JS" }
             ];
         }
         if (cmdName === "cert") {
