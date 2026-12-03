@@ -1,4 +1,2 @@
-# Keep raw working screenshot dump & backup archive local only
-images/screenshoot/
+# Keep local zip archive untracked
 porto.zip
-

@@ -88,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             repoUrl: "https://github.com/Fawwazfara/reverse-proxy-simulation",
             demoUrl: "",
             caseStudyUrl: "vps-lab.html",
+            featured: true,
             title: {
                 id: "VPS Multi-App Reverse Proxy, Hardening & Observability",
                 en: "VPS Multi-App Reverse Proxy, Hardening & Observability"
@@ -656,6 +657,14 @@ document.addEventListener("DOMContentLoaded", () => {
             "proj.viewDetail": "Lihat Selengkapnya",
             "proj.liveDemo": "Live Demo",
             "proj.caseStudy": "Baca Studi Kasus Lengkap",
+            "proj.featuredBadge": "FEATURED INFRA LAB",
+            "proofStrip.containers": "Containers",
+            "proofStrip.screenshots": "Bukti Terminal & Grafana",
+            "proofStrip.articles": "Artikel LinkedIn",
+            "proofStrip.thumbsAria": "Galeri cuplikan bukti lab VPS",
+            "lb.close": "Tutup pratinjau",
+            "lb.prev": "Gambar sebelumnya",
+            "lb.next": "Gambar berikutnya",
             "proj.empty": "Belum ada proyek di kategori ini.",
             "status.live": "Live",
             "status.completed": "Selesai",
@@ -687,7 +696,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
             "modal.articles": "Seri Artikel Dokumentasi (LinkedIn)",
-            "modal.caseStudyBtn": "Buka Studi Kasus & 10 Bukti Terminal (Tab Baru)",
+            "modal.caseStudyBtn": "Buka Studi Kasus & 22 Bukti Terminal (Tab Baru)",
             "footer.status": "EOF · All systems operational"
         },
         en: {
@@ -790,6 +799,14 @@ document.addEventListener("DOMContentLoaded", () => {
             "proj.viewDetail": "View Details",
             "proj.liveDemo": "Live Demo",
             "proj.caseStudy": "Read Full Case Study",
+            "proj.featuredBadge": "FEATURED INFRA LAB",
+            "proofStrip.containers": "Containers",
+            "proofStrip.screenshots": "Terminal & Grafana Proofs",
+            "proofStrip.articles": "LinkedIn Articles",
+            "proofStrip.thumbsAria": "VPS lab screenshot proof thumbnails",
+            "lb.close": "Close preview",
+            "lb.prev": "Previous image",
+            "lb.next": "Next image",
             "proj.empty": "No projects match this category yet.",
             "status.live": "Live",
             "status.completed": "Completed",
@@ -821,7 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
             "modal.articles": "Technical Write-up Series (LinkedIn)",
-            "modal.caseStudyBtn": "Open Full Case Study & 10 Terminal Proofs (New Tab)",
+            "modal.caseStudyBtn": "Open Full Case Study & 22 Terminal Proofs (New Tab)",
             "footer.status": "EOF · All systems operational"
         }
     };
@@ -965,6 +982,249 @@ document.addEventListener("DOMContentLoaded", () => {
         return "badge-cyan";
     }
 
+    const INDEX_PROOFS = [
+        {
+            id: "obs-grafana-node-exporter",
+            w: 1366, h: 768,
+            tag: "GRAFANA · NODE EXPORTER",
+            caption: {
+                id: "Dashboard Node Exporter via HTTPS: 2 CPU Cores, RAM 2 GiB (42.0% terpakai), CPU 6.3%, uptime 3.4 minggu.",
+                en: "HTTPS Grafana Node Exporter dashboard: 2 CPU cores, 42.0% of 2 GiB RAM used, 6.3% CPU, 3.4 weeks uptime."
+            }
+        },
+        {
+            id: "obs-docker-stats-final",
+            w: 681, h: 536,
+            tag: "DOCKER STATS · 12 CONTAINERS",
+            caption: {
+                id: "12 container berjalan bersamaan di bawah mem_limit ketat dalam batas VPS 2 GiB.",
+                en: "All 12 containers running concurrently under explicit mem_limit caps within 2 GiB VPS RAM."
+            }
+        },
+        {
+            id: "edge-https-padlock",
+            w: 1366, h: 768,
+            tag: "TLS · LET'S ENCRYPT PADLOCK",
+            caption: {
+                id: "Sertifikat HTTPS Let's Encrypt aktif dengan header reverse proxy (IP klien diredaksi).",
+                en: "Active Let's Encrypt HTTPS connection and reverse proxy headers (client IP redacted)."
+            }
+        },
+        {
+            id: "hardening-ufw-status",
+            w: 850, h: 652,
+            tag: "SECURITY · UFW FIREWALL",
+            caption: {
+                id: "Firewall UFW default deny incoming: hanya port 22, 80, dan 443/tcp yang dibuka.",
+                en: "UFW default deny incoming policy exposing only ports 22, 80, and 443/tcp."
+            }
+        },
+        {
+            id: "data-iso-postgres",
+            w: 862, h: 320,
+            tag: "ISOLATION · INTERNAL: TRUE",
+            caption: {
+                id: "Bukti isolasi: nginx-proxy tidak bisa me-resolve postgres, hanya app-go yang terhubung.",
+                en: "Isolation proof: nginx-proxy fails DNS resolution for postgres while app-go reaches 172.22.0.2."
+            }
+        },
+        {
+            id: "dr-mysql-drop-restore",
+            w: 717, h: 523,
+            tag: "DRILL · BACKUP & RESTORE",
+            caption: {
+                id: "Drill bencana MySQL DROP TABLE catatan dilanjutkan pemulihan arsip gzip.",
+                en: "Disaster drill dropping MySQL table catatan and restoring cleanly from gzipped mysqldump."
+            }
+        },
+        {
+            id: "obs-grafana-cadvisor",
+            w: 1366, h: 768,
+            tag: "GRAFANA · CADVISOR",
+            caption: {
+                id: "Telemetri per-container cAdvisor berjalan normal memakai socket containerd moby.",
+                en: "Per-container cAdvisor telemetry streaming in Grafana via containerd moby namespace."
+            }
+        }
+    ];
+
+    const idxLbEl = document.getElementById("index-lightbox");
+    const idxLbBackdrop = document.getElementById("idx-lb-backdrop");
+    const idxLbClose = document.getElementById("idx-lb-close");
+    const idxLbPrev = document.getElementById("idx-lb-prev");
+    const idxLbNext = document.getElementById("idx-lb-next");
+    const idxLbWebp = document.getElementById("idx-lb-webp");
+    const idxLbImg = document.getElementById("idx-lb-img");
+    const idxLbBadge = document.getElementById("idx-lb-badge");
+    const idxLbCaption = document.getElementById("idx-lb-caption");
+    const idxLbCounter = document.getElementById("idx-lb-counter");
+    let idxLbPos = 0;
+    let idxLbTrigger = null;
+
+    function renderIndexLbSlide() {
+        const item = INDEX_PROOFS[idxLbPos];
+        if (!item || !idxLbImg) return;
+        const caption = item.caption[currentLang] || item.caption.id;
+        if (idxLbWebp) idxLbWebp.srcset = `images/vps-lab/${item.id}.webp`;
+        idxLbImg.src = `images/vps-lab/${item.id}.jpeg`;
+        idxLbImg.alt = caption;
+        idxLbImg.width = item.w;
+        idxLbImg.height = item.h;
+        if (idxLbBadge) idxLbBadge.textContent = item.tag;
+        if (idxLbCaption) idxLbCaption.textContent = caption;
+        if (idxLbCounter) idxLbCounter.textContent = `${String(idxLbPos + 1).padStart(2, "0")} / ${String(INDEX_PROOFS.length).padStart(2, "0")}`;
+    }
+
+    function openIndexLightbox(pos, triggerEl = null) {
+        if (!idxLbEl) return;
+        idxLbPos = (pos + INDEX_PROOFS.length) % INDEX_PROOFS.length;
+        idxLbTrigger = triggerEl || document.activeElement;
+        renderIndexLbSlide();
+        idxLbEl.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (idxLbClose) idxLbClose.focus();
+    }
+
+    function closeIndexLightbox() {
+        if (!idxLbEl || idxLbEl.hidden) return;
+        idxLbEl.hidden = true;
+        document.body.style.overflow = "";
+        if (idxLbImg) idxLbImg.removeAttribute("src");
+        if (idxLbTrigger && typeof idxLbTrigger.focus === "function") {
+            idxLbTrigger.focus({ preventScroll: true });
+        }
+    }
+
+    if (idxLbClose) idxLbClose.addEventListener("click", closeIndexLightbox);
+    if (idxLbBackdrop) idxLbBackdrop.addEventListener("click", closeIndexLightbox);
+    if (idxLbPrev) idxLbPrev.addEventListener("click", () => { idxLbPos = (idxLbPos - 1 + INDEX_PROOFS.length) % INDEX_PROOFS.length; renderIndexLbSlide(); });
+    if (idxLbNext) idxLbNext.addEventListener("click", () => { idxLbPos = (idxLbPos + 1) % INDEX_PROOFS.length; renderIndexLbSlide(); });
+    if (idxLbEl) {
+        idxLbEl.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") { e.preventDefault(); closeIndexLightbox(); }
+            else if (e.key === "ArrowLeft") { e.preventDefault(); idxLbPos = (idxLbPos - 1 + INDEX_PROOFS.length) % INDEX_PROOFS.length; renderIndexLbSlide(); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); idxLbPos = (idxLbPos + 1) % INDEX_PROOFS.length; renderIndexLbSlide(); }
+        });
+    }
+
+    function renderProofStripThumbs() {
+        const thumbsHost = document.getElementById("lab-proof-thumbs");
+        if (!thumbsHost) return;
+        thumbsHost.replaceChildren();
+        INDEX_PROOFS.forEach((item, pos) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "proof-strip-thumb";
+            btn.setAttribute("aria-label", `${item.tag}: ${item.caption[currentLang]}`);
+            const pic = document.createElement("picture");
+            const src = document.createElement("source");
+            src.type = "image/webp";
+            src.srcset = `images/vps-lab/${item.id}.webp`;
+            const img = document.createElement("img");
+            img.src = `images/vps-lab/${item.id}.jpeg`;
+            img.alt = item.tag;
+            img.width = item.w;
+            img.height = item.h;
+            img.loading = "lazy";
+            img.decoding = "async";
+            pic.append(src, img);
+            btn.append(pic);
+            btn.addEventListener("click", () => openIndexLightbox(pos, btn));
+            thumbsHost.append(btn);
+        });
+    }
+
+    // Count-up animation for slim Proof Strip
+    const proofStripEl = document.getElementById("lab-proof-strip");
+    if (proofStripEl && "IntersectionObserver" in window) {
+        const statEls = Array.from(proofStripEl.querySelectorAll(".lab-stat-val[data-count]"));
+        const stripObs = new IntersectionObserver((entries, o) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            o.disconnect();
+            if (prefersReducedMotion.matches) {
+                statEls.forEach((el) => { el.textContent = el.getAttribute("data-count"); });
+                return;
+            }
+            const t0 = performance.now();
+            const frame = (now) => {
+                const p = Math.min(1, (now - t0) / 700);
+                const ease = 1 - Math.pow(1 - p, 3);
+                statEls.forEach((el) => {
+                    el.textContent = String(Math.round(Number(el.getAttribute("data-count")) * ease));
+                });
+                if (p < 1) requestAnimationFrame(frame);
+            };
+            requestAnimationFrame(frame);
+        }, { threshold: 0.25 });
+        stripObs.observe(proofStripEl);
+    }
+
+    function createCardSvgPreview(projectId, svgNS) {
+        const wrap = document.createElement("div");
+        wrap.className = "project-card-visual";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 360 112");
+        svg.setAttribute("class", "project-visual-svg");
+        svg.setAttribute("aria-hidden", "true");
+
+        if (projectId === "jenkinsfile-generator") {
+            const labels = ["Stack & Scale", "Security", "Docker", "Jenkinsfile"];
+            labels.forEach((lbl, idx) => {
+                const x = 14 + idx * 86;
+                if (idx < 3) {
+                    const ln = document.createElementNS(svgNS, "line");
+                    ln.setAttribute("x1", String(x + 70)); ln.setAttribute("y1", "56");
+                    ln.setAttribute("x2", String(x + 86)); ln.setAttribute("y2", "56");
+                    ln.setAttribute("class", "pv-wire");
+                    svg.append(ln);
+                }
+                const r = document.createElementNS(svgNS, "rect");
+                r.setAttribute("x", String(x)); r.setAttribute("y", "32");
+                r.setAttribute("width", "70"); r.setAttribute("height", "48");
+                r.setAttribute("rx", "8");
+                r.setAttribute("class", idx === 3 ? "pv-box is-hi" : "pv-box");
+                const tx = document.createElementNS(svgNS, "text");
+                tx.setAttribute("x", String(x + 35)); tx.setAttribute("y", "60");
+                tx.setAttribute("text-anchor", "middle");
+                tx.setAttribute("class", "pv-txt");
+                tx.textContent = lbl;
+                svg.append(r, tx);
+            });
+        } else {
+            // Simple ledger/UI wireframe for Infak Management System
+            const frame = document.createElementNS(svgNS, "rect");
+            frame.setAttribute("x", "14"); frame.setAttribute("y", "12");
+            frame.setAttribute("width", "332"); frame.setAttribute("height", "88");
+            frame.setAttribute("rx", "10"); frame.setAttribute("class", "pv-box");
+            svg.append(frame);
+            const kpis = [
+                { x: 26, y: 24, w: 94, hi: true, t: "Cash Ledger" },
+                { x: 132, y: 24, w: 94, hi: false, t: "Entries" },
+                { x: 238, y: 24, w: 94, hi: false, t: "Report PDF" }
+            ];
+            kpis.forEach((k) => {
+                const b = document.createElementNS(svgNS, "rect");
+                b.setAttribute("x", String(k.x)); b.setAttribute("y", String(k.y));
+                b.setAttribute("width", String(k.w)); b.setAttribute("height", "28");
+                b.setAttribute("rx", "6"); b.setAttribute("class", k.hi ? "pv-box is-hi" : "pv-box");
+                const tx = document.createElementNS(svgNS, "text");
+                tx.setAttribute("x", String(k.x + k.w / 2)); tx.setAttribute("y", "42");
+                tx.setAttribute("text-anchor", "middle"); tx.setAttribute("class", "pv-txt");
+                tx.textContent = k.t;
+                svg.append(b, tx);
+            });
+            [64, 78].forEach((y, i) => {
+                const bar = document.createElementNS(svgNS, "line");
+                bar.setAttribute("x1", "26"); bar.setAttribute("y1", String(y));
+                bar.setAttribute("x2", i === 0 ? "320" : "245"); bar.setAttribute("y2", String(y));
+                bar.setAttribute("class", "pv-wire");
+                svg.append(bar);
+            });
+        }
+        wrap.append(svg);
+        return wrap;
+    }
+
     function renderProjects(filter, animate = true) {
         if (!projectsGrid) return;
         currentFilter = filter;
@@ -979,11 +1239,13 @@ document.addEventListener("DOMContentLoaded", () => {
         window.dispatchEvent(new CustomEvent("portfolio:filterchange", { detail: { filter } }));
 
         const visibleProjects = getVisibleProjects();
-        const filtered = filter === "all"
+        const filtered = (filter === "all"
             ? visibleProjects
-            : visibleProjects.filter((p) => p.tags.includes(filter));
+            : visibleProjects.filter((p) => p.tags.includes(filter))
+        ).slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 
         projectsGrid.replaceChildren();
+        renderProofStripThumbs();
 
         if (filtered.length === 0) {
             const empty = document.createElement("div");
@@ -993,14 +1255,21 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const svgNS = "http://www.w3.org/2000/svg";
+
         filtered.forEach((project, idx) => {
             const card = document.createElement("article");
-            card.className = "surface-card project-card";
+            card.className = project.featured
+                ? "surface-card project-card project-card-featured"
+                : "surface-card project-card";
             if (animate) {
                 card.classList.add("is-entering");
                 card.style.animationDelay = `${idx * 55}ms`;
             }
             card.setAttribute("data-project-id", project.id);
+
+            const infoCol = document.createElement("div");
+            infoCol.className = "project-card-info";
 
             const topMeta = document.createElement("div");
             topMeta.className = "card-top-meta";
@@ -1014,6 +1283,13 @@ document.addEventListener("DOMContentLoaded", () => {
             statusText.textContent = dict[`status.${project.status}`] || project.status;
             statusBadge.append(dot, statusText);
             topMeta.append(statusBadge);
+
+            if (project.featured) {
+                const featPill = document.createElement("span");
+                featPill.className = "badge-pill badge-cyan mono";
+                featPill.textContent = dict["proj.featuredBadge"];
+                topMeta.append(featPill);
+            }
 
             if (project.isPlaceholder) {
                 const todoPill = document.createElement("span");
@@ -1032,7 +1308,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const tagList = document.createElement("ul");
             tagList.className = "tag-list";
-            project.techStack.forEach((tech) => {
+            project.techStack.slice(0, project.featured ? 8 : 6).forEach((tech) => {
                 const li = document.createElement("li");
                 li.className = "tech-tag";
                 li.textContent = tech;
@@ -1049,22 +1325,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const btnLabel = document.createElement("span");
             btnLabel.textContent = dict["proj.viewDetail"];
 
-            const svgNS = "http://www.w3.org/2000/svg";
             const arrowSvg = document.createElementNS(svgNS, "svg");
-            arrowSvg.setAttribute("width", "15");
-            arrowSvg.setAttribute("height", "15");
-            arrowSvg.setAttribute("viewBox", "0 0 24 24");
-            arrowSvg.setAttribute("fill", "none");
-            arrowSvg.setAttribute("stroke", "currentColor");
-            arrowSvg.setAttribute("stroke-width", "2");
-            arrowSvg.setAttribute("stroke-linecap", "round");
-            arrowSvg.setAttribute("stroke-linejoin", "round");
+            arrowSvg.setAttribute("width", "15"); arrowSvg.setAttribute("height", "15");
+            arrowSvg.setAttribute("viewBox", "0 0 24 24"); arrowSvg.setAttribute("fill", "none");
+            arrowSvg.setAttribute("stroke", "currentColor"); arrowSvg.setAttribute("stroke-width", "2");
+            arrowSvg.setAttribute("stroke-linecap", "round"); arrowSvg.setAttribute("stroke-linejoin", "round");
             arrowSvg.setAttribute("aria-hidden", "true");
             const line = document.createElementNS(svgNS, "line");
-            line.setAttribute("x1", "5");
-            line.setAttribute("y1", "12");
-            line.setAttribute("x2", "19");
-            line.setAttribute("y2", "12");
+            line.setAttribute("x1", "5"); line.setAttribute("y1", "12"); line.setAttribute("x2", "19"); line.setAttribute("y2", "12");
             const poly = document.createElementNS(svgNS, "polyline");
             poly.setAttribute("points", "12 5 19 12 12 19");
             arrowSvg.append(line, poly);
@@ -1073,7 +1341,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 event.stopPropagation();
                 openProjectModal(project.id, detailBtn);
             });
-
             footer.append(detailBtn);
 
             const cardActionUrl = project.caseStudyUrl
@@ -1095,33 +1362,82 @@ document.addEventListener("DOMContentLoaded", () => {
                 demoText.textContent = actionLabelText;
 
                 const extSvg = document.createElementNS(svgNS, "svg");
-                extSvg.setAttribute("width", "14");
-                extSvg.setAttribute("height", "14");
-                extSvg.setAttribute("viewBox", "0 0 24 24");
-                extSvg.setAttribute("fill", "none");
-                extSvg.setAttribute("stroke", "currentColor");
-                extSvg.setAttribute("stroke-width", "2");
-                extSvg.setAttribute("stroke-linecap", "round");
-                extSvg.setAttribute("stroke-linejoin", "round");
+                extSvg.setAttribute("width", "14"); extSvg.setAttribute("height", "14");
+                extSvg.setAttribute("viewBox", "0 0 24 24"); extSvg.setAttribute("fill", "none");
+                extSvg.setAttribute("stroke", "currentColor"); extSvg.setAttribute("stroke-width", "2");
+                extSvg.setAttribute("stroke-linecap", "round"); extSvg.setAttribute("stroke-linejoin", "round");
                 extSvg.setAttribute("aria-hidden", "true");
-                const p1 = document.createElementNS(svgNS, "path");
-                p1.setAttribute("d", "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6");
-                const p2 = document.createElementNS(svgNS, "polyline");
-                p2.setAttribute("points", "15 3 21 3 21 9");
-                const l1 = document.createElementNS(svgNS, "line");
-                l1.setAttribute("x1", "10");
-                l1.setAttribute("y1", "14");
-                l1.setAttribute("x2", "21");
-                l1.setAttribute("y2", "3");
+                const p1 = document.createElementNS(svgNS, "path"); p1.setAttribute("d", "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6");
+                const p2 = document.createElementNS(svgNS, "polyline"); p2.setAttribute("points", "15 3 21 3 21 9");
+                const l1 = document.createElementNS(svgNS, "line"); l1.setAttribute("x1", "10"); l1.setAttribute("y1", "14"); l1.setAttribute("x2", "21"); l1.setAttribute("y2", "3");
                 extSvg.append(p1, p2, l1);
-
                 demoLink.append(demoText, extSvg);
                 demoLink.addEventListener("click", (event) => event.stopPropagation());
                 footer.append(demoLink);
             }
 
-            card.append(topMeta, title, desc, tagList, footer);
-            card.addEventListener("click", () => openProjectModal(project.id, detailBtn));
+            if (project.featured) {
+                const kpiRow = document.createElement("div");
+                kpiRow.className = "featured-kpi-row";
+                (project.metrics || []).forEach((m) => {
+                    const pill = document.createElement("div");
+                    pill.className = "featured-kpi-pill";
+                    pill.innerHTML = `<span class="featured-kpi-val">${m.value}</span><span class="featured-kpi-lbl mono"></span>`;
+                    pill.querySelector(".featured-kpi-lbl").textContent = m.label[currentLang];
+                    kpiRow.append(pill);
+                });
+                infoCol.append(topMeta, title, desc, kpiRow, tagList, footer);
+
+                // Featured right visual column: cropped Grafana hero + mini proof thumb row
+                const mediaCol = document.createElement("div");
+                mediaCol.className = "featured-media-col";
+                const mainShot = document.createElement("button");
+                mainShot.type = "button";
+                mainShot.className = "featured-main-shot";
+                mainShot.setAttribute("aria-label", INDEX_PROOFS[0].caption[currentLang]);
+                const pic = document.createElement("picture");
+                const s = document.createElement("source"); s.type = "image/webp"; s.srcset = "images/vps-lab/obs-grafana-node-exporter.webp";
+                const im = document.createElement("img");
+                im.src = "images/vps-lab/obs-grafana-node-exporter.jpeg";
+                im.alt = INDEX_PROOFS[0].caption[currentLang];
+                im.width = 1366; im.height = 768; im.loading = "lazy"; im.decoding = "async";
+                pic.append(s, im);
+                mainShot.append(pic);
+                mainShot.addEventListener("click", (e) => { e.stopPropagation(); openIndexLightbox(0, mainShot); });
+
+                const miniRow = document.createElement("div");
+                miniRow.className = "featured-mini-strip";
+                INDEX_PROOFS.slice(1, 5).forEach((pf, i) => {
+                    const tb = document.createElement("button");
+                    tb.type = "button";
+                    tb.className = "featured-mini-btn";
+                    tb.setAttribute("aria-label", pf.caption[currentLang]);
+                    const tp = document.createElement("picture");
+                    const ts = document.createElement("source"); ts.type = "image/webp"; ts.srcset = `images/vps-lab/${pf.id}.webp`;
+                    const ti = document.createElement("img");
+                    ti.src = `images/vps-lab/${pf.id}.jpeg`; ti.alt = pf.tag;
+                    ti.width = pf.w; ti.height = pf.h; ti.loading = "lazy"; ti.decoding = "async";
+                    tp.append(ts, ti);
+                    tb.append(tp);
+                    tb.addEventListener("click", (e) => { e.stopPropagation(); openIndexLightbox(i + 1, tb); });
+                    miniRow.append(tb);
+                });
+
+                mediaCol.append(mainShot, miniRow);
+                card.append(infoCol, mediaCol);
+            } else {
+                const visual = createCardSvgPreview(project.id, svgNS);
+                infoCol.append(topMeta, visual, title, desc, tagList, footer);
+                card.append(infoCol);
+            }
+
+            card.addEventListener("click", () => {
+                if (project.caseStudyUrl) {
+                    window.open(project.caseStudyUrl, "_blank", "noopener,noreferrer");
+                } else {
+                    openProjectModal(project.id, detailBtn);
+                }
+            });
             projectsGrid.append(card);
         });
     }

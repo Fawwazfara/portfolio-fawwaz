@@ -651,16 +651,24 @@
 
             main.append(head, tags);
 
-            const openBtn = document.createElement("button");
-            openBtn.type = "button";
-            openBtn.className = "btn btn-sm btn-primary iso-mini-open";
-            openBtn.textContent = api.t("archive.openBtn");
-            openBtn.setAttribute("aria-label", `${api.t("archive.openPrefix")}: ${project.title[lang]}`);
-            openBtn.addEventListener("click", () => {
-                api.openProjectModal(project.id, openBtn);
-            });
+            let openEl;
+            if (project.caseStudyUrl) {
+                openEl = document.createElement("a");
+                openEl.href = project.caseStudyUrl;
+                openEl.target = "_blank";
+                openEl.rel = "noopener noreferrer";
+            } else {
+                openEl = document.createElement("button");
+                openEl.type = "button";
+                openEl.addEventListener("click", () => {
+                    api.openProjectModal(project.id, openEl);
+                });
+            }
+            openEl.className = "btn btn-sm btn-primary iso-mini-open";
+            openEl.textContent = project.caseStudyUrl ? `${api.t("archive.openBtn")} ↗` : api.t("archive.openBtn");
+            openEl.setAttribute("aria-label", `${api.t("archive.openPrefix")}: ${project.title[lang]}`);
 
-            card.append(main, openBtn);
+            card.append(main, openEl);
             previewEl.append(card);
         }
 
@@ -855,6 +863,14 @@
                     wakeLoop();
                 });
 
+                const triggerProject = () => {
+                    if (project.caseStudyUrl) {
+                        window.open(project.caseStudyUrl, "_blank", "noopener,noreferrer");
+                    } else {
+                        api.openProjectModal(project.id, g);
+                    }
+                };
+
                 g.addEventListener("click", () => {
                     if (lastPointerType === "touch") {
                         if (touchSelectedIdx !== idx) {
@@ -866,13 +882,13 @@
                         }
                         touchSelectedIdx = -1;
                     }
-                    api.openProjectModal(project.id, g);
+                    triggerProject();
                 });
 
                 g.addEventListener("keydown", (e) => {
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        api.openProjectModal(project.id, g);
+                        triggerProject();
                     } else if (e.key === "ArrowRight") {
                         e.preventDefault();
                         folderEls[(idx + 1) % folderEls.length].focus();

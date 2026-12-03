@@ -742,7 +742,7 @@
 
         <!-- SECTION 04: PROJECTS (FILTERABLE GRID + ARCHITECTURE MODAL) -->
         <section id="projects" class="section">
-            <div class="projects-header-grid">
+            <div class="projects-header-grid projects-header-prominent">
                 <div class="section-header">
                     <div class="section-eyebrow mono">
                         <span class="eyebrow-index">04</span>
@@ -753,7 +753,7 @@
                         Pilih kategori atau klik kartu proyek untuk melihat diagram arsitektur, masalah yang diselesaikan, dan solusi teknis.
                     </p>
                 </div>
-                <div class="surface-card iso-archive-card">
+                <div class="surface-card iso-archive-card iso-archive-prominent">
                     <div class="iso-archive-top">
                         <span class="mono iso-archive-label" data-i18n="archive.label">ARSIP PROYEK INTERAKTIF</span>
                         <span class="mono iso-archive-count" id="iso-archive-count"></span>
@@ -761,6 +761,27 @@
                     <div class="iso-stage iso-archive-stage" id="iso-archive" role="group" data-i18n-aria="archive.groupAria" aria-label="Arsip folder proyek interaktif"></div>
                     <div class="iso-archive-preview" id="iso-archive-preview" aria-live="polite"></div>
                 </div>
+            </div>
+
+            <!-- Slim Bukti Belajar Proof Strip -->
+            <div class="surface-card lab-proof-strip" id="lab-proof-strip">
+                <div class="lab-proof-stats mono">
+                    <div class="lab-stat-item">
+                        <strong class="lab-stat-val" data-count="12">12</strong>
+                        <span data-i18n="proofStrip.containers">Containers</span>
+                    </div>
+                    <span class="lab-stat-sep" aria-hidden="true">/</span>
+                    <div class="lab-stat-item">
+                        <strong class="lab-stat-val" data-count="22">22</strong>
+                        <span data-i18n="proofStrip.screenshots">Bukti Terminal &amp; Grafana</span>
+                    </div>
+                    <span class="lab-stat-sep" aria-hidden="true">/</span>
+                    <div class="lab-stat-item">
+                        <strong class="lab-stat-val" data-count="3">3</strong>
+                        <span data-i18n="proofStrip.articles">Artikel LinkedIn</span>
+                    </div>
+                </div>
+                <div class="lab-proof-thumbs" id="lab-proof-thumbs" role="group" data-i18n-aria="proofStrip.thumbsAria" aria-label="Galeri cuplikan bukti lab VPS"></div>
             </div>
 
             <div class="project-filters" id="project-filters" role="toolbar" aria-label="Filter proyek berdasarkan kategori">
@@ -1015,6 +1036,36 @@
                         <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
                 </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INDEX PROOF LIGHTBOX (for Featured Card & Proof Strip thumbnails) -->
+    <div class="evidence-lightbox" id="index-lightbox" role="dialog" aria-modal="true" aria-labelledby="idx-lb-caption" hidden>
+        <div class="lightbox-backdrop" id="idx-lb-backdrop"></div>
+        <div class="lightbox-frame surface-card">
+            <div class="lightbox-top">
+                <span class="badge-pill badge-green mono" id="idx-lb-badge"></span>
+                <button type="button" class="icon-btn" id="idx-lb-close" data-i18n-aria="lb.close" aria-label="Tutup pratinjau">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="lightbox-media">
+                <picture>
+                    <source id="idx-lb-webp" type="image/webp" srcset="">
+                    <img id="idx-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1280" height="720" decoding="async">
+                </picture>
+            </div>
+            <div class="lightbox-bottom">
+                <p class="lightbox-caption" id="idx-lb-caption"></p>
+                <div class="lightbox-nav">
+                    <button type="button" class="btn btn-sm btn-secondary" id="idx-lb-prev" data-i18n-aria="lb.prev" aria-label="Gambar sebelumnya">&larr;</button>
+                    <span class="mono lightbox-counter" id="idx-lb-counter"></span>
+                    <button type="button" class="btn btn-sm btn-secondary" id="idx-lb-next" data-i18n-aria="lb.next" aria-label="Gambar berikutnya">&rarr;</button>
+                </div>
             </div>
         </div>
     </div>
