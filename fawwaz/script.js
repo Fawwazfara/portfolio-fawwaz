@@ -350,6 +350,80 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         },
         {
+            id: "n8n-post-content",
+            status: "live",
+            isPlaceholder: false,
+            tags: ["Cloud", "DevOps", "Web"],
+            techStack: [
+                "n8n",
+                "Docker Compose",
+                "Caddy 2 (TLS)",
+                "YouTube Data API",
+                "Meta Graph API",
+                "TikTok API v2",
+                "Google Drive & Sheets",
+                "OAuth2"
+            ],
+            repoUrl: "https://github.com/Fawwazfara/n8n-post-content",
+            demoUrl: "",
+            title: {
+                id: "Multi-Platform Short-Video Auto-Upload Pipeline (n8n)",
+                en: "Multi-Platform Short-Video Auto-Upload Pipeline (n8n)"
+            },
+            summary: {
+                id: "Pipeline otomatisasi self-hosted (26 node n8n + Caddy auto-HTTPS + Docker) untuk menjadwalkan dan meng-upload video vertikal bilingual ke YouTube Shorts, Instagram Reels, dan TikTok dari satu antrean Google Sheets.",
+                en: "Self-hosted automation pipeline (26-node n8n workflow + Caddy auto-HTTPS + Docker) that schedules and publishes bilingual vertical videos to YouTube Shorts, Instagram Reels, and TikTok from a single Google Sheets queue."
+            },
+            problem: {
+                id: "Upload manual video pendek lintas 3 platform (YouTube Shorts, Instagram Reels, TikTok) dengan dua bahasa berbeda menyita waktu, rawan dobel upload, dan menghadapi kendala teknis berbeda di tiap API: Meta menolak link Google Drive, TikTok memerlukan domain HTTPS terverifikasi serta access token berumur 24 jam, dan pembatasan akses file lokal pada n8n v2.",
+                en: "Manually publishing bilingual short-form videos across 3 platforms (YouTube Shorts, Instagram Reels, TikTok) is repetitive, error-prone, and faces strict API constraints: Meta rejects Google Drive redirects, TikTok requires a verified HTTPS domain and rotates 24-hour tokens, and n8n v2 restricts local disk writes by default."
+            },
+            solution: {
+                id: "Men-deploy n8n di VPS Linux menggunakan Docker Compose di balik Caddy 2 (Let's Encrypt TLS otomatis + WebSocket + rute statis read-only /media/* tanpa directory listing). Merancang workflow 26 node dengan antrean idempotent per platform (YT_Status, IG_Status, TT_Status), auto-refresh token TikTok ke tab privat Google Sheets, pembatasan N8N_RESTRICT_FILE_ACCESS_TO=/files, serta cron cleanup host untuk file sementara tanpa mengaktifkan shell exec di dalam container.",
+                en: "Deployed n8n on a Linux VPS with Docker Compose behind Caddy 2 (automated Let's Encrypt TLS, WebSockets, and a read-only /media/* static route with no directory listing). Engineered a 26-node workflow with per-platform idempotent states (YT_Status, IG_Status, TT_Status), automated TikTok OAuth2 token rotation persisted to a restricted Google Sheet tab, N8N_RESTRICT_FILE_ACCESS_TO=/files scoping, and a host-side cron cleanup job without enabling container shell execution."
+            },
+            impact: {
+                id: "Berjalan terjadwal setiap hari (07:00 WIB) tanpa upload ganda meski salah satu platform gagal; sudah teruji live meng-upload ke YouTube Shorts, Instagram Reels (System User Token permanen), dan TikTok Inbox/Draft API v2 dengan zero hardcoded secrets.",
+                en: "Runs on a daily schedule (07:00 WIB) with zero duplicate uploads even when a single platform retries; verified live across YouTube Shorts, Instagram Reels (never-expiring System User token), and TikTok Inbox/Draft API v2 with zero hardcoded secrets."
+            },
+            architecture: {
+                nodes: [
+                    {
+                        label: "Drive & Sheets",
+                        sub: "Queue + Tokens",
+                        tooltip: {
+                            id: "Satu Google Sheet (tab queue & tokens privat) dan folder Google Drive menjadi sumber kebenaran jadwal, metadata bilingual, dan status per platform.",
+                            en: "A single Google Sheet (queue + restricted tokens tabs) and Google Drive folder serve as the source of truth for scheduling, bilingual metadata, and per-platform state."
+                        }
+                    },
+                    {
+                        label: "n8n Engine",
+                        sub: "26-Node Workflow",
+                        tooltip: {
+                            id: "Pick Next Pending memilih 1 episode dengan status PENDING, membagi cabang paralel ke YT, IG, dan TikTok, serta melakukan auto-refresh token TikTok.",
+                            en: "Pick Next Pending selects one episode with PENDING status, fans out across YT, IG, and TikTok branches, and automatically refreshes TikTok tokens."
+                        }
+                    },
+                    {
+                        label: "Caddy 2 Edge",
+                        sub: "Auto-HTTPS /media",
+                        tooltip: {
+                            id: "Menerbitkan SSL Let's Encrypt otomatis, mem-proxy editor n8n (WebSocket), dan menyajikan file video sementara secara read-only di /media/* (terverifikasi TikTok).",
+                            en: "Automates Let's Encrypt TLS, proxies the n8n editor with WebSockets, and serves temporary videos read-only over /media/* (verified for TikTok PULL_FROM_URL)."
+                        }
+                    },
+                    {
+                        label: "3 Platform APIs",
+                        sub: "YT · IG · TikTok",
+                        tooltip: {
+                            id: "Upload biner ke YouTube Data API v3, Reels container/publish via Meta Graph API v21.0, dan Inbox/Draft PULL_FROM_URL ke TikTok API v2.",
+                            en: "Binary upload to YouTube Data API v3, Reels container/publish via Meta Graph API v21.0, and Inbox/Draft PULL_FROM_URL to TikTok API v2."
+                        }
+                    }
+                ]
+            }
+        },
+        {
             id: "infak-management-system",
             status: "completed",
             isPlaceholder: false,
