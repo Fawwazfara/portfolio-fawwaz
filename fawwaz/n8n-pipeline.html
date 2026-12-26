@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Multi-Platform Short-Video Auto-Upload Pipeline (n8n) — Fawwaz Fadel Rahman</title>
+    <meta name="description" content="Studi kasus pipeline otomatisasi self-hosted n8n + Caddy 2 auto-HTTPS + Docker Compose untuk upload video vertikal bilingual ke YouTube Shorts, Instagram Reels, dan TikTok.">
+    <meta name="theme-color" content="#090D16">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Case Study: Multi-Platform Short-Video Auto-Upload Pipeline (n8n)">
+    <meta property="og:description" content="Workflow n8n 26 node + Caddy 2 TLS + Docker Compose dengan antrean idempotent Google Sheets, rotasi OAuth2 TikTok, dan 6 bukti live.">
+    <meta property="og:image" content="images/n8n-post-content/02-workflow-execution-green.jpeg">
+    <meta property="og:image:width" content="1315">
+    <meta property="og:image:height" content="670">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Case Study: Multi-Platform Short-Video Auto-Upload Pipeline (n8n)">
+    <meta name="twitter:description" content="Otomatisasi harian 07:00 WIB ke YouTube Shorts, Instagram Reels, dan TikTok dari satu antrean Google Sheets tanpa secret hardcoded.">
+    <meta name="twitter:image" content="images/n8n-post-content/02-workflow-execution-green.jpeg">
+
+    <!-- Favicon & Self-Hosted Font Preloads -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090D16'/%3E%3Cpath d='M9 11l6 5-6 5M17 21h6' stroke='%2322C55E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-latin.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/jetbrains-mono-latin.woff2">
+
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("fawwaz-theme");
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    document.documentElement.setAttribute("data-theme", savedTheme);
+                }
+                var savedLang = localStorage.getItem("fawwaz-lang");
+                if (savedLang === "en" || savedLang === "id") {
+                    document.documentElement.lang = savedLang;
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Structured Data (TechArticle) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Multi-Platform Short-Video Auto-Upload Pipeline (n8n)",
+        "description": "Self-hosted automation pipeline using n8n, Docker Compose, and Caddy 2 auto-HTTPS to schedule and publish bilingual vertical videos to YouTube Shorts, Instagram Reels, and TikTok from a single Google Sheets queue.",
+        "author": {
+            "@type": "Person",
+            "name": "Fawwaz Fadel Rahman",
+            "url": "https://github.com/Fawwazfara"
+        },
+        "codeRepository": "https://github.com/Fawwazfara/n8n-post-content",
+        "dependencies": "n8n, Docker Compose, Caddy 2, YouTube Data API v3, Meta Graph API v21.0, TikTok API v2, Google Drive & Sheets, OAuth2"
+    }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .n8n-flow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .n8n-stage-btn {
+            padding: 14px;
+            border-radius: 12px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-structural);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            color: inherit;
+            transition-property: border-color, background-color, transform;
+            transition-duration: 150ms;
+        }
+        .n8n-stage-btn:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-1px);
+        }
+        .n8n-stage-btn.is-active {
+            border-color: var(--accent-green);
+            background-color: var(--bg-surface-elevated);
+        }
+        .n8n-stage-step {
+            font-size: 0.7rem;
+            color: var(--accent-green-text);
+            font-weight: 600;
+        }
+        .n8n-stage-title {
+            font-family: var(--font-heading);
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .n8n-stage-sub {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+        .n8n-inspector {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-structural);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .n8n-inspector-kicker {
+            font-size: 0.72rem;
+            color: var(--accent-green-text);
+        }
+        .n8n-inspector-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+        .n8n-highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .n8n-highlight-card {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .n8n-highlight-num {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--accent-green-text);
+        }
+        .n8n-highlight-title {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        .n8n-highlight-desc {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .n8n-gallery-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 900px) {
+            .n8n-flow-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .n8n-highlights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 560px) {
+            .n8n-flow-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="case-study-page">
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+    <a class="skip-link" href="#case-main" data-n8n-i18n="skip">Lewati ke konten utama</a>
+
+    <header class="cs-topbar">
+        <div class="cs-topbar-inner cs-topbar-wide">
+            <div class="cs-topbar-left">
+                <a href="index.html#projects" class="btn btn-sm btn-secondary cs-back-btn">
+                    <span aria-hidden="true">&larr;</span>
+                    <span data-n8n-i18n="nav.back">Kembali ke Portofolio</span>
+                </a>
+                <span class="cs-breadcrumb mono">/case-study/n8n-post-content</span>
+            </div>
+            <div class="cs-topbar-right">
+                <div class="lang-switch" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-n8n-lang="id" aria-pressed="true">ID</button>
+                    <button type="button" class="lang-btn" data-n8n-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <button type="button" class="icon-btn" id="n8n-theme-toggle" aria-label="Ubah tema gelap/terang" title="Toggle theme">
+                    <span class="icon-swap-grid" aria-hidden="true">
+                        <svg class="icon-swap-layer icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
+                        <svg class="icon-swap-layer icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </span>
+                </button>
+                <a href="https://github.com/Fawwazfara/n8n-post-content" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary cs-repo-top">
+                    <span>GitHub Repo</span>
+                    <span aria-hidden="true">&#8599;</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE STICKY HORIZONTAL CHAPTER NAV -->
+    <nav class="cs-mobile-rail mono" id="n8n-mobile-rail" aria-label="Navigasi bab studi kasus mobile">
+        <a href="#ch-arch" data-spy="ch-arch" class="is-active" data-n8n-i18n="nav.ch0">00 Arsitektur</a>
+        <a href="#ch-highlights" data-spy="ch-highlights" data-n8n-i18n="nav.ch1">01 Highlights</a>
+        <a href="#ch-proofs" data-spy="ch-proofs" data-n8n-i18n="nav.ch2">02 Bukti Live</a>
+        <a href="#ch-stack" data-spy="ch-stack" data-n8n-i18n="nav.ch3">03 Stack &amp; Repo</a>
+    </nav>
+
+    <main id="case-main" class="cs-page-wrap">
+        <!-- HERO + RUN LOG + KPIs -->
+        <section class="cs-hero-compact">
+            <div class="cs-hero-grid">
+                <div class="cs-hero-copy">
+                    <div class="cs-eyebrow mono">
+                        <span class="badge-pill badge-green" data-n8n-i18n="hero.badge">CASE STUDY · AUTOMATION</span>
+                        <span class="cs-spec-tag">N8N · CADDY 2 TLS · DOCKER COMPOSE</span>
+                    </div>
+
+                    <h1 class="cs-title-compact" data-n8n-i18n="hero.title">
+                        Multi-Platform Short-Video Auto-Upload Pipeline (n8n)
+                    </h1>
+
+                    <p class="cs-summary-short" data-n8n-i18n="hero.summary">
+                        Pipeline otomatisasi self-hosted (workflow n8n + Caddy auto-HTTPS + Docker) untuk menjadwalkan dan meng-upload video vertikal bilingual (EN / ID) ke YouTube Shorts, Instagram Reels, dan TikTok dari satu antrean Google Sheets.
+                    </p>
+
+                    <ul class="cs-tldr-list">
+                        <li data-n8n-i18n="hero.tldr1">Reverse proxy Caddy 2 otomatis Let's Encrypt HTTPS + rute statis read-only /media/* tanpa directory listing.</li>
+                        <li data-n8n-i18n="hero.tldr2">Antrean idempotent per platform di Google Sheets (YT_Status, IG_Status, TT_Status) mencegah upload ganda.</li>
+                        <li data-n8n-i18n="hero.tldr3">Zero hardcoded secrets: token di tab privat + auto-rotate access_token TikTok 24 jam via refresh_token 1 tahun.</li>
+                        <li data-n8n-i18n="hero.tldr4">Pembatasan N8N_RESTRICT_FILE_ACCESS_TO=/files + cron cleanup host untuk file sementara &gt; 2 jam.</li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Simulated Execution Log -->
+                <div class="cs-mini-term" aria-label="Ringkasan alur eksekusi harian workflow n8n">
+                    <div class="cs-term-chrome">
+                        <div class="cs-term-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="cs-term-title mono">n8n · TabooToon - Master Auto Upload</span>
+                        <button type="button" class="cs-term-skip mono" id="n8n-term-skip" data-n8n-i18n="term.skip">Skip</button>
+                    </div>
+                    <pre class="cs-term-body mono" id="n8n-term-output" aria-live="polite"></pre>
+                </div>
+            </div>
+
+            <div class="cs-kpi-grid">
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">26 Nodes</span>
+                    <span class="cs-kpi-label mono" data-n8n-i18n="kpi.nodes">Workflow n8n Published</span>
+                </div>
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">3 Platforms</span>
+                    <span class="cs-kpi-label mono" data-n8n-i18n="kpi.platforms">YouTube · Instagram · TikTok</span>
+                </div>
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">07:00 WIB</span>
+                    <span class="cs-kpi-label mono" data-n8n-i18n="kpi.schedule">Jadwal harian (Asia/Jakarta)</span>
+                </div>
+                <div class="surface-card cs-kpi-card">
+                    <span class="cs-kpi-value">6 Proofs</span>
+                    <span class="cs-kpi-label mono" data-n8n-i18n="kpi.proofs">Tangkapan layar live bersih</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSPACE SHELL -->
+        <div class="cs-shell">
+            <aside class="cs-sidebar" aria-label="Daftar bab studi kasus">
+                <nav class="surface-card cs-sidebar-nav mono" id="n8n-sidebar-nav">
+                    <div class="cs-sidebar-head" data-n8n-i18n="nav.toc">CASE STUDY</div>
+                    <a href="#ch-arch" data-spy="ch-arch" class="cs-spy-link is-active">
+                        <span class="cs-spy-dot" aria-hidden="true"></span>
+                        <span data-n8n-i18n="nav.ch0">00 / Arsitektur</span>
+                    </a>
+                    <a href="#ch-highlights" data-spy="ch-highlights" class="cs-spy-link">
+                        <span class="cs-spy-dot" aria-hidden="true"></span>
+                        <span data-n8n-i18n="nav.ch1">01 / Highlights</span>
+                    </a>
+                    <a href="#ch-proofs" data-spy="ch-proofs" class="cs-spy-link">
+                        <span class="cs-spy-dot" aria-hidden="true"></span>
+                        <span data-n8n-i18n="nav.ch2">02 / Bukti Live</span>
+                    </a>
+                    <a href="#ch-stack" data-spy="ch-stack" class="cs-spy-link">
+                        <span class="cs-spy-dot" aria-hidden="true"></span>
+                        <span data-n8n-i18n="nav.ch3">03 / Stack &amp; Repo</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <div class="cs-content-col">
+                <!-- 00 ARCHITECTURE -->
+                <section id="ch-arch" class="cs-chapter">
+                    <div class="cs-chapter-head">
+                        <span class="cs-chapter-num mono">00 / PIPELINE ARCHITECTURE</span>
+                        <h2 class="cs-chapter-title" data-n8n-i18n="ch0.title">Alur Kerja End-to-End (Drive &rarr; n8n &rarr; Caddy &rarr; 3 API)</h2>
+                        <p class="cs-chapter-desc" data-n8n-i18n="ch0.desc">
+                            Klik setiap tahap di bawah untuk melihat peran teknis dan mekanisme keamanannya.
+                        </p>
+                    </div>
+
+                    <div class="surface-card cs-arch-card">
+                        <div class="n8n-flow-grid" id="n8n-flow-grid" role="tablist" aria-label="Tahap arsitektur pipeline"></div>
+                        <div class="n8n-inspector" id="n8n-inspector" aria-live="polite">
+                            <span class="n8n-inspector-kicker mono" id="n8n-insp-kicker"></span>
+                            <p class="n8n-inspector-text" id="n8n-insp-text"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 01 HIGHLIGHTS -->
+                <section id="ch-highlights" class="cs-chapter">
+                    <div class="cs-chapter-head">
+                        <span class="cs-chapter-num mono">01 / KEY HIGHLIGHTS</span>
+                        <h2 class="cs-chapter-title" data-n8n-i18n="ch1.title">4 Keputusan Arsitektur Utama</h2>
+                        <p class="cs-chapter-desc" data-n8n-i18n="ch1.desc">
+                            Dirancang agar aman dari kebocoran token, tahan retry lintas platform, dan ringan dijalankan di VPS.
+                        </p>
+                    </div>
+
+                    <div class="n8n-highlights-grid" id="n8n-highlights-grid"></div>
+                </section>
+
+                <!-- 02 EVIDENCE GALLERY -->
+                <section id="ch-proofs" class="cs-chapter">
+                    <div class="cs-chapter-head">
+                        <span class="cs-chapter-num mono">02 / LIVE VERIFICATION PROOFS</span>
+                        <h2 class="cs-chapter-title" data-n8n-i18n="ch2.title">6 Bukti Eksekusi Live (Bebas Secret)</h2>
+                        <p class="cs-chapter-desc" data-n8n-i18n="ch2.desc">
+                            Semua tangkapan layar sudah diperiksa — tidak mengandung Client Secret, Access Token, Refresh Token, maupun ID Google Sheet. Klik gambar untuk pratinjau penuh.
+                        </p>
+                    </div>
+
+                    <div class="surface-card" style="padding: 18px;">
+                        <div class="n8n-gallery-filters" id="n8n-gallery-filters" role="toolbar" aria-label="Filter bukti live">
+                            <button type="button" class="cs-tab-btn active" data-proof-filter="all" data-n8n-i18n="filter.all">Semua (6)</button>
+                            <button type="button" class="cs-tab-btn" data-proof-filter="workflow">Workflow (2)</button>
+                            <button type="button" class="cs-tab-btn" data-proof-filter="tiktok">TikTok (2)</button>
+                            <button type="button" class="cs-tab-btn" data-proof-filter="instagram">Instagram (1)</button>
+                            <button type="button" class="cs-tab-btn" data-proof-filter="youtube">YouTube (1)</button>
+                        </div>
+                        <div class="evidence-grid" id="n8n-proof-grid"></div>
+                    </div>
+                </section>
+
+                <!-- 03 TECH STACK & CTA -->
+                <section id="ch-stack" class="cs-chapter">
+                    <div class="cs-chapter-head">
+                        <span class="cs-chapter-num mono">03 / TECH STACK &amp; REPOSITORY</span>
+                        <h2 class="cs-chapter-title" data-n8n-i18n="ch3.title">Teknologi &amp; Kode Sumber</h2>
+                    </div>
+
+                    <div class="surface-card cs-cta-banner">
+                        <ul class="tag-list">
+                            <li class="tech-tag">n8n</li>
+                            <li class="tech-tag">Docker Compose</li>
+                            <li class="tech-tag">Caddy 2 (TLS)</li>
+                            <li class="tech-tag">YouTube Data API v3</li>
+                            <li class="tech-tag">Meta Graph API v21.0</li>
+                            <li class="tech-tag">TikTok API v2</li>
+                            <li class="tech-tag">Google Drive &amp; Sheets</li>
+                            <li class="tech-tag">OAuth2</li>
+                        </ul>
+
+                        <p class="cs-summary-short" data-n8n-i18n="cta.note">
+                            Seluruh cetak biru workflow yang telah disanitasi (tanpa token/secret) dan panduan setup tersedia di repository GitHub.
+                        </p>
+
+                        <div class="cs-cta-actions">
+                            <a href="https://github.com/Fawwazfara/n8n-post-content" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <span data-n8n-i18n="cta.repo">Lihat Repository GitHub</span>
+                                <span aria-hidden="true">&#8599;</span>
+                            </a>
+                            <a href="index.html#projects" class="btn btn-secondary" data-n8n-i18n="nav.back">Kembali ke Portofolio</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ACCESSIBLE LIGHTBOX -->
+    <div class="evidence-lightbox" id="n8n-lightbox" role="dialog" aria-modal="true" aria-labelledby="n8n-lb-caption" hidden>
+        <div class="lightbox-backdrop" id="n8n-lb-backdrop"></div>
+        <div class="lightbox-frame surface-card">
+            <div class="lightbox-top">
+                <span class="badge-pill badge-green mono" id="n8n-lb-badge"></span>
+                <button type="button" class="icon-btn" id="n8n-lb-close" data-n8n-i18n-aria="lb.close" aria-label="Tutup pratinjau">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="lightbox-media">
+                <picture>
+                    <source id="n8n-lb-webp" type="image/webp" srcset="">
+                    <img id="n8n-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1315" height="670" decoding="async">
+                </picture>
+            </div>
+            <div class="lightbox-bottom">
+                <p class="lightbox-caption" id="n8n-lb-caption"></p>
+                <div class="lightbox-nav">
+                    <button type="button" class="btn btn-sm btn-secondary" id="n8n-lb-prev" data-n8n-i18n-aria="lb.prev" aria-label="Gambar sebelumnya">&larr;</button>
+                    <span class="mono lightbox-counter" id="n8n-lb-counter"></span>
+                    <button type="button" class="btn btn-sm btn-secondary" id="n8n-lb-next" data-n8n-i18n-aria="lb.next" aria-label="Gambar berikutnya">&rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container mono">
+            <span>&copy; 2026 Fawwaz Fadel Rahman</span>
+            <span class="footer-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>EOF · n8n-post-content case study</span>
+            </span>
+        </div>
+    </footer>
+
+    <script src="n8n-pipeline.js"></script>
+</body>
+</html>
+

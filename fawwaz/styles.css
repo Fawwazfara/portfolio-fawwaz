@@ -2441,9 +2441,56 @@ button {
 }
 
 .modal-metrics-strip[hidden],
+.modal-highlights-section[hidden],
 .modal-articles-section[hidden],
 .modal-evidence-section[hidden] {
     display: none;
+}
+
+.modal-highlights-section {
+    padding: 16px;
+    border-radius: 14px;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-structural);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-highlights-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.modal-highlight-card {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-structural);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.modal-highlight-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-green-text);
+}
+
+.modal-highlight-title {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.modal-highlight-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
 }
 
 .modal-metric-pill {
@@ -3080,6 +3127,7 @@ button {
     .projects-header-grid,
     .projects-grid,
     .modal-two-col,
+    .modal-highlights-list,
     .modal-articles-list {
         grid-template-columns: 1fr;
     }

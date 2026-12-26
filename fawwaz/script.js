@@ -366,6 +366,18 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
             repoUrl: "https://github.com/Fawwazfara/n8n-post-content",
             demoUrl: "",
+            caseStudyUrl: "n8n-pipeline.html",
+            featured: true,
+            featuredBadge: {
+                id: "FEATURED AUTOMATION",
+                en: "FEATURED AUTOMATION"
+            },
+            caseStudyBtn: {
+                id: "Buka Studi Kasus & 6 Bukti Live (Tab Baru)",
+                en: "Open Case Study & 6 Live Proofs (New Tab)"
+            },
+            proofsDir: "images/n8n-post-content",
+            heroProofIdx: 1,
             title: {
                 id: "Multi-Platform Short-Video Auto-Upload Pipeline (n8n)",
                 en: "Multi-Platform Short-Video Auto-Upload Pipeline (n8n)"
@@ -374,6 +386,122 @@ document.addEventListener("DOMContentLoaded", () => {
                 id: "Pipeline otomatisasi self-hosted (26 node n8n + Caddy auto-HTTPS + Docker) untuk menjadwalkan dan meng-upload video vertikal bilingual ke YouTube Shorts, Instagram Reels, dan TikTok dari satu antrean Google Sheets.",
                 en: "Self-hosted automation pipeline (26-node n8n workflow + Caddy auto-HTTPS + Docker) that schedules and publishes bilingual vertical videos to YouTube Shorts, Instagram Reels, and TikTok from a single Google Sheets queue."
             },
+            metrics: [
+                {
+                    value: "26 Nodes",
+                    label: { id: "Workflow n8n Live", en: "Live n8n Workflow" }
+                },
+                {
+                    value: "3 Platforms",
+                    label: { id: "YT · IG · TikTok", en: "YT · IG · TikTok" }
+                },
+                {
+                    value: "07:00 WIB",
+                    label: { id: "Jadwal Harian", en: "Daily Schedule" }
+                },
+                {
+                    value: "0 Secrets",
+                    label: { id: "OAuth2 Auto-Rotate", en: "OAuth2 Auto-Rotate" }
+                }
+            ],
+            highlights: [
+                {
+                    title: {
+                        id: "Automated TLS & Static Media Edge (Caddy 2)",
+                        en: "Automated TLS & Static Media Edge (Caddy 2)"
+                    },
+                    desc: {
+                        id: "Reverse proxy Let's Encrypt HTTPS otomatis, WebSocket untuk editor n8n, serta rute statis read-only /media/* tanpa directory listing agar Meta & TikTok bisa menarik file .mp4 langsung.",
+                        en: "Automated Let's Encrypt HTTPS reverse proxy, WebSockets for the n8n editor, and a read-only /media/* static route without directory listing so Meta & TikTok pull .mp4 files directly."
+                    }
+                },
+                {
+                    title: {
+                        id: "Per-Platform Idempotent Queue",
+                        en: "Per-Platform Idempotent Queue"
+                    },
+                    desc: {
+                        id: "Tab queue Google Sheets memisahkan YT_Status, IG_Status, dan TT_Status (PENDING → UPLOADED / DONE). Saat retry, platform yang sudah sukses otomatis dilewati.",
+                        en: "Google Sheets queue tab isolates YT_Status, IG_Status, and TT_Status (PENDING → UPLOADED / DONE). Retries automatically skip already-uploaded platforms."
+                    }
+                },
+                {
+                    title: {
+                        id: "Zero Hardcoded Secrets & OAuth2 Rotation",
+                        en: "Zero Hardcoded Secrets & OAuth2 Rotation"
+                    },
+                    desc: {
+                        id: "Token disimpan di tab privat tokens (di luar /media/). Cabang TikTok otomatis memperbarui access_token 24 jam via refresh_token 1 tahun lalu menyimpannya kembali ke Sheet.",
+                        en: "Tokens live in a private tokens tab (outside /media/). The TikTok branch automatically rotates its 24-hour access_token via a 1-year refresh_token and persists it back to the Sheet."
+                    }
+                },
+                {
+                    title: {
+                        id: "Defense-in-Depth Disk Cleanup",
+                        en: "Defense-in-Depth Disk Cleanup"
+                    },
+                    desc: {
+                        id: "N8N_RESTRICT_FILE_ACCESS_TO=/files membatasi akses disk n8n, ditambah cronjob host untuk menghapus file media sementara > 2 jam tanpa shell exec di container (file verifikasi .txt TikTok tetap utuh).",
+                        en: "N8N_RESTRICT_FILE_ACCESS_TO=/files restricts n8n disk scope, paired with a host cronjob pruning temp media older than 2 hours without container shell exec (preserving the TikTok verification .txt)."
+                    }
+                }
+            ],
+            proofs: [
+                {
+                    id: "01-workflow-published",
+                    w: 1315, h: 670,
+                    tag: "N8N · WORKFLOW PUBLISHED",
+                    caption: {
+                        id: "Canvas workflow n8n Published dengan jadwal Daily 07:00 WIB dan 3 cabang platform (YT, IG, TikTok).",
+                        en: "Published n8n workflow canvas with Daily 07:00 WIB trigger and 3 platform branches (YT, IG, TikTok)."
+                    }
+                },
+                {
+                    id: "02-workflow-execution-green",
+                    w: 1315, h: 670,
+                    tag: "EXECUTION · ALL GREEN",
+                    caption: {
+                        id: "Bukti eksekusi live hijau semua: cabang YT otomatis di-skip (false) karena sudah ter-upload, sementara IG & TikTok berjalan sukses.",
+                        en: "Live all-green execution proof: idempotent YT skip (false, already uploaded) while IG & TikTok complete cleanly."
+                    }
+                },
+                {
+                    id: "03-tiktok-domain-verified",
+                    w: 1366, h: 768,
+                    tag: "TIKTOK · DOMAIN VERIFIED",
+                    caption: {
+                        id: "Verifikasi kepemilikan URL prefix Caddy /media/ di portal TikTok for Developers (Verified).",
+                        en: "TikTok for Developers URL prefix ownership verification for Caddy /media/ (Verified)."
+                    }
+                },
+                {
+                    id: "04-tiktok-api-ok",
+                    w: 1366, h: 768,
+                    tag: "TIKTOK API V2 · CODE OK",
+                    caption: {
+                        id: "Respons sukses TikTok API v2 Inbox/Draft (code: ok, publish_id diterima via PULL_FROM_URL).",
+                        en: "Successful TikTok API v2 Inbox/Draft response (code: ok, publish_id returned via PULL_FROM_URL)."
+                    }
+                },
+                {
+                    id: "05-instagram-reel-live",
+                    w: 1315, h: 670,
+                    tag: "INSTAGRAM · REEL LIVE",
+                    caption: {
+                        id: "Bukti Instagram Reel (EP02) tayang live otomatis lewat Meta Graph API (real_path12, \"2 minutes ago\").",
+                        en: "Live Instagram Reel proof (EP02) published automatically via Meta Graph API (real_path12, \"2 minutes ago\")."
+                    }
+                },
+                {
+                    id: "06-youtube-studio-proof",
+                    w: 1366, h: 768,
+                    tag: "YOUTUBE STUDIO · UPLOADED",
+                    caption: {
+                        id: "Bukti video ter-upload otomatis ke YouTube Studio (26 Des 2026 Diupload) & pertumbuhan views channel (1.089 views).",
+                        en: "YouTube Studio proof showing automated upload (26 Des 2026 Diupload) alongside channel growth (1.089 views)."
+                    }
+                }
+            ],
             problem: {
                 id: "Upload manual video pendek lintas 3 platform (YouTube Shorts, Instagram Reels, TikTok) dengan dua bahasa berbeda menyita waktu, rawan dobel upload, dan menghadapi kendala teknis berbeda di tiap API: Meta menolak link Google Drive, TikTok memerlukan domain HTTPS terverifikasi serta access token berumur 24 jam, dan pembatasan akses file lokal pada n8n v2.",
                 en: "Manually publishing bilingual short-form videos across 3 platforms (YouTube Shorts, Instagram Reels, TikTok) is repetitive, error-prone, and faces strict API constraints: Meta rejects Google Drive redirects, TikTok requires a verified HTTPS domain and rotates 24-hour tokens, and n8n v2 restricts local disk writes by default."
@@ -770,6 +898,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
             "modal.articles": "Seri Artikel Dokumentasi (LinkedIn)",
+            "modal.highlights": "Sorotan Arsitektur",
+            "modal.evidence": "Bukti Live & Screenshot",
             "modal.caseStudyBtn": "Buka Studi Kasus & 22 Bukti Terminal (Tab Baru)",
             "footer.status": "EOF · All systems operational"
         },
@@ -912,6 +1042,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "modal.todoRepo": "Repo (TODO)",
             "modal.todoDemo": "Demo (TODO)",
             "modal.articles": "Technical Write-up Series (LinkedIn)",
+            "modal.highlights": "Key Highlights",
+            "modal.evidence": "Live Proofs & Screenshots",
             "modal.caseStudyBtn": "Open Full Case Study & 22 Terminal Proofs (New Tab)",
             "footer.status": "EOF · All systems operational"
         }
@@ -1134,24 +1266,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const idxLbCounter = document.getElementById("idx-lb-counter");
     let idxLbPos = 0;
     let idxLbTrigger = null;
+    let activeLbProofs = INDEX_PROOFS;
+    let activeLbBaseDir = "images/vps-lab";
 
     function renderIndexLbSlide() {
-        const item = INDEX_PROOFS[idxLbPos];
+        const list = activeLbProofs || INDEX_PROOFS;
+        const item = list[idxLbPos];
         if (!item || !idxLbImg) return;
         const caption = item.caption[currentLang] || item.caption.id;
-        if (idxLbWebp) idxLbWebp.srcset = `images/vps-lab/${item.id}.webp`;
-        idxLbImg.src = `images/vps-lab/${item.id}.jpeg`;
+        if (idxLbWebp) idxLbWebp.srcset = `${activeLbBaseDir}/${item.id}.webp`;
+        idxLbImg.src = `${activeLbBaseDir}/${item.id}.jpeg`;
         idxLbImg.alt = caption;
         idxLbImg.width = item.w;
         idxLbImg.height = item.h;
         if (idxLbBadge) idxLbBadge.textContent = item.tag;
         if (idxLbCaption) idxLbCaption.textContent = caption;
-        if (idxLbCounter) idxLbCounter.textContent = `${String(idxLbPos + 1).padStart(2, "0")} / ${String(INDEX_PROOFS.length).padStart(2, "0")}`;
+        if (idxLbCounter) idxLbCounter.textContent = `${String(idxLbPos + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
     }
 
-    function openIndexLightbox(pos, triggerEl = null) {
+    function openIndexLightbox(pos, triggerEl = null, proofs = INDEX_PROOFS, baseDir = "images/vps-lab") {
         if (!idxLbEl) return;
-        idxLbPos = (pos + INDEX_PROOFS.length) % INDEX_PROOFS.length;
+        activeLbProofs = Array.isArray(proofs) && proofs.length ? proofs : INDEX_PROOFS;
+        activeLbBaseDir = baseDir || "images/vps-lab";
+        idxLbPos = (pos + activeLbProofs.length) % activeLbProofs.length;
         idxLbTrigger = triggerEl || document.activeElement;
         renderIndexLbSlide();
         idxLbEl.hidden = false;
@@ -1162,7 +1299,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function closeIndexLightbox() {
         if (!idxLbEl || idxLbEl.hidden) return;
         idxLbEl.hidden = true;
-        document.body.style.overflow = "";
+        if (!projectModal || projectModal.hidden) {
+            document.body.style.overflow = "";
+        }
         if (idxLbImg) idxLbImg.removeAttribute("src");
         if (idxLbTrigger && typeof idxLbTrigger.focus === "function") {
             idxLbTrigger.focus({ preventScroll: true });
@@ -1171,13 +1310,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (idxLbClose) idxLbClose.addEventListener("click", closeIndexLightbox);
     if (idxLbBackdrop) idxLbBackdrop.addEventListener("click", closeIndexLightbox);
-    if (idxLbPrev) idxLbPrev.addEventListener("click", () => { idxLbPos = (idxLbPos - 1 + INDEX_PROOFS.length) % INDEX_PROOFS.length; renderIndexLbSlide(); });
-    if (idxLbNext) idxLbNext.addEventListener("click", () => { idxLbPos = (idxLbPos + 1) % INDEX_PROOFS.length; renderIndexLbSlide(); });
+    if (idxLbPrev) idxLbPrev.addEventListener("click", () => { idxLbPos = (idxLbPos - 1 + activeLbProofs.length) % activeLbProofs.length; renderIndexLbSlide(); });
+    if (idxLbNext) idxLbNext.addEventListener("click", () => { idxLbPos = (idxLbPos + 1) % activeLbProofs.length; renderIndexLbSlide(); });
     if (idxLbEl) {
         idxLbEl.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") { e.preventDefault(); closeIndexLightbox(); }
-            else if (e.key === "ArrowLeft") { e.preventDefault(); idxLbPos = (idxLbPos - 1 + INDEX_PROOFS.length) % INDEX_PROOFS.length; renderIndexLbSlide(); }
-            else if (e.key === "ArrowRight") { e.preventDefault(); idxLbPos = (idxLbPos + 1) % INDEX_PROOFS.length; renderIndexLbSlide(); }
+            if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeIndexLightbox(); }
+            else if (e.key === "ArrowLeft") { e.preventDefault(); idxLbPos = (idxLbPos - 1 + activeLbProofs.length) % activeLbProofs.length; renderIndexLbSlide(); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); idxLbPos = (idxLbPos + 1) % activeLbProofs.length; renderIndexLbSlide(); }
         });
     }
 
@@ -1257,6 +1396,29 @@ document.addEventListener("DOMContentLoaded", () => {
                 r.setAttribute("width", "70"); r.setAttribute("height", "48");
                 r.setAttribute("rx", "8");
                 r.setAttribute("class", idx === 3 ? "pv-box is-hi" : "pv-box");
+                const tx = document.createElementNS(svgNS, "text");
+                tx.setAttribute("x", String(x + 35)); tx.setAttribute("y", "60");
+                tx.setAttribute("text-anchor", "middle");
+                tx.setAttribute("class", "pv-txt");
+                tx.textContent = lbl;
+                svg.append(r, tx);
+            });
+        } else if (projectId === "n8n-post-content") {
+            const labels = ["Sheets", "n8n 26n", "Caddy TLS", "YT/IG/TT"];
+            labels.forEach((lbl, idx) => {
+                const x = 14 + idx * 86;
+                if (idx < 3) {
+                    const ln = document.createElementNS(svgNS, "line");
+                    ln.setAttribute("x1", String(x + 70)); ln.setAttribute("y1", "56");
+                    ln.setAttribute("x2", String(x + 86)); ln.setAttribute("y2", "56");
+                    ln.setAttribute("class", "pv-wire");
+                    svg.append(ln);
+                }
+                const r = document.createElementNS(svgNS, "rect");
+                r.setAttribute("x", String(x)); r.setAttribute("y", "32");
+                r.setAttribute("width", "70"); r.setAttribute("height", "48");
+                r.setAttribute("rx", "8");
+                r.setAttribute("class", idx === 1 || idx === 3 ? "pv-box is-hi" : "pv-box");
                 const tx = document.createElementNS(svgNS, "text");
                 tx.setAttribute("x", String(x + 35)); tx.setAttribute("y", "60");
                 tx.setAttribute("text-anchor", "middle");
@@ -1361,7 +1523,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (project.featured) {
                 const featPill = document.createElement("span");
                 featPill.className = "badge-pill badge-cyan mono";
-                featPill.textContent = dict["proj.featuredBadge"];
+                featPill.textContent = (project.featuredBadge && project.featuredBadge[currentLang]) || dict["proj.featuredBadge"];
                 topMeta.append(featPill);
             }
 
@@ -1462,38 +1624,47 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 infoCol.append(topMeta, title, desc, kpiRow, tagList, footer);
 
-                // Featured right visual column: cropped Grafana hero + mini proof thumb row
+                // Featured right visual column: per-project hero screenshot + mini proof thumb row
+                const cardProofs = Array.isArray(project.proofs) && project.proofs.length > 0 ? project.proofs : INDEX_PROOFS;
+                const proofBaseDir = project.proofsDir || "images/vps-lab";
+                const heroIdx = Number.isInteger(project.heroProofIdx) && cardProofs[project.heroProofIdx] ? project.heroProofIdx : 0;
+                const heroProof = cardProofs[heroIdx];
+                const miniEntries = cardProofs
+                    .map((pf, origIdx) => ({ pf, origIdx }))
+                    .filter((entry) => entry.origIdx !== heroIdx)
+                    .slice(0, 4);
+
                 const mediaCol = document.createElement("div");
                 mediaCol.className = "featured-media-col";
                 const mainShot = document.createElement("button");
                 mainShot.type = "button";
                 mainShot.className = "featured-main-shot";
-                mainShot.setAttribute("aria-label", INDEX_PROOFS[0].caption[currentLang]);
+                mainShot.setAttribute("aria-label", heroProof.caption[currentLang]);
                 const pic = document.createElement("picture");
-                const s = document.createElement("source"); s.type = "image/webp"; s.srcset = "images/vps-lab/obs-grafana-node-exporter.webp";
+                const s = document.createElement("source"); s.type = "image/webp"; s.srcset = `${proofBaseDir}/${heroProof.id}.webp`;
                 const im = document.createElement("img");
-                im.src = "images/vps-lab/obs-grafana-node-exporter.jpeg";
-                im.alt = INDEX_PROOFS[0].caption[currentLang];
-                im.width = 1366; im.height = 768; im.loading = "lazy"; im.decoding = "async";
+                im.src = `${proofBaseDir}/${heroProof.id}.jpeg`;
+                im.alt = heroProof.caption[currentLang];
+                im.width = heroProof.w; im.height = heroProof.h; im.loading = "lazy"; im.decoding = "async";
                 pic.append(s, im);
                 mainShot.append(pic);
-                mainShot.addEventListener("click", (e) => { e.stopPropagation(); openIndexLightbox(0, mainShot); });
+                mainShot.addEventListener("click", (e) => { e.stopPropagation(); openIndexLightbox(heroIdx, mainShot, cardProofs, proofBaseDir); });
 
                 const miniRow = document.createElement("div");
                 miniRow.className = "featured-mini-strip";
-                INDEX_PROOFS.slice(1, 5).forEach((pf, i) => {
+                miniEntries.forEach(({ pf, origIdx }) => {
                     const tb = document.createElement("button");
                     tb.type = "button";
                     tb.className = "featured-mini-btn";
                     tb.setAttribute("aria-label", pf.caption[currentLang]);
                     const tp = document.createElement("picture");
-                    const ts = document.createElement("source"); ts.type = "image/webp"; ts.srcset = `images/vps-lab/${pf.id}.webp`;
+                    const ts = document.createElement("source"); ts.type = "image/webp"; ts.srcset = `${proofBaseDir}/${pf.id}.webp`;
                     const ti = document.createElement("img");
-                    ti.src = `images/vps-lab/${pf.id}.jpeg`; ti.alt = pf.tag;
+                    ti.src = `${proofBaseDir}/${pf.id}.jpeg`; ti.alt = pf.tag;
                     ti.width = pf.w; ti.height = pf.h; ti.loading = "lazy"; ti.decoding = "async";
                     tp.append(ts, ti);
                     tb.append(tp);
-                    tb.addEventListener("click", (e) => { e.stopPropagation(); openIndexLightbox(i + 1, tb); });
+                    tb.addEventListener("click", (e) => { e.stopPropagation(); openIndexLightbox(origIdx, tb, cardProofs, proofBaseDir); });
                     miniRow.append(tb);
                 });
 
@@ -1725,6 +1896,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const stackEl = document.getElementById("modal-tech-stack");
         const articlesSection = document.getElementById("modal-articles-section");
         const articlesList = document.getElementById("modal-articles-list");
+        const highlightsSection = document.getElementById("modal-highlights-section");
+        const highlightsList = document.getElementById("modal-highlights-list");
+        const evidenceSection = document.getElementById("modal-evidence-section");
+        const evidenceGrid = document.getElementById("modal-evidence-grid");
         const repoBtn = document.getElementById("modal-repo-btn");
         const demoBtn = document.getElementById("modal-demo-btn");
         const repoLabel = document.getElementById("modal-repo-label");
@@ -1772,6 +1947,71 @@ document.addEventListener("DOMContentLoaded", () => {
                 li.textContent = tech;
                 stackEl.append(li);
             });
+        }
+
+        if (highlightsSection && highlightsList) {
+            highlightsList.replaceChildren();
+            const hasHighlights = Array.isArray(project.highlights) && project.highlights.length > 0;
+            highlightsSection.hidden = !hasHighlights;
+            if (hasHighlights) {
+                project.highlights.forEach((h, i) => {
+                    const card = document.createElement("div");
+                    card.className = "modal-highlight-card";
+                    const num = document.createElement("span");
+                    num.className = "modal-highlight-num mono";
+                    num.textContent = String(i + 1).padStart(2, "0");
+                    const title = document.createElement("h4");
+                    title.className = "modal-highlight-title";
+                    title.textContent = h.title[currentLang];
+                    const desc = document.createElement("p");
+                    desc.className = "modal-highlight-desc";
+                    desc.textContent = h.desc[currentLang];
+                    card.append(num, title, desc);
+                    highlightsList.append(card);
+                });
+            }
+        }
+
+        if (evidenceSection && evidenceGrid) {
+            evidenceGrid.replaceChildren();
+            const hasProofs = Array.isArray(project.proofs) && project.proofs.length > 0;
+            evidenceSection.hidden = !hasProofs;
+            if (hasProofs) {
+                const baseDir = project.proofsDir || "images/vps-lab";
+                project.proofs.forEach((pf, idx) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "evidence-card";
+                    btn.setAttribute("aria-label", `${pf.tag}: ${pf.caption[currentLang]}`);
+                    const wrap = document.createElement("div");
+                    wrap.className = "evidence-thumb-wrap";
+                    const pic = document.createElement("picture");
+                    const src = document.createElement("source");
+                    src.type = "image/webp";
+                    src.srcset = `${baseDir}/${pf.id}.webp`;
+                    const img = document.createElement("img");
+                    img.src = `${baseDir}/${pf.id}.jpeg`;
+                    img.alt = pf.caption[currentLang];
+                    img.width = pf.w;
+                    img.height = pf.h;
+                    img.loading = "lazy";
+                    img.decoding = "async";
+                    pic.append(src, img);
+                    wrap.append(pic);
+                    const meta = document.createElement("div");
+                    meta.className = "evidence-meta";
+                    const tag = document.createElement("span");
+                    tag.className = "evidence-tag mono";
+                    tag.textContent = pf.tag;
+                    const cap = document.createElement("p");
+                    cap.className = "evidence-caption";
+                    cap.textContent = pf.caption[currentLang];
+                    meta.append(tag, cap);
+                    btn.append(wrap, meta);
+                    btn.addEventListener("click", () => openIndexLightbox(idx, btn, project.proofs, baseDir));
+                    evidenceGrid.append(btn);
+                });
+            }
         }
 
         if (articlesSection && articlesList) {
@@ -1826,7 +2066,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     demoLabel.textContent = dict["modal.todoDemo"];
                 } else {
                     demoBtn.target = "_blank";
-                    demoLabel.textContent = project.caseStudyUrl ? dict["modal.caseStudyBtn"] : dict["modal.demo"];
+                    demoLabel.textContent = project.caseStudyUrl
+                        ? ((project.caseStudyBtn && project.caseStudyBtn[currentLang]) || dict["modal.caseStudyBtn"])
+                        : dict["modal.demo"];
                 }
             }
         }
