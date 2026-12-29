@@ -1,1096 +1,424 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-sun="morning" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fawwaz Fadel Rahman — Cloud &amp; DevOps Engineer</title>
-    <meta name="description" content="Portofolio Fawwaz Fadel Rahman — Cloud & DevOps Engineer dengan pemahaman web development. AWS Certified Cloud Practitioner.">
-    <meta name="theme-color" content="#090D16">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fawwaz Fadel Rahman — Cloud &amp; DevOps Architecture</title>
+  <meta name="description" content="Portofolio arsitektur Cloud & DevOps Fawwaz Fadel Rahman: VPS 12 container dengan isolasi jaringan dan hardening, pipeline otomatisasi n8n 26 node, Jenkinsfile Generator, dan sertifikasi AWS Certified Cloud Practitioner.">
+  <meta name="theme-color" content="#F4F1EA">
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Fawwaz Fadel Rahman — Cloud & DevOps Engineer">
-    <meta property="og:description" content="Cloud & DevOps Engineer dengan pemahaman web development. AWS Certified Cloud Practitioner.">
-    <meta property="og:image" content="images/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="id_ID">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fawwaz Fadel Rahman — Cloud & DevOps Architecture">
+  <meta property="og:description" content="Portofolio interaktif bergaya potongan arsitektur: proyek Linux, Docker, n8n, dan sertifikasi AWS.">
+  <meta property="og:image" content="images/og-image.png">
+  <meta property="og:locale" content="id_ID">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fawwaz Fadel Rahman — Cloud & DevOps Engineer">
-    <meta name="twitter:description" content="Cloud & DevOps Engineer dengan pemahaman web development. AWS Certified Cloud Practitioner.">
-    <meta name="twitter:image" content="images/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141517'/%3E%3Cpolygon points='12,0 26,0 14,32 0,32' fill='%23E8B14A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='800' fill='%23141517'%3EF%3C/text%3E%3C/svg%3E">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090D16'/%3E%3Cpath d='M9 11l6 5-6 5M17 21h6' stroke='%2322C55E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Preload self-hosted fonts -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-latin.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/jetbrains-mono-latin.woff2">
-
-    <!-- Prevent theme flash on initial load -->
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('fawwaz-theme');
-                var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
-                document.documentElement.setAttribute('data-theme', theme);
-                var savedLang = localStorage.getItem('fawwaz-lang');
-                if (savedLang === 'en' || savedLang === 'id') {
-                    document.documentElement.lang = savedLang;
-                }
-            } catch (e) {}
-        })();
-    </script>
-
-    <!-- Structured Data (JSON-LD Person) -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Fawwaz Fadel Rahman",
-        "alternateName": "Fawwaz Fr",
-        "jobTitle": "Cloud & DevOps Engineer",
-        "description": "Cloud & DevOps Engineer with web development capabilities. AWS Certified Cloud Practitioner.",
-        "image": "images/fawwaz-800.webp",
-        "sameAs": [
-            "https://github.com/Fawwazfara",
-            "https://www.linkedin.com/in/fawwaz-fadel-rahman-430360310/",
-            "https://www.instagram.com/wwaz.py"
-        ],
-        "hasCredential": {
-            "@type": "EducationalOccupationalCredential",
-            "name": "AWS Certified Cloud Practitioner",
-            "credentialCategory": "certification",
-            "recognizedBy": {
-                "@type": "Organization",
-                "name": "Amazon Web Services (AWS)"
-            }
+  <script>
+    (function () {
+      try {
+        var savedSun = localStorage.getItem("fawwaz-sun");
+        if (savedSun === "morning" || savedSun === "noon" || savedSun === "dusk" || savedSun === "night") {
+          document.documentElement.setAttribute("data-sun", savedSun);
+          document.documentElement.setAttribute("data-theme", savedSun === "night" ? "dark" : "light");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = savedSun === "night" ? "#0E1218" : savedSun === "dusk" ? "#EFE5D8" : "#F4F1EA";
         }
-    }
-    </script>
+        var savedLang = localStorage.getItem("fawwaz-lang");
+        if (savedLang === "id" || savedLang === "en") {
+          document.documentElement.setAttribute("lang", savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="daylight.css">
 </head>
 <body>
-    <a href="#main-content" class="skip-link" data-i18n="skip">Lewati ke konten utama</a>
+  <a href="#floors" class="skip-link" data-i18n="skip">Lewati ke potongan arsitektur</a>
 
-    <!-- TOP NAVIGATION -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="brand" aria-label="Fawwaz Fadel Rahman Home">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="4 17 10 11 4 5"></polyline>
-                        <line x1="12" y1="19" x2="20" y2="19"></line>
-                    </svg>
-                </span>
-                <span class="brand-text mono">fawwaz<span class="brand-accent">.sh</span></span>
-            </a>
+  <!-- Global Live Sunbeam Overlay (sweeps dynamically with Sun Dial + scroll) -->
+  <div class="ambient-beam" id="ambient-beam" aria-hidden="true"></div>
 
-            <nav class="nav-links" aria-label="Navigasi utama">
-                <a href="#about" class="nav-link" data-i18n="nav.about">Tentang</a>
-                <a href="#stack" class="nav-link" data-i18n="nav.stack">Kompetensi</a>
-                <a href="#experience" class="nav-link" data-i18n="nav.experience">Pengalaman</a>
-                <a href="#projects" class="nav-link" data-i18n="nav.projects">Proyek</a>
-                <a href="#credentials" class="nav-link" data-i18n="nav.credentials">Kredensial</a>
-                <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontak</a>
-            </nav>
+  <!-- Top Structural Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>fawwaz.sh</span>
+      </a>
 
-            <div class="nav-actions">
-                <div class="lang-switch" role="group" aria-label="Pilih bahasa">
-                    <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
-                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-                </div>
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="#floors" data-i18n="nav.floors">Karya</a>
+        <a href="#topology" data-i18n="nav.topology">Topologi</a>
+        <a href="#ledger" data-i18n="nav.ledger">Pengalaman</a>
+        <a href="#credential" data-i18n="nav.credential">AWS Cert</a>
+        <a href="#contact" data-i18n="nav.contact">Kontak</a>
+      </nav>
 
-                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ubah tema tampilan" title="Toggle theme">
-                    <span class="icon-swap-grid" aria-hidden="true">
-                        <svg class="icon-swap-layer icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                        </svg>
-                        <svg class="icon-swap-layer icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                        </svg>
-                    </span>
-                </button>
-
-                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="4" y1="7" x2="20" y2="7"></line>
-                        <line x1="4" y1="12" x2="20" y2="12"></line>
-                        <line x1="4" y1="17" x2="20" y2="17"></line>
-                    </svg>
-                </button>
-            </div>
+      <div class="topbar-right">
+        <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <div class="nav-pipeline" id="nav-pipeline" role="navigation" aria-label="Progress bagian halaman">
-            <div class="nav-pipeline-inner">
-                <div class="nav-pipeline-track" aria-hidden="true">
-                    <div class="nav-pipeline-fill" id="scroll-progress"></div>
-                </div>
-                <div class="nav-pipeline-nodes">
-                    <button type="button" class="pipeline-node is-upcoming" data-target="about" data-i18n-aria="pipelineNav.aboutAria" aria-label="Lompat ke bagian Tentang">
-                        <span class="pipeline-node-dot" aria-hidden="true"></span>
-                        <span class="pipeline-node-tooltip mono" data-i18n="nav.about">Tentang</span>
-                    </button>
-                    <button type="button" class="pipeline-node is-upcoming" data-target="stack" data-i18n-aria="pipelineNav.stackAria" aria-label="Lompat ke bagian Kompetensi">
-                        <span class="pipeline-node-dot" aria-hidden="true"></span>
-                        <span class="pipeline-node-tooltip mono" data-i18n="nav.stack">Kompetensi</span>
-                    </button>
-                    <button type="button" class="pipeline-node is-upcoming" data-target="experience" data-i18n-aria="pipelineNav.experienceAria" aria-label="Lompat ke bagian Pengalaman">
-                        <span class="pipeline-node-dot" aria-hidden="true"></span>
-                        <span class="pipeline-node-tooltip mono" data-i18n="nav.experience">Pengalaman</span>
-                    </button>
-                    <button type="button" class="pipeline-node is-upcoming" data-target="projects" data-i18n-aria="pipelineNav.projectsAria" aria-label="Lompat ke bagian Proyek">
-                        <span class="pipeline-node-dot" aria-hidden="true"></span>
-                        <span class="pipeline-node-tooltip mono" data-i18n="nav.projects">Proyek</span>
-                    </button>
-                    <button type="button" class="pipeline-node is-upcoming" data-target="credentials" data-i18n-aria="pipelineNav.credentialsAria" aria-label="Lompat ke bagian Kredensial">
-                        <span class="pipeline-node-dot" aria-hidden="true"></span>
-                        <span class="pipeline-node-tooltip mono" data-i18n="nav.credentials">Kredensial</span>
-                    </button>
-                    <button type="button" class="pipeline-node is-upcoming" data-target="contact" data-i18n-aria="pipelineNav.contactAria" aria-label="Lompat ke bagian Kontak">
-                        <span class="pipeline-node-dot" aria-hidden="true"></span>
-                        <span class="pipeline-node-tooltip mono" data-i18n="nav.contact">Kontak</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- MOBILE NAVIGATION DRAWER -->
-    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu mobile" aria-hidden="true">
-        <div class="drawer-header">
-            <span class="mono brand-text">fawwaz<span class="brand-accent">.sh</span></span>
-            <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Tutup menu">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-        <nav class="drawer-nav">
-            <a href="#about" class="drawer-link" data-i18n="nav.about">Tentang</a>
-            <a href="#stack" class="drawer-link" data-i18n="nav.stack">Kompetensi</a>
-            <a href="#experience" class="drawer-link" data-i18n="nav.experience">Pengalaman</a>
-            <a href="#projects" class="drawer-link" data-i18n="nav.projects">Proyek</a>
-            <a href="#credentials" class="drawer-link" data-i18n="nav.credentials">Kredensial</a>
-            <a href="#contact" class="drawer-link" data-i18n="nav.contact">Kontak</a>
-        </nav>
-        <div class="drawer-footer">
-            <div class="status-pill">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span class="mono" data-i18n="status.available">Available for work</span>
-            </div>
-        </div>
-    </aside>
-
-    <main id="main-content" class="container">
-
-        <!-- HERO BENTO SECTION -->
-        <section id="hero" class="hero-section">
-            <div class="hero-grid">
-                <!-- Grid Area: Top Intro (Badge + Title + Role Rotator) -->
-                <div class="hero-intro stagger-item">
-                    <div class="status-pill">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span class="mono" data-i18n="hero.badge">DevOps &amp; Cloud Engineer · Web Dev Fluent</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        <span data-i18n="hero.greeting">Halo, saya</span>
-                        <span class="hero-name">Fawwaz Fadel Rahman.</span>
-                    </h1>
-
-                    <p class="hero-role-rotator mono">
-                        <span class="rotator-prefix" aria-hidden="true">&gt;_</span>
-                        <span id="role-rotator" class="rotator-value" aria-live="polite">Cloud Engineer</span>
-                    </p>
-                </div>
-
-                <!-- Grid Area: Portrait Card (Left beside title on mobile, Right column on desktop) -->
-                <figure class="surface-card portrait-card stagger-item">
-                    <div class="portrait-frame">
-                        <picture>
-                            <source
-                                type="image/webp"
-                                srcset="images/fawwaz-400.webp 400w, images/fawwaz-800.webp 800w"
-                                sizes="(max-width: 768px) 84px, 420px"
-                            >
-                            <img
-                                src="images/fawwaz.jpg"
-                                alt="Foto Fawwaz Fadel Rahman, Cloud dan DevOps Engineer"
-                                class="portrait-img"
-                                width="800"
-                                height="926"
-                                fetchpriority="high"
-                                decoding="async"
-                            >
-                        </picture>
-                        <figcaption class="portrait-caption">
-                            <span class="mono caption-tag">fawwaz@cloud</span>
-                            <span class="caption-badge">
-                                <span class="status-dot" aria-hidden="true"></span>
-                                <span data-i18n="portrait.status">Siap Kolaborasi</span>
-                            </span>
-                        </figcaption>
-                    </div>
-                </figure>
-
-                <!-- Grid Area: Body Copy, Actions & Metrics -->
-                <div class="hero-body">
-                    <p class="hero-subtitle stagger-item" data-i18n="hero.headline">
-                        Membangun infrastruktur cloud yang skalabel, aman, dan otomatis — dengan pemahaman web development yang utuh.
-                    </p>
-
-                    <p class="hero-desc stagger-item" data-i18n="hero.desc">
-                        Saya berfokus pada operasional Cloud &amp; DevOps (AWS, Docker, Kubernetes, Terraform, CI/CD) sekaligus memahami alur pengembangan aplikasi web dari sisi kode hingga deployment ke produksi.
-                    </p>
-
-                    <div class="hero-actions stagger-item">
-                        <a href="#projects" class="btn btn-primary btn-trailing-icon">
-                            <span data-i18n="hero.ctaPrimary">Lihat Proyek</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </a>
-
-                        <!-- TODO: Taruh file cv.pdf di folder root portofolio agar tombol Download CV mengunduh CV asli Anda -->
-                        <a href="cv.pdf" download class="btn btn-secondary btn-leading-icon" id="download-cv-btn">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            <span data-i18n="hero.downloadCv">Download CV</span>
-                        </a>
-
-                        <div class="hero-social-group">
-                            <a href="https://github.com/Fawwazfara" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-leading-icon btn-social-compact" aria-label="GitHub Fawwazfara">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
-                                </svg>
-                                <span class="btn-social-label">GitHub</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/fawwaz-fadel-rahman-430360310/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-leading-icon btn-social-compact" aria-label="LinkedIn Fawwaz Fadel Rahman">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                    <rect width="4" height="12" x="2" y="9"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg>
-                                <span class="btn-social-label">LinkedIn</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Quick Metrics Strip -->
-                    <div class="hero-metrics stagger-item">
-                        <div class="metric-item">
-                            <span class="metric-label mono" data-i18n="metric.focusLabel">Fokus Utama</span>
-                            <span class="metric-value" data-i18n="metric.focusVal">Cloud &amp; DevOps</span>
-                        </div>
-                        <div class="metric-divider" aria-hidden="true"></div>
-                        <div class="metric-item">
-                            <span class="metric-label mono" data-i18n="metric.bridgeLabel">Nilai Tambah</span>
-                            <span class="metric-value" data-i18n="metric.bridgeVal">Web Development</span>
-                        </div>
-                        <div class="metric-divider" aria-hidden="true"></div>
-                        <div class="metric-item">
-                            <span class="metric-label mono" data-i18n="metric.certLabel">Sertifikasi</span>
-                            <span class="metric-value">AWS CCP (2026–2029)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Grid Area: Two Mini Bento Cards -->
-                <div class="hero-mini-grid stagger-item">
-                    <a href="#credentials" class="surface-card mini-card mini-card-interactive">
-                        <div class="mini-card-top">
-                            <span class="mini-icon mini-icon-amber" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    <path d="m9 12 2 2 4-4"></path>
-                                </svg>
-                            </span>
-                            <span class="mono mini-kicker">AWS CERTIFIED</span>
-                        </div>
-                        <p class="mini-title">Cloud Practitioner</p>
-                        <p class="mini-sub mono" data-i18n="mini.certSub">Berlaku s/d 4 Aug 2029</p>
-                    </a>
-
-                    <a href="#stack" class="surface-card mini-card mini-card-interactive">
-                        <div class="mini-card-top">
-                            <span class="mini-icon mini-icon-cyan" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="16 18 22 12 16 6"></polyline>
-                                    <polyline points="8 6 2 12 8 18"></polyline>
-                                </svg>
-                            </span>
-                            <span class="mono mini-kicker" data-i18n="mini.bridgeKicker">DUAL SKILLSET</span>
-                        </div>
-                        <p class="mini-title" data-i18n="mini.bridgeTitle">Infra + Web Dev</p>
-                        <p class="mini-sub" data-i18n="mini.bridgeSub">Code to Production</p>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Interactive CLI Console -->
-            <div class="surface-card cli-panel" aria-label="Terminal profil interaktif">
-                <div class="cli-header">
-                    <div class="cli-dots" aria-hidden="true">
-                        <span class="cli-dot dot-red"></span>
-                        <span class="cli-dot dot-amber"></span>
-                        <span class="cli-dot dot-green"></span>
-                    </div>
-                    <span class="cli-title mono">bash — fawwaz@devops:~</span>
-                    <div class="cli-presets" role="group" aria-label="Perintah cepat terminal">
-                        <button type="button" class="cli-preset active" data-cmd="whoami" aria-pressed="true">whoami</button>
-                        <button type="button" class="cli-preset" data-cmd="stack" aria-pressed="false">stack</button>
-                        <button type="button" class="cli-preset" data-cmd="projects" aria-pressed="false">projects</button>
-                        <button type="button" class="cli-preset" data-cmd="cat resume" aria-pressed="false">cat resume</button>
-                        <button type="button" class="cli-preset" data-cmd="help" aria-pressed="false">help</button>
-                    </div>
-                </div>
-                <div class="cli-body mono">
-                    <div class="cli-output" id="cli-output" aria-live="polite"></div>
-                    <form class="cli-input-row" id="cli-form">
-                        <label for="cli-input" class="sr-only" data-i18n="cli.label">Masukkan perintah terminal</label>
-                        <span class="cli-prompt" aria-hidden="true">guest@fawwaz:~$</span>
-                        <input
-                            id="cli-input"
-                            type="text"
-                            class="cli-input mono"
-                            autocomplete="off"
-                            spellcheck="false"
-                            placeholder="Ketik perintah ('help', 'projects', 'open infak', Tab autocomplete, ↑/↓ riwayat)..."
-                            data-i18n-placeholder="cli.placeholder"
-                        >
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 01: TENTANG SAYA -->
-        <section id="about" class="section">
-            <div class="section-header">
-                <div class="section-eyebrow mono">
-                    <span class="eyebrow-index">01</span>
-                    <span data-i18n="about.eyebrow">ABOUT ME</span>
-                </div>
-                <h2 class="section-title" data-i18n="about.title">Tentang Saya</h2>
-            </div>
-
-            <div class="about-grid">
-                <article class="surface-card about-card">
-                    <p class="about-text" data-i18n="about.p1">
-                        Perjalanan teknis saya berawal dari magang sebagai teknisi komputer dan printer pada 2025, menangani troubleshooting perangkat keras dan jaringan secara langsung.
-                    </p>
-                    <p class="about-text" data-i18n="about.p2">
-                        Ketertarikan pada sistem yang lebih terstruktur membawa saya mendalami cloud computing lewat program intensif AWS re/Start hingga meraih sertifikasi AWS Certified Cloud Practitioner pada 2026. Saat ini saya menargetkan karir sebagai Cloud &amp; DevOps Engineer yang juga memahami pengembangan web, sehingga mampu menjembatani penulisan kode hingga otomasi operasional di produksi.
-                    </p>
-                </article>
-
-                <div class="about-stats-grid">
-                    <div class="surface-card about-stat-card">
-                        <span class="about-stat-value mono" id="about-project-count">2</span>
-                        <span class="about-stat-label" data-i18n="about.statProjectsLabel">Proyek Selesai &amp; Live</span>
-                        <span class="about-stat-note mono" data-i18n="about.statProjectsNote">Live &amp; Selesai</span>
-                    </div>
-                    <div class="surface-card about-stat-card">
-                        <span class="about-stat-value mono">1</span>
-                        <span class="about-stat-label" data-i18n="about.statCertLabel">Sertifikasi Resmi</span>
-                        <span class="about-stat-note mono">AWS Cloud Practitioner</span>
-                    </div>
-                    <div class="surface-card about-stat-card">
-                        <span class="about-stat-value mono">2025–2026</span>
-                        <span class="about-stat-label" data-i18n="about.statYearsLabel">Tahun Belajar &amp; Praktik</span>
-                        <span class="about-stat-note mono" data-i18n="about.statYearsNote">Hardware → Cloud &amp; DevOps</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 02: COMPETENCIES & INTERACTIVE CI/CD PIPELINE -->
-        <section id="stack" class="section">
-            <div class="section-header">
-                <div class="section-eyebrow mono">
-                    <span class="eyebrow-index">02</span>
-                    <span data-i18n="stack.eyebrow">SYSTEM CAPABILITIES</span>
-                </div>
-                <h2 class="section-title" data-i18n="stack.title">Kompetensi DevOps &amp; Web Development</h2>
-                <p class="section-subtitle" data-i18n="stack.subtitle">
-                    Kombinasi engineering infrastruktur cloud, otomasi pipeline, serta pemahaman fundamental pengembangan web modern — dilengkapi level pengalaman yang jujur.
-                </p>
-            </div>
-
-            <div class="bento-stack-grid">
-                <!-- Interactive Infra Topology Card (Custom Isometric SVG) -->
-                <article class="surface-card stack-card stack-card-wide iso-topo-card">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-green" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="6" cy="6" r="3"></circle>
-                                <circle cx="18" cy="6" r="3"></circle>
-                                <circle cx="12" cy="18" r="3"></circle>
-                                <path d="M8.5 7.5 10.5 15.5"></path>
-                                <path d="M15.5 7.5 13.5 15.5"></path>
-                                <path d="M9 6h6"></path>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-proven mono" data-i18n="topo.badge">PIPELINE · INTERACTIVE</span>
-                            <span class="mono stack-code">infra_topology</span>
-                        </div>
-                    </div>
-                    <div class="iso-topo-head">
-                        <div class="iso-topo-copy">
-                            <h3 class="stack-title" data-i18n="topo.title">Topologi Alur Infrastruktur</h3>
-                            <p class="stack-desc" data-i18n="topo.desc">
-                                Alur pengiriman perangkat lunak dari kode hingga observability. Arahkan kursor atau fokus untuk menelusuri jalur, lalu klik node untuk memfilter proyek terkait.
-                            </p>
-                        </div>
-                        <div class="iso-readout mono" aria-live="polite">
-                            <span class="status-dot" aria-hidden="true"></span>
-                            <span id="iso-topo-caption" data-i18n="topo.idle">pipeline standby · 6 nodes</span>
-                        </div>
-                    </div>
-                    <div class="iso-stage iso-topo-stage" id="iso-topology" role="group" data-i18n-aria="topo.groupAria" aria-label="Diagram topologi infrastruktur interaktif"></div>
-                    <p class="iso-hint mono" data-i18n="topo.hint">Klik atau tekan Enter pada node untuk memfilter proyek di bawah</p>
-                </article>
-
-                <!-- Card 1: Cloud & Infrastructure -->
-                <article class="surface-card stack-card">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-green" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-learning mono" data-i18n="level.learning">Sedang dipelajari</span>
-                            <span class="mono stack-code">srv_cloud_infra</span>
-                        </div>
-                    </div>
-                    <h3 class="stack-title" data-i18n="stack.c1Title">Cloud &amp; Infrastruktur</h3>
-                    <p class="stack-desc" data-i18n="stack.c1Desc">
-                        Arsitektur layanan inti AWS, administrasi sistem Linux, konfigurasi jaringan, dan keamanan infrastruktur dasar.
-                    </p>
-                    <ul class="tag-list">
-                        <li class="tech-tag">AWS</li>
-                        <li class="tech-tag">Linux</li>
-                        <li class="tech-tag">Networking</li>
-                        <li class="tech-tag">UFW &amp; Fail2ban</li>
-                    </ul>
-                </article>
-
-                <!-- Card 2: Containers & Orchestration -->
-                <article class="surface-card stack-card">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-cyan" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
-                                <path d="m3.3 7 8.7 5 8.7-5"></path>
-                                <path d="M12 22V12"></path>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-proven mono" data-i18n="level.proven">Dipakai di proyek</span>
-                            <span class="mono stack-code">srv_containers</span>
-                        </div>
-                    </div>
-                    <h3 class="stack-title" data-i18n="stack.c2Title">Container &amp; Orkestrasi</h3>
-                    <p class="stack-desc" data-i18n="stack.c2Desc">
-                        Mengemas aplikasi agar konsisten di tiap environment dan mengelola deployment berbasis container.
-                    </p>
-                    <ul class="tag-list">
-                        <li class="tech-tag">Docker</li>
-                        <li class="tech-tag">Docker Compose</li>
-                        <li class="tech-tag">Internal Networks</li>
-                        <li class="tech-tag tech-tag-learning">Kubernetes <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                    </ul>
-                </article>
-
-                <!-- Card 3: CI/CD & IaC Automation -->
-                <article class="surface-card stack-card">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-amber" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-learning mono" data-i18n="level.learning">Sedang dipelajari</span>
-                            <span class="mono stack-code">srv_cicd_iac</span>
-                        </div>
-                    </div>
-                    <h3 class="stack-title" data-i18n="stack.c3Title">CI/CD &amp; Infrastructure as Code</h3>
-                    <p class="stack-desc" data-i18n="stack.c3Desc">
-                        Otomatisasi build, testing, provisioning server, dan deployment pipeline agar rilis lebih cepat dan repeatable.
-                    </p>
-                    <ul class="tag-list">
-                        <li class="tech-tag">Jenkins</li>
-                        <li class="tech-tag tech-tag-learning">GitHub Actions <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Terraform <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                        <li class="tech-tag tech-tag-learning">Ansible <span class="tag-learning-chip" data-i18n="stack.learningBadge">learning</span></li>
-                    </ul>
-                </article>
-
-                <!-- Card 4: Monitoring & Observability -->
-                <article class="surface-card stack-card">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-amber" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 3v18h18"></path>
-                                <path d="m19 9-5 5-4-4-3 3"></path>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-proven mono" data-i18n="level.proven">Dipakai di proyek</span>
-                            <span class="mono stack-code">srv_observability</span>
-                        </div>
-                    </div>
-                    <h3 class="stack-title" data-i18n="stack.c6Title">Monitoring &amp; Observability</h3>
-                    <p class="stack-desc" data-i18n="stack.c6Desc">
-                        Pengumpulan metrik sistem dan aplikasi secara real-time serta visualisasi dashboard untuk memantau performa dan kesehatan layanan.
-                    </p>
-                    <ul class="tag-list">
-                        <li class="tech-tag">Prometheus</li>
-                        <li class="tech-tag">Grafana</li>
-                        <li class="tech-tag">cAdvisor</li>
-                        <li class="tech-tag">Node Exporter</li>
-                    </ul>
-                </article>
-
-                <!-- Card 5: Reverse Proxy & Caching -->
-                <article class="surface-card stack-card">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-cyan" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="4" width="20" height="6" rx="2"></rect>
-                                <rect x="2" y="14" width="20" height="6" rx="2"></rect>
-                                <line x1="6" y1="7" x2="6.01" y2="7"></line>
-                                <line x1="6" y1="17" x2="6.01" y2="17"></line>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-proven mono" data-i18n="level.proven">Dipakai di proyek</span>
-                            <span class="mono stack-code">srv_proxy_cache</span>
-                        </div>
-                    </div>
-                    <h3 class="stack-title" data-i18n="stack.c7Title">Reverse Proxy &amp; Caching</h3>
-                    <p class="stack-desc" data-i18n="stack.c7Desc">
-                        Pengaturan routing lalu lintas layanan di depan aplikasi serta pemanfaatan in-memory caching untuk mempercepat respons sistem.
-                    </p>
-                    <ul class="tag-list">
-                        <li class="tech-tag">Nginx Reverse Proxy</li>
-                        <li class="tech-tag">Certbot TLS</li>
-                        <li class="tech-tag">Redis LRU</li>
-                        <li class="tech-tag">HTTP/2 &amp; Routing</li>
-                    </ul>
-                </article>
-
-                <!-- Card 6: Scripting & Databases -->
-                <article class="surface-card stack-card">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-green" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="4 17 10 11 4 5"></polyline>
-                                <line x1="12" y1="19" x2="20" y2="19"></line>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-basic mono" data-i18n="level.basic">Dasar</span>
-                            <span class="mono stack-code">srv_scripting</span>
-                        </div>
-                    </div>
-                    <h3 class="stack-title" data-i18n="stack.c4Title">Scripting &amp; Data</h3>
-                    <p class="stack-desc" data-i18n="stack.c4Desc">
-                        Menulis skrip otomasi tugas sistem harian, integrasi CLI, version control, dan dasar relational database.
-                    </p>
-                    <ul class="tag-list">
-                        <li class="tech-tag">Bash</li>
-                        <li class="tech-tag">Python</li>
-                        <li class="tech-tag">Git</li>
-                        <li class="tech-tag">Relational DB</li>
-                    </ul>
-                </article>
-
-                <!-- Card 7: Wide Card — Web Development Bridge (Fixed 2-column layout) -->
-                <article class="surface-card stack-card stack-card-wide">
-                    <div class="stack-card-head">
-                        <span class="stack-icon-box accent-cyan" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="18" height="14" x="3" y="4" rx="2"></rect>
-                                <line x1="8" y1="21" x2="16" y2="21"></line>
-                                <line x1="12" y1="18" x2="12" y2="21"></line>
-                            </svg>
-                        </span>
-                        <div class="stack-head-meta">
-                            <span class="level-badge level-proven mono" data-i18n="level.proven">Dipakai di proyek</span>
-                            <span class="mono stack-code">srv_web_dev</span>
-                        </div>
-                    </div>
-                    <div class="stack-wide-inner">
-                        <div class="stack-wide-text">
-                            <h3 class="stack-title" data-i18n="stack.c5Title">Web Development &amp; Application Delivery</h3>
-                            <p class="stack-desc" data-i18n="stack.c5Desc">
-                                Tidak hanya mengelola server dan pipeline — saya juga membangun antarmuka web modern dan memahami bagaimana aplikasi front-end maupun back-end berinteraksi dengan infrastruktur produksi.
-                            </p>
-                        </div>
-                        <ul class="tag-list tag-list-wide">
-                            <li class="tech-tag">HTML5 &amp; Semantic UI</li>
-                            <li class="tech-tag">CSS3 / Responsive Layout</li>
-                            <li class="tech-tag">JavaScript</li>
-                            <li class="tech-tag">Web App Deployment</li>
-                            <li class="tech-tag">Troubleshooting</li>
-                        </ul>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- SECTION 03: EXPERIENCE TIMELINE -->
-        <section id="experience" class="section">
-            <div class="section-header">
-                <div class="section-eyebrow mono">
-                    <span class="eyebrow-index">03</span>
-                    <span data-i18n="exp.eyebrow">GIT LOG --GRAPH</span>
-                </div>
-                <h2 class="section-title" data-i18n="exp.title">Pengalaman &amp; Pelatihan</h2>
-                <p class="section-subtitle" data-i18n="exp.subtitle">
-                    Perjalanan teknis dari fondasi perangkat keras hingga cloud engineering dan otomasi DevOps.
-                </p>
-            </div>
-
-            <div class="timeline-list" id="experience-timeline">
-                <div class="timeline-track-bg" id="timeline-track-bg" aria-hidden="true">
-                    <div class="timeline-track-fill" id="timeline-track-fill"></div>
-                </div>
-
-                <!-- Entry 1 -->
-                <article class="timeline-item">
-                    <div class="timeline-rail" aria-hidden="true">
-                        <span class="timeline-node"></span>
-                    </div>
-                    <div class="surface-card timeline-card">
-                        <div class="timeline-meta mono">
-                            <span class="commit-badge">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                    <line x1="3" y1="12" x2="9" y2="12"></line>
-                                    <line x1="15" y1="12" x2="21" y2="12"></line>
-                                </svg>
-                                8f3a9b2
-                            </span>
-                            <span class="branch-badge">HEAD -&gt; main</span>
-                            <time class="timeline-date" data-i18n="exp.e1Date">Juni 2026 – Sekarang</time>
-                        </div>
-                        <h3 class="timeline-title">AWS re/Start Program</h3>
-                        <p class="timeline-role mono" data-i18n="exp.e1Role">Cloud Computing Intensive Training</p>
-                        <p class="timeline-desc" data-i18n="exp.e1Desc">
-                            Pelatihan intensif cloud computing mencakup administrasi Linux, pemrograman Python, networking, cloud security, relational databases, serta layanan inti AWS untuk kesiapan operasional cloud.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">AWS Core Services</li>
-                            <li class="tech-tag">Linux</li>
-                            <li class="tech-tag">Python</li>
-                            <li class="tech-tag">Networking &amp; Security</li>
-                            <li class="tech-tag">Relational DB</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <!-- Entry 2 -->
-                <article class="timeline-item">
-                    <div class="timeline-rail" aria-hidden="true">
-                        <span class="timeline-node"></span>
-                    </div>
-                    <div class="surface-card timeline-card">
-                        <div class="timeline-meta mono">
-                            <span class="commit-badge">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                    <line x1="3" y1="12" x2="9" y2="12"></line>
-                                    <line x1="15" y1="12" x2="21" y2="12"></line>
-                                </svg>
-                                4c7d1e8
-                            </span>
-                            <span class="branch-badge branch-muted">internship</span>
-                            <time class="timeline-date" data-i18n="exp.e2Date">Tahun 2025</time>
-                        </div>
-                        <h3 class="timeline-title" data-i18n="exp.e2Title">Teknisi Komputer dan Printer (Internship)</h3>
-                        <p class="timeline-role mono" data-i18n="exp.e2Role">Hardware &amp; Network Support</p>
-                        <p class="timeline-desc" data-i18n="exp.e2Desc">
-                            Melakukan pemeliharaan, perbaikan perangkat keras komputer dan printer, serta troubleshooting jaringan dasar secara langsung di lingkungan operasional.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">Hardware Troubleshooting</li>
-                            <li class="tech-tag">Maintenance</li>
-                            <li class="tech-tag">Basic Networking</li>
-                        </ul>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- SECTION 04: PROJECTS (FILTERABLE GRID + ARCHITECTURE MODAL) -->
-        <section id="projects" class="section">
-            <div class="projects-header-grid projects-header-prominent">
-                <div class="section-header">
-                    <div class="section-eyebrow mono">
-                        <span class="eyebrow-index">04</span>
-                        <span data-i18n="proj.eyebrow">DEPLOYMENTS &amp; LABS</span>
-                    </div>
-                    <h2 class="section-title" data-i18n="proj.title">Proyek &amp; Arsitektur</h2>
-                    <p class="section-subtitle" data-i18n="proj.subtitle">
-                        Pilih kategori atau klik kartu proyek untuk melihat diagram arsitektur, masalah yang diselesaikan, dan solusi teknis.
-                    </p>
-                </div>
-                <div class="surface-card iso-archive-card iso-archive-prominent">
-                    <div class="iso-archive-top">
-                        <span class="mono iso-archive-label" data-i18n="archive.label">ARSIP PROYEK INTERAKTIF</span>
-                        <span class="mono iso-archive-count" id="iso-archive-count"></span>
-                    </div>
-                    <div class="iso-stage iso-archive-stage" id="iso-archive" role="group" data-i18n-aria="archive.groupAria" aria-label="Arsip folder proyek interaktif"></div>
-                    <div class="iso-archive-preview" id="iso-archive-preview" aria-live="polite"></div>
-                </div>
-            </div>
-
-            <!-- Slim Bukti Belajar Proof Strip -->
-            <div class="surface-card lab-proof-strip" id="lab-proof-strip">
-                <div class="lab-proof-stats mono">
-                    <div class="lab-stat-item">
-                        <strong class="lab-stat-val" data-count="12">12</strong>
-                        <span data-i18n="proofStrip.containers">Containers</span>
-                    </div>
-                    <span class="lab-stat-sep" aria-hidden="true">/</span>
-                    <div class="lab-stat-item">
-                        <strong class="lab-stat-val" data-count="22">22</strong>
-                        <span data-i18n="proofStrip.screenshots">Bukti Terminal &amp; Grafana</span>
-                    </div>
-                    <span class="lab-stat-sep" aria-hidden="true">/</span>
-                    <div class="lab-stat-item">
-                        <strong class="lab-stat-val" data-count="3">3</strong>
-                        <span data-i18n="proofStrip.articles">Artikel LinkedIn</span>
-                    </div>
-                </div>
-                <div class="lab-proof-thumbs" id="lab-proof-thumbs" role="group" data-i18n-aria="proofStrip.thumbsAria" aria-label="Galeri cuplikan bukti lab VPS"></div>
-            </div>
-
-            <div class="project-filters" id="project-filters" role="toolbar" aria-label="Filter proyek berdasarkan kategori">
-                <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true" data-i18n="filter.all">Semua</button>
-                <button type="button" class="filter-chip" data-filter="Cloud" aria-pressed="false">Cloud</button>
-                <button type="button" class="filter-chip" data-filter="DevOps" aria-pressed="false">DevOps</button>
-                <button type="button" class="filter-chip" data-filter="CI/CD" aria-pressed="false">CI/CD</button>
-                <button type="button" class="filter-chip" data-filter="IaC" aria-pressed="false">IaC</button>
-                <button type="button" class="filter-chip" data-filter="Monitoring" aria-pressed="false">Monitoring</button>
-                <button type="button" class="filter-chip" data-filter="Web" aria-pressed="false">Web</button>
-            </div>
-
-            <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
-        </section>
-
-        <!-- SECTION 05: CREDENTIALS (SEPARATE FROM PROJECTS) -->
-        <section id="credentials" class="section">
-            <div class="section-header">
-                <div class="section-eyebrow mono">
-                    <span class="eyebrow-index">05</span>
-                    <span data-i18n="cred.eyebrow">VERIFIED CREDENTIALS</span>
-                </div>
-                <h2 class="section-title" data-i18n="cred.title">Sertifikasi Resmi</h2>
-                <p class="section-subtitle" data-i18n="cred.subtitle">
-                    Kredensial cloud yang dapat diverifikasi langsung melalui portal resmi penerbit.
-                </p>
-            </div>
-
-            <article id="certificate" class="surface-card cert-card cert-card-standalone">
-                <div class="cert-card-main">
-                    <div class="card-top-meta">
-                        <span class="badge-pill badge-amber mono">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                <path d="m9 12 2 2 4-4"></path>
-                            </svg>
-                            VERIFIED CREDENTIAL
-                        </span>
-                        <span class="mono muted-code">AWS-CLF</span>
-                    </div>
-
-                    <h3 class="showcase-title">AWS Certified Cloud Practitioner</h3>
-                    <p class="showcase-desc" data-i18n="cert.desc">
-                        Sertifikasi resmi dari Amazon Web Services yang memvalidasi pemahaman fundamental arsitektur cloud, keamanan, layanan inti AWS, dan model operasional cloud.
-                    </p>
-
-                    <div class="cert-actions">
-                        <a href="AWS%20Certified%20Cloud%20Practitioner%20certificate%20(1).pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-trailing-icon">
-                            <span data-i18n="cert.viewPdf">Lihat Sertifikat (PDF)</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                        </a>
-                        <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                            <span data-i18n="cert.verify">Verifikasi AWS</span>
-                        </a>
-                    </div>
-                </div>
-
-                <dl class="cert-details mono">
-                    <div class="cert-row">
-                        <dt data-i18n="cert.holder">Pemegang</dt>
-                        <dd class="cert-holder-value">
-                            <span>Fawwaz Fr</span>
-                            <small class="cert-holder-note" data-i18n="cert.holderNote">(nama sesuai sertifikat PDF)</small>
-                        </dd>
-                    </div>
-                    <div class="cert-row">
-                        <dt data-i18n="cert.issued">Terbit</dt>
-                        <dd>4 Aug 2026</dd>
-                    </div>
-                    <div class="cert-row">
-                        <dt data-i18n="cert.expires">Berlaku s/d</dt>
-                        <dd>4 Aug 2029</dd>
-                    </div>
-                    <div class="cert-row cert-row-id">
-                        <dt data-i18n="cert.valId">Validation ID</dt>
-                        <dd class="val-id-wrap">
-                            <code id="aws-validation-id">7ebc4ecc7d044e519d00e1e18565bc2b</code>
-                            <button type="button" class="copy-btn" id="copy-cert-id" aria-label="Salin Validation ID AWS" title="Copy Validation ID">
-                                <span class="icon-swap-grid" aria-hidden="true">
-                                    <svg class="icon-swap-layer copy-icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                                    </svg>
-                                    <svg class="icon-swap-layer copy-icon-success" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                </span>
-                                <span class="copy-label mono" data-i18n="cert.copy">Salin</span>
-                            </button>
-                        </dd>
-                    </div>
-                </dl>
-            </article>
-        </section>
-
-        <!-- SECTION 06: CONTACT / CONNECT -->
-        <section id="contact" class="section">
-            <div class="surface-card contact-banner">
-                <div class="contact-copy">
-                    <span class="mono eyebrow-inline" data-i18n="contact.eyebrow">06 / MARI TERHUBUNG</span>
-                    <h2 class="contact-title" data-i18n="contact.title">Terbuka untuk peluang DevOps, Cloud, &amp; Web Engineering.</h2>
-                    <p class="contact-desc" data-i18n="contact.desc">
-                        Ingin berdiskusi tentang otomasi infrastruktur, deployment container, atau proyek pengembangan web? Silakan hubungi saya melalui kanal berikut.
-                    </p>
-                </div>
-
-                <div class="contact-links">
-                    <a href="https://github.com/Fawwazfara" target="_blank" rel="noopener noreferrer" class="social-card">
-                        <span class="social-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                                <path d="M9 18c-4.51 2-5-2-7-2"></path>
-                            </svg>
-                        </span>
-                        <span class="social-meta">
-                            <strong>GitHub</strong>
-                            <span class="mono">@Fawwazfara</span>
-                        </span>
-                        <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/fawwaz-fadel-rahman-430360310/" target="_blank" rel="noopener noreferrer" class="social-card">
-                        <span class="social-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                <rect width="4" height="12" x="2" y="9"></rect>
-                                <circle cx="4" cy="4" r="2"></circle>
-                            </svg>
-                        </span>
-                        <span class="social-meta">
-                            <strong>LinkedIn</strong>
-                            <span class="mono">Fawwaz Fadel Rahman</span>
-                        </span>
-                        <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-
-                    <a href="https://www.instagram.com/wwaz.py" target="_blank" rel="noopener noreferrer" class="social-card">
-                        <span class="social-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                            </svg>
-                        </span>
-                        <span class="social-meta">
-                            <strong>Instagram</strong>
-                            <span class="mono">@wwaz.py</span>
-                        </span>
-                        <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ACCESSIBLE PROJECT DETAIL MODAL -->
-    <div class="modal-backdrop" id="project-modal-backdrop" hidden></div>
-    <div
-        class="project-modal"
-        id="project-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-project-title"
-        aria-hidden="true"
-        hidden
-    >
-        <div class="modal-dialog surface-card">
-            <div class="modal-header">
-                <div class="modal-header-meta">
-                    <span id="modal-status-badge" class="badge-pill mono"></span>
-                    <span id="modal-todo-badge" class="badge-pill badge-todo mono" hidden>TODO</span>
-                </div>
-                <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Tutup detail proyek">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="modal-body" id="modal-body">
-                <h2 class="modal-title" id="modal-project-title"></h2>
-                <p class="modal-summary" id="modal-project-summary"></p>
-
-                <div class="modal-metrics-strip" id="modal-metrics-strip" hidden></div>
-
-                <div class="modal-two-col">
-                    <div class="modal-box">
-                        <h3 class="modal-box-label mono" data-i18n="modal.problem">Masalah yang Diselesaikan</h3>
-                        <p class="modal-box-text" id="modal-problem"></p>
-                    </div>
-                    <div class="modal-box">
-                        <h3 class="modal-box-label mono" data-i18n="modal.solution">Solusi</h3>
-                        <p class="modal-box-text" id="modal-solution"></p>
-                    </div>
-                </div>
-
-                <div class="modal-arch-section">
-                    <div class="modal-arch-head">
-                        <h3 class="modal-box-label mono" data-i18n="modal.architecture">Diagram Arsitektur</h3>
-                        <span class="arch-hint mono" data-i18n="modal.archHint">Hover / fokus komponen untuk detail</span>
-                    </div>
-                    <div class="arch-diagram-wrap">
-                        <div class="arch-svg-scroll" id="modal-arch-svg"></div>
-                        <div class="arch-tooltip mono" id="modal-arch-tooltip" aria-live="polite"></div>
-                    </div>
-                </div>
-
-                <div class="modal-two-col">
-                    <div class="modal-box">
-                        <h3 class="modal-box-label mono" data-i18n="modal.stack">Tech Stack</h3>
-                        <ul class="tag-list" id="modal-tech-stack"></ul>
-                    </div>
-                    <div class="modal-box">
-                        <h3 class="modal-box-label mono" data-i18n="modal.impact">Hasil / Dampak</h3>
-                        <p class="modal-box-text" id="modal-impact"></p>
-                    </div>
-                </div>
-
-                <div class="modal-highlights-section" id="modal-highlights-section" hidden>
-                    <h3 class="modal-box-label mono" data-i18n="modal.highlights">Sorotan Arsitektur</h3>
-                    <div class="modal-highlights-list" id="modal-highlights-list"></div>
-                </div>
-
-                <div class="modal-evidence-section" id="modal-evidence-section" hidden>
-                    <h3 class="modal-box-label mono" data-i18n="modal.evidence">Bukti Live &amp; Screenshot</h3>
-                    <div class="evidence-grid" id="modal-evidence-grid"></div>
-                </div>
-
-                <div class="modal-articles-section" id="modal-articles-section" hidden>
-                    <h3 class="modal-box-label mono" data-i18n="modal.articles">Seri Artikel Dokumentasi (LinkedIn)</h3>
-                    <div class="modal-articles-list" id="modal-articles-list"></div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <a href="#" id="modal-repo-btn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-leading-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                        <path d="M9 18c-4.51 2-5-2-7-2"></path>
-                    </svg>
-                    <span id="modal-repo-label" data-i18n="modal.repo">Repository</span>
-                </a>
-                <a href="#" id="modal-demo-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-trailing-icon">
-                    <span id="modal-demo-label" data-i18n="modal.demo">Live Demo</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                </a>
-            </div>
-        </div>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+    <div class="scroll-rule" id="scroll-rule" aria-hidden="true"></div>
+  </header>
 
-    <!-- INDEX PROOF LIGHTBOX (for Featured Card & Proof Strip thumbnails) -->
-    <div class="evidence-lightbox" id="index-lightbox" role="dialog" aria-modal="true" aria-labelledby="idx-lb-caption" hidden>
-        <div class="lightbox-backdrop" id="idx-lb-backdrop"></div>
-        <div class="lightbox-frame surface-card">
-            <div class="lightbox-top">
-                <span class="badge-pill badge-green mono" id="idx-lb-badge"></span>
-                <button type="button" class="icon-btn" id="idx-lb-close" data-i18n-aria="lb.close" aria-label="Tutup pratinjau">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <nav class="drawer-sheet" aria-label="Navigasi mobile">
+      <div class="drawer-top">
+        <span class="brand">fawwaz.sh</span>
+        <button type="button" class="drawer-close" data-close-drawer aria-label="Tutup menu">✕</button>
+      </div>
+      <div class="drawer-links">
+        <a href="#floors" data-close-drawer data-i18n="nav.floors">Karya</a>
+        <a href="#topology" data-close-drawer data-i18n="nav.topology">Topologi</a>
+        <a href="#ledger" data-close-drawer data-i18n="nav.ledger">Pengalaman</a>
+        <a href="#credential" data-close-drawer data-i18n="nav.credential">AWS Cert</a>
+        <a href="#contact" data-close-drawer data-i18n="nav.contact">Kontak</a>
+      </div>
+      <div class="drawer-sun">
+        <span class="drawer-sun-label" data-i18n="sun.label">Sudut Cahaya</span>
+        <div class="sun-pills" id="drawer-sun-pills"></div>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- =====================================================================
+         SECTION 00: FULL-BLEED ARCHITECTURAL DAYLIGHT CROSS-SECTION HERO
+         Monumental typography + Live Sun Dial + Interactive 3-Floor Section
+         ===================================================================== -->
+    <section class="hero-section">
+      <div class="hero-beam" id="hero-beam" aria-hidden="true"></div>
+
+      <div class="hero-shell">
+        <!-- Left Structural Column: Identity & Sun Dial -->
+        <div class="hero-identity">
+          <h1 class="hero-display">
+            <span>Fawwaz</span>
+            <span class="hero-display-line2">Fadel Rahman</span>
+          </h1>
+
+          <p class="hero-role" data-i18n="hero.role">Cloud &amp; DevOps Engineer · Web Development</p>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Membangun server Linux, jaringan Docker terisolasi, dan pipeline otomatisasi produksi — dirancang dengan ketelitian struktural dari kode hingga observabilitas.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#floors" class="cta-solid" data-i18n="hero.cta">Jelajahi Karya →</a>
+            <a href="#credential" class="cta-ghost">AWS CCP · 2026–2029</a>
+          </div>
+
+          <div class="hero-portrait-strip">
+            <figure class="portrait-chip" data-tilt data-tilt-max="7">
+              <picture>
+                <source srcset="images/fawwaz-400.webp 400w, images/fawwaz-800.webp 800w" sizes="(max-width: 600px) 144px, 184px" type="image/webp">
+                <img src="images/fawwaz.jpg" alt="Potret Fawwaz Fadel Rahman" width="800" height="1000" fetchpriority="high" decoding="async">
+              </picture>
+              <span class="tilt-sheen" aria-hidden="true"></span>
+            </figure>
+            <div class="portrait-meta">
+              <div class="portrait-meta-title" data-i18n="hero.metaTitle">Terbuka untuk peluang</div>
+              <div class="portrait-meta-sub" data-i18n="hero.metaSub">Cloud, DevOps &amp; Web Engineering</div>
+              <div class="hero-socials">
+                <a href="https://github.com/Fawwazfara" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/fawwaz-fadel-rahman-430360310/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://www.instagram.com/wwaz.py" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+              </div>
             </div>
-            <div class="lightbox-media">
-                <picture>
-                    <source id="idx-lb-webp" type="image/webp" srcset="">
-                    <img id="idx-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1280" height="720" decoding="async">
-                </picture>
-            </div>
-            <div class="lightbox-bottom">
-                <p class="lightbox-caption" id="idx-lb-caption"></p>
-                <div class="lightbox-nav">
-                    <button type="button" class="btn btn-sm btn-secondary" id="idx-lb-prev" data-i18n-aria="lb.prev" aria-label="Gambar sebelumnya">&larr;</button>
-                    <span class="mono lightbox-counter" id="idx-lb-counter"></span>
-                    <button type="button" class="btn btn-sm btn-secondary" id="idx-lb-next" data-i18n-aria="lb.next" aria-label="Gambar berikutnya">&rarr;</button>
-                </div>
-            </div>
+          </div>
         </div>
+
+        <!-- Right Architectural Cutaway Elevation (Interactive 3-Floor Section) -->
+        <div class="elevation-stage" aria-label="Potongan arsitektur 3 lantai proyek utama">
+          <div class="elevation-head">
+            <span class="mono-label" data-i18n="hero.elevLabel">POTONGAN SISTEM / LVL 01–03</span>
+            <div class="sun-dial" role="group" aria-label="Kontrol waktu & sudut cahaya">
+              <button type="button" class="sun-btn" data-sun-mode="morning" aria-pressed="true">07:00</button>
+              <button type="button" class="sun-btn" data-sun-mode="noon" aria-pressed="false">12:00</button>
+              <button type="button" class="sun-btn" data-sun-mode="dusk" aria-pressed="false">17:30</button>
+              <button type="button" class="sun-btn" data-sun-mode="night" aria-pressed="false">22:00</button>
+            </div>
+          </div>
+
+          <!-- Architectural Section Frame (thick charcoal poche walls) -->
+          <div class="section-building" id="section-building">
+            <div class="building-beam" id="building-beam" aria-hidden="true"></div>
+            <div class="building-roof" aria-hidden="true"></div>
+
+            <div class="building-floors" id="building-floors">
+              <!-- Populated dynamically by daylight.js (interactive hover/click selects floor!) -->
+            </div>
+
+            <div class="building-foundation" aria-hidden="true">
+              <span>AWS CERTIFIED CLOUD PRACTITIONER · 2026–2029</span>
+              <span>LINUX · DOCKER · TLS</span>
+            </div>
+          </div>
+
+          <div class="elevation-foot">
+            <span class="mono-note" id="sun-caption"></span>
+            <span class="mono-note" data-i18n="hero.elevHint">Klik lantai untuk lompat ke studi kasus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crisp Architectural Spec Strip (Verified Facts) -->
+      <div class="spec-strip" aria-label="Ringkasan metrik terverifikasi">
+        <div class="spec-strip-inner">
+          <div class="spec-cell">
+            <span class="spec-val">26 Nodes</span>
+            <span class="spec-lbl">n8n · 07:00 WIB</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">12 Containers</span>
+            <span class="spec-lbl">806 MiB / 1.9 GiB RAM</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">5 Networks</span>
+            <span class="spec-lbl">internal: true isolated</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">AWS CCP</span>
+            <span class="spec-lbl">Valid 2026 – 2029</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-Looping Horizontal Skills Banner -->
+      <div class="skills-marquee" aria-label="Skill dan teknologi yang digunakan">
+        <div class="marquee-row" data-direction="left">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>React</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 4-2 4 2v6l4-2 4 2v5l-8 4-8-4V7Z"/><path d="M8 5v10l4 2"/></svg>Laravel</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h1.6m1.4-4.2L8.8 10.2m1.4 6L8.8 13.8m5.4-6 2.6 2.4m-2.6 6 2.6-2.4"/></svg>n8n</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="M9 9.5v5l6-5v5"/></svg>Node.js</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h6m-4 4h7m-5 4h5"/><rect x="14" y="8" width="6" height="8" rx="3"/></svg>Go</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 15c0 1.4 1.6 1.4 1.6 0V9m3.4 5.5c.5.7 1.3 1 2.1.8.8-.2 1.2-.8 1.2-1.4 0-1.6-3.2-1.2-3.2-2.9 0-.8.7-1.5 1.7-1.5.7 0 1.2.3 1.6.7" stroke-linecap="round"/></svg>JavaScript</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m4 3 1.5 16.5L12 21.5l6.5-2L20 3H4Z"/><path d="M8 8h8l-.4 4H9.4l.2 2.5L12 15.2l2.4-.7.2-1.5"/></svg>HTML5</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m4 3 1.5 16.5L12 21.5l6.5-2L20 3H4Z"/><path d="M8.5 8h7l-1 4h-5l4 0-.4 3L12 15.8 9.6 15"/></svg>CSS3</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c-3.5 0-3.5 1.6-3.5 3.2V9h7v1.5H8.5C6.5 10.5 5 11.7 5 14s1.5 3.5 3.5 3.5H10V15c0-1.5 1.2-2.5 2.7-2.5h2.8c1.9 0 3.5-1.2 3.5-3.5S17.5 4 12 4Z"/><circle cx="10.2" cy="6.6" r=".8" fill="currentColor" stroke="none"/></svg>Python</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m5 0h5"/></svg>Bash</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 8.2c0 4.5-12 2.5-12 7.6"/></svg>Git</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 9 16H3L12 4Z"/></svg>Vercel</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>React</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 7 4-2 4 2v6l4-2 4 2v5l-8 4-8-4V7Z"/><path d="M8 5v10l4 2"/></svg>Laravel</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h1.6m1.4-4.2L8.8 10.2m1.4 6L8.8 13.8m5.4-6 2.6 2.4m-2.6 6 2.6-2.4"/></svg>n8n</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="M9 9.5v5l6-5v5"/></svg>Node.js</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h6m-4 4h7m-5 4h5"/><rect x="14" y="8" width="6" height="8" rx="3"/></svg>Go</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 15c0 1.4 1.6 1.4 1.6 0V9m3.4 5.5c.5.7 1.3 1 2.1.8.8-.2 1.2-.8 1.2-1.4 0-1.6-3.2-1.2-3.2-2.9 0-.8.7-1.5 1.7-1.5.7 0 1.2.3 1.6.7" stroke-linecap="round"/></svg>JavaScript</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 3 1.5 16.5L12 21.5l6.5-2L20 3H4Z"/><path d="M8 8h8l-.4 4H9.4l.2 2.5L12 15.2l2.4-.7.2-1.5"/></svg>HTML5</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 3 1.5 16.5L12 21.5l6.5-2L20 3H4Z"/><path d="M8.5 8h7l-1 4h-5l4 0-.4 3L12 15.8 9.6 15"/></svg>CSS3</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3.5 0-3.5 1.6-3.5 3.2V9h7v1.5H8.5C6.5 10.5 5 11.7 5 14s1.5 3.5 3.5 3.5H10V15c0-1.5 1.2-2.5 2.7-2.5h2.8c1.9 0 3.5-1.2 3.5-3.5S17.5 4 12 4Z"/><circle cx="10.2" cy="6.6" r=".8" fill="currentColor" stroke="none"/></svg>Python</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m5 0h5"/></svg>Bash</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 8.2c0 4.5-12 2.5-12 7.6"/></svg>Git</span>
+              <span class="skill-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 4 9 16H3L12 4Z"/></svg>Vercel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="marquee-row" data-direction="right">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 17.8 9a4 4 0 0 1 .7 7.94"/><path d="M9 17h6"/></svg>AWS</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 9 3 3-3 3m4 0h4"/></svg>Linux</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18c0 4-3.5 6-9 6s-9-2-9-6Z"/><path d="M6 10h3v3H6zm4 0h3v3h-3zm4 0h3v3h-3zm-4-4h3v3h-3z"/></svg>Docker</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="8" y="13" width="8" height="7" rx="1"/></svg>Docker Compose</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="M9 15V9l6 6V9"/></svg>Nginx</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Caddy 2</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>PostgreSQL</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg>MySQL</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 3.5 5 6.8 5 10.2 0 3.2-2.2 5.6-5 6.8-2.8-1.2-5-3.6-5-6.8C7 9.8 8.5 6.5 12 3Z"/><path d="M12 10v11"/></svg>MongoDB</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5L12 12 3 7.5 12 3Zm-9 9 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>Redis</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l4-5 4 3 4-6 4 4"/><path d="M4 20h16"/></svg>Prometheus</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4"/><path d="M12 4v2m8 6h-2M4 12h2"/></svg>Grafana</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-8.6 8.6-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"/></svg>Jenkins</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 17.8 9a4 4 0 0 1 .7 7.94"/><path d="M9 17h6"/></svg>AWS</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 9 3 3-3 3m4 0h4"/></svg>Linux</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 13h18c0 4-3.5 6-9 6s-9-2-9-6Z"/><path d="M6 10h3v3H6zm4 0h3v3h-3zm4 0h3v3h-3zm-4-4h3v3h-3z"/></svg>Docker</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="8" y="13" width="8" height="7" rx="1"/></svg>Docker Compose</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="M9 15V9l6 6V9"/></svg>Nginx</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Caddy 2</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>PostgreSQL</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg>MySQL</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c3.5 3.5 5 6.8 5 10.2 0 3.2-2.2 5.6-5 6.8-2.8-1.2-5-3.6-5-6.8C7 9.8 8.5 6.5 12 3Z"/><path d="M12 10v11"/></svg>MongoDB</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 4.5L12 12 3 7.5 12 3Zm-9 9 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>Redis</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-5 4 3 4-6 4 4"/><path d="M4 20h16"/></svg>Prometheus</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4"/><path d="M12 4v2m8 6h-2M4 12h2"/></svg>Grafana</span>
+              <span class="skill-pill skill-pill--infra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-8.6 8.6-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"/></svg>Jenkins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 01: MONUMENTAL FULL-WIDTH ARCHITECTURAL FLOOR STACK
+         Each project owns a dramatic full-bleed floor plate
+         ===================================================================== -->
+    <section class="floors-section" id="floors" aria-labelledby="floors-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <h2 class="section-display" id="floors-heading" data-i18n="floors.title">Karya &amp; Studi Kasus</h2>
+            <p class="section-sub" data-i18n="floors.sub">Disusun sebagai potongan lantai dari otomatisasi harian hingga lapisan infrastruktur inti. Seluruh bukti berasal dari eksekusi nyata.</p>
+          </div>
+          <div class="filter-tabs" id="filter-tabs" role="group" aria-label="Filter kategori proyek"></div>
+        </div>
+      </div>
+
+      <div class="floors-stack" id="floors-stack">
+        <!-- Full-width architectural project floors injected by daylight.js -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02: LIVE INTERACTIVE SYSTEM TOPOLOGY ROOM (Charcoal Poche)
+         Switchable live SVG diagram + node configuration inspector
+         ===================================================================== -->
+    <section class="topology-section" id="topology" aria-labelledby="topo-heading">
+      <div class="container">
+        <div class="topo-header">
+          <div>
+            <h2 class="section-display topo-title" id="topo-heading" data-i18n="topo.title">Potongan Topologi Langsung</h2>
+            <p class="topo-sub" data-i18n="topo.sub">Pilih arsitektur lalu klik tiap node untuk memeriksa konfigurasi keamanan, jaringan internal, dan alur otomatisasi aslinya.</p>
+          </div>
+          <div class="topo-switch" role="tablist" aria-label="Pilih topologi">
+            <button type="button" class="topo-tab" role="tab" data-arch="vps" aria-selected="true">VPS 12-Container</button>
+            <button type="button" class="topo-tab" role="tab" data-arch="n8n" aria-selected="false">n8n 26-Node</button>
+          </div>
+        </div>
+
+        <div class="topo-frame">
+          <div class="topo-canvas" id="topo-canvas"></div>
+          <div class="topo-inspector" id="topo-inspector" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03: EXPERIENCE LEDGER & CAPABILITY MATRIX
+         ===================================================================== -->
+    <section class="ledger-section" id="ledger" aria-labelledby="ledger-heading">
+      <div class="container ledger-layout">
+        <div class="ledger-col-main">
+          <h2 class="section-display" id="ledger-heading" data-i18n="ledger.title">Pengalaman &amp; Fondasi</h2>
+          <p class="body-lead" data-i18n="ledger.lead">
+            Menggabungkan disiplin infrastruktur Linux dan keamanan jaringan dengan kemampuan membangun antarmuka web modern — seluruhnya diuji pada container produksi nyata.
+          </p>
+          <div class="exp-list" id="exp-list"></div>
+        </div>
+
+        <aside class="ledger-col-stack" aria-labelledby="stack-heading">
+          <h3 class="mono-section-head" id="stack-heading" data-i18n="stack.title">Indeks Teknologi</h3>
+          <div class="stack-matrix" id="stack-matrix"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04: PHYSICAL 3D AWS CCP VERIFICATION CARD
+         ===================================================================== -->
+    <section class="credential-section" id="credential" aria-labelledby="cred-heading">
+      <div class="container">
+        <div class="cred-room" id="cred-room"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Monumental Charcoal Poche Footer -->
+  <footer class="footer-section" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-display" data-i18n="contact.title">Bangun sistem yang rapi &amp; tahan banting.</h2>
+          <p class="footer-sub" data-i18n="contact.sub">Terbuka untuk peluang Cloud, DevOps, otomatisasi infrastruktur, dan kolaborasi web engineering.</p>
+        </div>
+        <div class="footer-sun-note">
+          <span class="mono-label-light" data-i18n="sun.label">Sudut Cahaya</span>
+          <div class="sun-dial sun-dial-dark" role="group" aria-label="Ubah suasana cahaya">
+            <button type="button" class="sun-btn" data-sun-mode="morning" aria-pressed="true">07:00</button>
+            <button type="button" class="sun-btn" data-sun-mode="noon" aria-pressed="false">12:00</button>
+            <button type="button" class="sun-btn" data-sun-mode="dusk" aria-pressed="false">17:30</button>
+            <button type="button" class="sun-btn" data-sun-mode="night" aria-pressed="false">22:00</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-rows" id="contact-rows"></div>
+
+      <div class="footer-base">
+        <span>Fawwaz Fadel Rahman · fawwaz.sh</span>
+        <a href="#top" class="back-top" data-i18n="footer.top">Kembali ke atas ↑</a>
+      </div>
     </div>
+  </footer>
 
-    <footer class="footer">
-        <div class="footer-container mono">
-            <span>&copy; 2026 Fawwaz Fadel Rahman</span>
-            <span class="footer-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span data-i18n="footer.status">EOF · All systems operational</span>
-            </span>
+  <!-- Case-Study Detail Modal -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="project"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="mono-label" id="modal-code"></span>
+          <h2 class="modal-title" id="modal-title"></h2>
         </div>
-    </footer>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
 
-    <script src="script.js"></script>
-    <script src="iso-figures.js"></script>
+  <!-- Fullscreen Proof Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-close-modal="lightbox"></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <span class="lightbox-count" id="lightbox-count"></span>
+        <button type="button" class="lb-btn" id="lightbox-close" data-i18n="lightbox.close">Tutup</button>
+      </div>
+      <div class="lightbox-stage">
+        <picture>
+          <source id="lightbox-webp" type="image/webp" srcset="">
+          <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        </picture>
+      </div>
+      <div class="lightbox-foot">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button type="button" class="lb-btn" id="lightbox-prev" data-i18n="lightbox.prev">Sebelumnya</button>
+          <button type="button" class="lb-btn" id="lightbox-next" data-i18n="lightbox.next">Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="daylight.js"></script>
 </body>
 </html>
