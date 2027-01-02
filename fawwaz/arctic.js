@@ -523,10 +523,12 @@
     const story = MASCOT_STORIES[idx];
     if (!story) return;
 
-    // Bounce animation
+    // Clean bounce animation on inner .mascot-body (never overrides outer translate!)
     el.classList.remove("is-bouncing");
     void el.getBoundingClientRect();
     el.classList.add("is-bouncing", "is-found");
+    clearTimeout(el._bounceTimer);
+    el._bounceTimer = setTimeout(() => el.classList.remove("is-bouncing"), 520);
 
     // Special easter egg #0: Docker Whale stacks extra containers & spouts higher!
     if (idx === 0) {
@@ -547,7 +549,8 @@
       state.helmDeg += 102.8;
       const helm = document.getElementById("k8s-helm");
       if (helm) {
-        helm.style.transform = `translate(30px, 14px) rotate(${state.helmDeg}deg)`;
+        helm.classList.remove("anim-helm");
+        helm.style.transform = `rotate(${state.helmDeg}deg)`;
       }
     }
 
