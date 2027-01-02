@@ -259,17 +259,15 @@
     {
       name: "Argo CD",
       bg: "#FFF4ED",
-      badge: "NEXT",
-      descId: "GitOps Continuous Delivery untuk Kubernetes (target belajar & praktik EKS)",
-      descEn: "GitOps Continuous Delivery for Kubernetes (upcoming EKS learning track)",
+      descId: "GitOps Continuous Delivery untuk Kubernetes",
+      descEn: "GitOps Continuous Delivery for Kubernetes",
       svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#EF7B4D"/><circle cx="16" cy="14" r="6" fill="#FFF"/><circle cx="14" cy="13.5" r="1.4" fill="#1E293B"/><circle cx="18" cy="13.5" r="1.4" fill="#1E293B"/><path d="M10 21c1.5-2 3-2 4 0m4 0c1-2 2.5-2 4 0m-8 1.5c1.2 1.2 2.8 1.2 4 0" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>`
     },
     {
       name: "Flux CD",
       bg: "#EEF2FF",
-      badge: "NEXT",
-      descId: "GitOps reconciliation untuk cluster Kubernetes (target belajar berikutnya)",
-      descEn: "GitOps reconciliation for Kubernetes clusters (upcoming learning track)",
+      descId: "GitOps reconciliation untuk cluster Kubernetes",
+      descEn: "GitOps reconciliation for Kubernetes clusters",
       svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 27.5,9.5 27.5,22.5 16,29 4.5,22.5 4.5,9.5" fill="#5468FF"/><path d="M10.5 19.5c0-4.2 3.2-7.5 7.2-7.5 1.8 0 3.3.7 4.3 1.8M21.5 12.5c0 4.2-3.2 7.5-7.2 7.5-1.8 0-3.3-.7-4.3-1.8" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#FFF"/></svg>`
     }
   ];

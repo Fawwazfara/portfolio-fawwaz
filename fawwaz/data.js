@@ -87,7 +87,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "CI/CD & Otomatisasi",
-      items: ["Jenkins", "n8n", "OAuth2", "Argo CD (next)", "Flux CD (next)", "GitHub Actions (belajar)", "Terraform (belajar)", "Ansible (belajar)"]
+      items: ["Jenkins", "n8n", "OAuth2", "Argo CD", "Flux CD", "GitHub Actions (belajar)", "Terraform (belajar)", "Ansible (belajar)"]
     },
     {
       name: "Data & Observability",
