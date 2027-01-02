@@ -892,18 +892,33 @@ a.tl-title:hover { color: #0284C7; text-decoration: underline; }
   text-align: center;
 }
 .tool-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
   background: #FFFDF9;
   border: 1px solid var(--border);
-  box-shadow: 0 6px 14px -10px rgba(51, 37, 31, 0.35);
+  box-shadow: 0 6px 14px -10px rgba(19, 37, 59, 0.32);
   display: grid;
   place-items: center;
+  transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tool-box svg {
+  display: block;
+}
+.tool-badge {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: #7DD3FC;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.52rem;
   font-weight: 800;
-  transition: transform 0.2s var(--ease), border-color 0.2s ease;
+  letter-spacing: 0.04em;
+  border: 1.5px solid #FFF;
 }
 .tool-tile:hover .tool-box {
   transform: translateY(-3px) scale(1.05);

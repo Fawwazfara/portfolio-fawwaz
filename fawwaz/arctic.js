@@ -186,31 +186,147 @@
   ];
 
   const INFRA_TOOLS = [
-    { name: "Linux", code: "Lx", bg: "#FEF3C7", fg: "#92400E", descId: "Administrasi server, UFW, Fail2ban, SSH hardening", descEn: "Server admin, UFW, Fail2ban, SSH hardening" },
-    { name: "Docker", code: "Dk", bg: "#DBEAFE", fg: "#1D4ED8", descId: "Containerization, Compose, isolasi jaringan internal", descEn: "Containerization, Compose, internal network isolation" },
-    { name: "Nginx", code: "Nx", bg: "#DCFCE7", fg: "#15803D", descId: "Reverse proxy TLSv1.3, default-deny 444, HTTP/2", descEn: "Reverse proxy TLSv1.3, default-deny 444, HTTP/2" },
-    { name: "Caddy 2", code: "Cd", bg: "#E0F2FE", fg: "#0369A1", descId: "Auto-HTTPS Let's Encrypt & rute /media/* read-only", descEn: "Auto-HTTPS Let's Encrypt & read-only /media/* route" },
-    { name: "AWS", code: "AWS", bg: "#FFEDD5", fg: "#C2410C", descId: "AWS Certified Cloud Practitioner (2026–2029)", descEn: "AWS Certified Cloud Practitioner (2026–2029)" },
-    { name: "Grafana", code: "Gf", bg: "#FEF2F2", fg: "#B91C1C", descId: "Dashboard observabilitas RAM, CPU, & container", descEn: "Observability dashboards for RAM, CPU & containers" },
-    { name: "Prometheus", code: "Pm", bg: "#FFE4E6", fg: "#BE123C", descId: "Scraping metrik Node Exporter & cAdvisor", descEn: "Metrics scraping via Node Exporter & cAdvisor" },
-    { name: "n8n", code: "n8n", bg: "#FCE7F3", fg: "#BE185D", descId: "Otomatisasi workflow 26 node lintas platform API", descEn: "26-node cross-platform API workflow automation" },
-    { name: "Jenkins", code: "Jk", bg: "#F3E8FF", fg: "#7E22CE", descId: "CI/CD pipeline & Self-Service Jenkinsfile Generator", descEn: "CI/CD pipelines & Self-Service Jenkinsfile Generator" }
+    {
+      name: "Linux",
+      bg: "#FFFBEB",
+      descId: "Administrasi server, UFW, Fail2ban, SSH hardening",
+      descEn: "Server admin, UFW, Fail2ban, SSH hardening",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="17" rx="9" ry="11.5" fill="#1E293B"/><ellipse cx="16" cy="19.5" rx="6" ry="8" fill="#FFFFFF"/><circle cx="13" cy="10.5" r="2.2" fill="#FFF"/><circle cx="13.2" cy="10.5" r="1.1" fill="#0F172A"/><circle cx="19" cy="10.5" r="2.2" fill="#FFF"/><circle cx="18.8" cy="10.5" r="1.1" fill="#0F172A"/><path d="M12.5 13.5 Q16 16.5 19.5 13.5 Q16 12 12.5 13.5 Z" fill="#F59E0B"/><ellipse cx="11.5" cy="28" rx="4" ry="2.2" fill="#F59E0B"/><ellipse cx="20.5" cy="28" rx="4" ry="2.2" fill="#F59E0B"/></svg>`
+    },
+    {
+      name: "Docker",
+      bg: "#EFF6FF",
+      descId: "Containerization, Compose, isolasi jaringan internal",
+      descEn: "Containerization, Compose, internal network isolation",
+      svg: `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="#2496ED"><rect x="7" y="12" width="3.6" height="3.2" rx=".5"/><rect x="11.4" y="12" width="3.6" height="3.2" rx=".5"/><rect x="15.8" y="12" width="3.6" height="3.2" rx=".5"/><rect x="11.4" y="8" width="3.6" height="3.2" rx=".5"/><rect x="15.8" y="8" width="3.6" height="3.2" rx=".5"/><rect x="15.8" y="4" width="3.6" height="3.2" rx=".5"/><path d="M27.8 15.2c-.8-.6-2.4-.8-3.6-.5-.2-1.4-1-2.5-2-3.2l-.4-.3-.3.4c-.7 1.1-.9 2.7-.2 3.9-.5.3-1.4.7-2.6.7H4.2c-.3 1.8.1 4.2 1.5 6 1.5 2 3.8 3 6.8 3 6.5 0 11.3-3 13.5-8.4.9 0 2.8 0 3.7-1.9l.1-.2-.4-.3z"/></g><circle cx="10" cy="19.5" r="1" fill="#FFF"/></svg>`
+    },
+    {
+      name: "Kubernetes",
+      bg: "#EEF2FF",
+      descId: "Orkestrasi container, pod, deployment & service (proyek menyusul)",
+      descEn: "Container orchestration, pods, deployments & services (projects coming soon)",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 27.5,7.5 30,20 22,29.5 10,29.5 2,20 4.5,7.5" fill="#326CE5"/><circle cx="16" cy="16.2" r="5.2" fill="none" stroke="#FFF" stroke-width="2"/><circle cx="16" cy="16.2" r="1.8" fill="#FFF"/><g stroke="#FFF" stroke-width="1.9" stroke-linecap="round"><line x1="16" y1="6.8" x2="16" y2="11"/><line x1="23.4" y1="10.4" x2="20" y2="13"/><line x1="25.2" y1="18.3" x2="21.1" y2="17.4"/><line x1="20.1" y1="24.6" x2="18.3" y2="20.9"/><line x1="11.9" y1="24.6" x2="13.7" y2="20.9"/><line x1="6.8" y1="18.3" x2="10.9" y2="17.4"/><line x1="8.6" y1="10.4" x2="12" y2="13"/></g></svg>`
+    },
+    {
+      name: "Nginx",
+      bg: "#ECFDF5",
+      descId: "Reverse proxy TLSv1.3, default-deny 444, HTTP/2",
+      descEn: "Reverse proxy TLSv1.3, default-deny 444, HTTP/2",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#009639"/><path d="M11.5 21.5V10.5l9 11V10.5" fill="none" stroke="#FFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      name: "Caddy 2",
+      bg: "#F0F9FF",
+      descId: "Auto-HTTPS Let's Encrypt & rute /media/* read-only",
+      descEn: "Auto-HTTPS Let's Encrypt & read-only /media/* route",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="#1F88C0"/><rect x="10" y="14.5" width="12" height="9.5" rx="2.2" fill="#FFF"/><path d="M12.5 14.5V11.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="19.2" r="1.4" fill="#1F88C0"/></svg>`
+    },
+    {
+      name: "AWS",
+      bg: "#FFF7ED",
+      descId: "AWS Certified Cloud Practitioner (2026–2029) · rencana lab EKS & IaC",
+      descEn: "AWS Certified Cloud Practitioner (2026–2029) · EKS & IaC labs next",
+      svg: `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="16.5" text-anchor="middle" font-family="Archivo, sans-serif" font-size="10.5" font-weight="900" fill="#232F3E">aws</text><path d="M6.5 20.5 Q16 26.5 25.5 20.5" fill="none" stroke="#FF9900" stroke-width="2.5" stroke-linecap="round"/><path d="M22.5 19.6 L26.2 20.3 L24.6 23.6" fill="none" stroke="#FF9900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      name: "Grafana",
+      bg: "#FFF5F0",
+      descId: "Dashboard observabilitas RAM, CPU, & container",
+      descEn: "Observability dashboards for RAM, CPU & containers",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#F46800" stroke-width="3" stroke-dasharray="6 2.5"/><path d="M16 9a7 7 0 1 0 7 7c0-2.8-2.2-5-5-5a3 3 0 0 0-3 3c0 1.4 1.1 2.5 2.5 2.5" fill="none" stroke="#F46800" stroke-width="2.6" stroke-linecap="round"/></svg>`
+    },
+    {
+      name: "Prometheus",
+      bg: "#FEF2F2",
+      descId: "Scraping metrik Node Exporter & cAdvisor",
+      descEn: "Metrics scraping via Node Exporter & cAdvisor",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#E6522C"/><path d="M16 6.5c2 3.2 4.5 4.8 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.3-4.2 2.4-6 .3 1.5 1 2.3 1.7 2.5-.2-1.8.1-3.4.4-5z" fill="#FFF"/><rect x="10.5" y="21.5" width="11" height="2.2" rx="1" fill="#FFF"/><rect x="12.5" y="24.8" width="7" height="2" rx="1" fill="#FFF"/></svg>`
+    },
+    {
+      name: "n8n",
+      bg: "#FDF2F8",
+      descId: "Otomatisasi workflow 26 node lintas platform API",
+      descEn: "26-node cross-platform API workflow automation",
+      svg: `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#EA4B71" stroke-width="2.4" stroke-linecap="round"><path d="M9.5 16h5m2.5 0 4.5-4.5M17 16l4.5 4.5"/><circle cx="7" cy="16" r="2.8" fill="#FFF"/><circle cx="15.5" cy="16" r="2.8" fill="#FFF"/><circle cx="24" cy="10.5" r="2.8" fill="#FFF"/><circle cx="24" cy="21.5" r="2.8" fill="#FFF"/></g></svg>`
+    },
+    {
+      name: "Jenkins",
+      bg: "#FEF2F2",
+      descId: "CI/CD pipeline & Self-Service Jenkinsfile Generator",
+      descEn: "CI/CD pipelines & Self-Service Jenkinsfile Generator",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#D24939"/><circle cx="16" cy="13.5" r="5.5" fill="#FDE68A"/><path d="M10.5 23.5c1-3.5 10-3.5 11 0" fill="#1E293B"/><polygon points="16,20.5 12.5,18.8 12.5,22.2" fill="#EF4444"/><polygon points="16,20.5 19.5,18.8 19.5,22.2" fill="#EF4444"/><circle cx="14.2" cy="12.8" r="1" fill="#1E293B"/><circle cx="17.8" cy="12.8" r="1" fill="#1E293B"/></svg>`
+    },
+    {
+      name: "Argo CD",
+      bg: "#FFF4ED",
+      badge: "NEXT",
+      descId: "GitOps Continuous Delivery untuk Kubernetes (target belajar & praktik EKS)",
+      descEn: "GitOps Continuous Delivery for Kubernetes (upcoming EKS learning track)",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#EF7B4D"/><circle cx="16" cy="14" r="6" fill="#FFF"/><circle cx="14" cy="13.5" r="1.4" fill="#1E293B"/><circle cx="18" cy="13.5" r="1.4" fill="#1E293B"/><path d="M10 21c1.5-2 3-2 4 0m4 0c1-2 2.5-2 4 0m-8 1.5c1.2 1.2 2.8 1.2 4 0" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>`
+    },
+    {
+      name: "Flux CD",
+      bg: "#EEF2FF",
+      badge: "NEXT",
+      descId: "GitOps reconciliation untuk cluster Kubernetes (target belajar berikutnya)",
+      descEn: "GitOps reconciliation for Kubernetes clusters (upcoming learning track)",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 27.5,9.5 27.5,22.5 16,29 4.5,22.5 4.5,9.5" fill="#5468FF"/><path d="M10.5 19.5c0-4.2 3.2-7.5 7.2-7.5 1.8 0 3.3.7 4.3 1.8M21.5 12.5c0 4.2-3.2 7.5-7.2 7.5-1.8 0-3.3-.7-4.3-1.8" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#FFF"/></svg>`
+    }
   ];
 
   const WEB_AI_TOOLS = [
-    { name: "JavaScript", code: "JS", bg: "#FEF9C3", fg: "#854D0E", descId: "Frontend interaktif, tooling & web apps", descEn: "Interactive frontends, tooling & web apps" },
-    { name: "Python", code: "Py", bg: "#E0E7FF", fg: "#3730A3", descId: "Skrip otomasi & administrasi cloud", descEn: "Automation scripts & cloud administration" },
-    { name: "Bash", code: ">_", bg: "#F1F5F9", fg: "#1E293B", descId: "Backup-restore DB, cron cleanup & hardening", descEn: "DB backup-restore, cron cleanup & hardening" },
-    { name: "Vercel", code: "▲", bg: "#18181B", fg: "#FAFAFA", descId: "Deploy web & aplikasi frontend cepat", descEn: "Fast frontend & web app deployments" },
-    { name: "Claude", code: "✳", bg: "#FFF1E6", fg: "#C2591A", descId: "Riset arsitektur, dokumentasi & coding", descEn: "Architecture research, docs & coding" },
-    { name: "Antigravity", code: "A", bg: "#EEF2FF", fg: "#2563EB", descId: "Membangun web & automasi bersama agen AI", descEn: "Building web & automation with AI agents" }
+    {
+      name: "JavaScript",
+      bg: "#F7DF1E",
+      descId: "Frontend interaktif, tooling & web apps",
+      descEn: "Interactive frontends, tooling & web apps",
+      svg: `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#F7DF1E"/><text x="27" y="27" text-anchor="end" font-family="Archivo, sans-serif" font-size="14.5" font-weight="900" fill="#1E1E1E">JS</text></svg>`
+    },
+    {
+      name: "Python",
+      bg: "#F0F6FF",
+      descId: "Skrip otomasi & administrasi cloud",
+      descEn: "Automation scripts & cloud administration",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M15.8 4C11.3 4 11.6 6 11.6 6v2.8h4.5v.9H9.5S6 9.3 6 14.3s3 4.8 3 4.8h1.8v-2.4s-.1-3 3-3h4.8s2.8.1 2.8-2.7V6.6S21.8 4 15.8 4zm-2.3 1.8a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z" fill="#3776AB"/><path d="M16.2 28c4.5 0 4.2-2 4.2-2v-2.8h-4.5v-.9h6.6s3.5.4 3.5-4.6-3-4.8-3-4.8h-1.8v2.4s.1 3-3 3h-4.8s-2.8-.1-2.8 2.7v4.4S10.2 28 16.2 28zm2.3-1.8a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z" fill="#FFD43B"/></svg>`
+    },
+    {
+      name: "Bash",
+      bg: "#1E252B",
+      descId: "Backup-restore DB, cron cleanup & hardening",
+      descEn: "DB backup-restore, cron cleanup & hardening",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2.5 27.5,9.2 27.5,22.8 16,29.5 4.5,22.8 4.5,9.2" fill="#293138" stroke="#4EAA25" stroke-width="1.6"/><path d="M10.5 13l4 3.2-4 3.2" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="16.5" y1="20" x2="22" y2="20" stroke="#4EAA25" stroke-width="2.6" stroke-linecap="round"/></svg>`
+    },
+    {
+      name: "Vercel",
+      bg: "#111827",
+      descId: "Deploy web & aplikasi frontend cepat",
+      descEn: "Fast frontend & web app deployments",
+      svg: `<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,6 28,26 4,26" fill="#FFFFFF"/></svg>`
+    },
+    {
+      name: "Claude",
+      bg: "#FFF3EB",
+      descId: "Riset arsitektur, dokumentasi & coding",
+      descEn: "Architecture research, docs & coding",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><line x1="16" y1="5" x2="16" y2="27"/><line x1="5" y1="16" x2="27" y2="16"/><line x1="8.2" y1="8.2" x2="23.8" y2="23.8"/><line x1="23.8" y1="8.2" x2="8.2" y2="23.8"/></g><circle cx="16" cy="16" r="3" fill="#D97757"/></svg>`
+    },
+    {
+      name: "Antigravity",
+      bg: "#F0F7FF",
+      descId: "Membangun web & automasi bersama agen AI",
+      descEn: "Building web & automation with AI agents",
+      svg: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="agyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#34A853"/><stop offset="100%" stop-color="#FBBC05"/></linearGradient></defs><path d="M16 5 L26.5 26 H21.2 L16 14.8 L10.8 26 H5.5 Z" fill="url(#agyG)"/><path d="M11.5 21.5 Q16 18.2 20.5 21.5" fill="none" stroke="#EA4335" stroke-width="2.4" stroke-linecap="round"/></svg>`
+    }
   ];
 
   const SKILL_PILLS = [
     { id: "Linux Hardening", warm: false },
     { id: "Docker Compose", warm: true },
+    { id: "Kubernetes", warm: true },
     { id: "Reverse Proxy TLS", warm: false },
     { id: "Network Isolation", warm: true },
+    { id: "Microservices", warm: true },
+    { id: "GitOps (Argo/Flux)", warm: false },
     { id: "Observability", warm: false },
     { id: "n8n Automation", warm: true },
     { id: "CI/CD Jenkins", warm: false },
@@ -351,7 +467,7 @@
     if (infraGrid) {
       infraGrid.innerHTML = INFRA_TOOLS.map((tool) => `
         <button type="button" class="tool-tile" data-tool-tip="${esc(state.lang === "en" ? tool.descEn : tool.descId)}" title="${esc(state.lang === "en" ? tool.descEn : tool.descId)}">
-          <span class="tool-box" style="background:${tool.bg};color:${tool.fg}">${esc(tool.code)}</span>
+          <span class="tool-box" style="background:${tool.bg}">${tool.svg}${tool.badge ? `<span class="tool-badge">${esc(tool.badge)}</span>` : ""}</span>
           <span class="tool-name">${esc(tool.name)}</span>
         </button>`).join("");
     }
@@ -360,7 +476,7 @@
     if (webGrid) {
       webGrid.innerHTML = WEB_AI_TOOLS.map((tool) => `
         <button type="button" class="tool-tile" data-tool-tip="${esc(state.lang === "en" ? tool.descEn : tool.descId)}" title="${esc(state.lang === "en" ? tool.descEn : tool.descId)}">
-          <span class="tool-box" style="background:${tool.bg};color:${tool.fg}">${esc(tool.code)}</span>
+          <span class="tool-box" style="background:${tool.bg}">${tool.svg}</span>
           <span class="tool-name">${esc(tool.name)}</span>
         </button>`).join("");
     }

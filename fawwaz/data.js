@@ -83,11 +83,11 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "Container & Reverse Proxy",
-      items: ["Docker", "Docker Compose", "Nginx", "Caddy 2", "Certbot TLS", "Kubernetes (belajar)"]
+      items: ["Docker", "Docker Compose", "Kubernetes", "Nginx", "Caddy 2", "Certbot TLS", "Microservices"]
     },
     {
       name: "CI/CD & Otomatisasi",
-      items: ["Jenkins", "n8n", "OAuth2", "GitHub Actions (belajar)", "Terraform (belajar)", "Ansible (belajar)"]
+      items: ["Jenkins", "n8n", "OAuth2", "Argo CD (next)", "Flux CD (next)", "GitHub Actions (belajar)", "Terraform (belajar)", "Ansible (belajar)"]
     },
     {
       name: "Data & Observability",
